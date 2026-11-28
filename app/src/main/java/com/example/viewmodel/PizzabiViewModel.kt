@@ -11,10 +11,12 @@ import com.example.data.local.PizzabiDatabase
 import com.example.data.local.PizzabiPreferences
 import com.example.model.AddressTag
 import com.example.model.CartItem
+import com.example.model.CategoriesDesignMode
 import com.example.model.CrustOption
 import com.example.model.DeliveryAddress
 import com.example.model.DropOffPreference
 import com.example.model.ExtraTopping
+import com.example.model.FavoritesDesignMode
 import com.example.model.MenuCategory
 import com.example.model.MenuItem
 import com.example.model.OrderSummaryItem
@@ -22,6 +24,7 @@ import com.example.model.PairingItem
 import com.example.model.PaymentOptionId
 import com.example.model.PaymentSimulationOutcome
 import com.example.model.PizzaSize
+import com.example.model.SearchDesignMode
 import com.example.model.SortOption
 import com.example.model.TrackedOrder
 import kotlinx.coroutines.delay
@@ -61,6 +64,20 @@ data class CheckoutFlowState(
   val lastCompletedOrder: TrackedOrder = PizzabiCatalog.defaultActiveOrder,
 )
 
+data class DiscoveryAndSwitcherState(
+  val categoriesDesignMode: CategoriesDesignMode = CategoriesDesignMode.GRID_2COL,
+  val searchDesignMode: SearchDesignMode = SearchDesignMode.DEDICATED_SEARCH,
+  val favoritesDesignMode: FavoritesDesignMode = FavoritesDesignMode.DEDICATED_FAVORITES,
+  val isDesignSwitcherHidden: Boolean = false,
+  val selectedCollectionId: String = "wood_fired_neapolitan",
+  val recentSearches: List<String> = listOf("Truffle", "Hot Honey", "Garlic Knots", "Vegan"),
+  val filterVeganOnly: Boolean = false,
+  val filterGlutenFreeOnly: Boolean = false,
+  val maxPriceFilter: Float = 30f,
+  val minRatingFilter: Double? = null,
+  val inStockSlotOnly: Boolean = true,
+)
+
 data class PizzabiUiState(
   val isDarkTheme: Boolean = false,
   val selectedCategory: MenuCategory = MenuCategory.ALL,
@@ -69,7 +86,8 @@ data class PizzabiUiState(
   val filterVegetarianOnly: Boolean = false,
   val filterSpicyOnly: Boolean = false,
   val menuItems: List<MenuItem> = PizzabiCatalog.menuItems,
-  val favorites: Set<String> = setOf("hot_honey_pepperoni"),
+  val favorites: Set<String> =
+    setOf("hot_honey_pepperoni", "margherita", "garlic_herb_knots", "tiramisu_al_forno"),
   val cartItems: List<CartItem> = emptyList(),
   val promoApplied: Boolean = true,
   val promoCode: String = "PIZZABI20",
@@ -79,6 +97,7 @@ data class PizzabiUiState(
   val activeOrder: TrackedOrder = PizzabiCatalog.defaultActiveOrder,
   val pastOrders: List<TrackedOrder> = PizzabiCatalog.defaultPastOrders,
   val checkout: CheckoutFlowState = CheckoutFlowState(),
+  val discovery: DiscoveryAndSwitcherState = DiscoveryAndSwitcherState(),
   val toastMessage: String? = null,
 )
 
@@ -96,6 +115,7 @@ class PizzabiViewModel(application: Application) : AndroidViewModel(application)
   private val toastMessage = MutableStateFlow<String?>(null)
   private val savedAddresses = MutableStateFlow(PizzabiCatalog.savedAddresses)
   private val checkoutState = MutableStateFlow(CheckoutFlowState())
+  private val discoveryState = MutableStateFlow(DiscoveryAndSwitcherState())
 
   init {
     viewModelScope.launch {
@@ -138,7 +158,8 @@ class PizzabiViewModel(application: Application) : AndroidViewModel(application)
             ),
           )
         )
-        dao.addFavorite(FavoriteEntity("hot_honey_pepperoni"))
+        listOf("hot_honey_pepperoni", "margherita", "garlic_herb_knots", "tiramisu_al_forno")
+          .forEach { favId -> dao.addFavorite(FavoriteEntity(favId)) }
         prefs.markInitialSeeded()
       }
 
@@ -181,10 +202,11 @@ class PizzabiViewModel(application: Application) : AndroidViewModel(application)
     }
 
   val uiState: StateFlow<PizzabiUiState> =
-    combine(filterStateFlow, persistentFlow, orderAndAddressFlow) {
+    combine(filterStateFlow, persistentFlow, orderAndAddressFlow, discoveryState) {
       filters,
       persistent,
-      orderSnapshot ->
+      orderSnapshot,
+      discovery ->
       val cart =
         persistent.cartEntities.map {
           CartItem(
@@ -223,7 +245,21 @@ class PizzabiViewModel(application: Application) : AndroidViewModel(application)
                 item.metaTag.contains(q, ignoreCase = true)
             val matchesVeg = !filters.vegOnly || item.isVegetarian
             val matchesSpicy = !filters.spicyOnly || item.isSpicy
-            matchesCategory && matchesQuery && matchesVeg && matchesSpicy
+            val matchesVegan = !discovery.filterVeganOnly || item.isVegan
+            val matchesGf = !discovery.filterGlutenFreeOnly || item.isGlutenFree
+            val matchesPrice = item.basePrice <= discovery.maxPriceFilter + 0.01f
+            val matchesRating =
+              discovery.minRatingFilter == null || item.rating >= discovery.minRatingFilter
+            val matchesStock = !discovery.inStockSlotOnly || item.inStockNextSlot
+            matchesCategory &&
+              matchesQuery &&
+              matchesVeg &&
+              matchesSpicy &&
+              matchesVegan &&
+              matchesGf &&
+              matchesPrice &&
+              matchesRating &&
+              matchesStock
           }
           .let { list ->
             when (filters.sortOption) {
@@ -252,6 +288,7 @@ class PizzabiViewModel(application: Application) : AndroidViewModel(application)
         activeOrder = orderSnapshot.liveOrder,
         pastOrders = orderSnapshot.history,
         checkout = orderSnapshot.checkout,
+        discovery = discovery,
         toastMessage = orderSnapshot.toast,
       )
     }
@@ -291,6 +328,96 @@ class PizzabiViewModel(application: Application) : AndroidViewModel(application)
     sortOption.value = SortOption.POPULAR
     selectedCategory.value = MenuCategory.ALL
     searchQuery.value = ""
+    discoveryState.value =
+      discoveryState.value.copy(
+        filterVeganOnly = false,
+        filterGlutenFreeOnly = false,
+        maxPriceFilter = 30f,
+        minRatingFilter = null,
+        inStockSlotOnly = true,
+      )
+  }
+
+  fun resetMenuFiltersOnly() {
+    filterVeg.value = false
+    filterSpicy.value = false
+    sortOption.value = SortOption.POPULAR
+    discoveryState.value =
+      discoveryState.value.copy(
+        filterVeganOnly = false,
+        filterGlutenFreeOnly = false,
+        maxPriceFilter = 30f,
+        minRatingFilter = null,
+        inStockSlotOnly = true,
+      )
+  }
+
+  fun toggleVeganFilter() {
+    discoveryState.value =
+      discoveryState.value.copy(filterVeganOnly = !discoveryState.value.filterVeganOnly)
+  }
+
+  fun toggleGlutenFreeFilter() {
+    discoveryState.value =
+      discoveryState.value.copy(filterGlutenFreeOnly = !discoveryState.value.filterGlutenFreeOnly)
+  }
+
+  fun setMaxPriceFilter(maxPrice: Float) {
+    discoveryState.value = discoveryState.value.copy(maxPriceFilter = maxPrice.coerceIn(10f, 30f))
+  }
+
+  fun setMinRatingFilter(minRating: Double?) {
+    discoveryState.value = discoveryState.value.copy(minRatingFilter = minRating)
+  }
+
+  fun toggleInStockSlotOnly() {
+    discoveryState.value =
+      discoveryState.value.copy(inStockSlotOnly = !discoveryState.value.inStockSlotOnly)
+  }
+
+  fun setCategoriesDesignMode(mode: CategoriesDesignMode) {
+    discoveryState.value = discoveryState.value.copy(categoriesDesignMode = mode)
+    showToast("Categories view: ${mode.label}")
+  }
+
+  fun setSearchDesignMode(mode: SearchDesignMode) {
+    discoveryState.value = discoveryState.value.copy(searchDesignMode = mode)
+    showToast("Search style: ${mode.label}")
+  }
+
+  fun setFavoritesDesignMode(mode: FavoritesDesignMode) {
+    discoveryState.value = discoveryState.value.copy(favoritesDesignMode = mode)
+    showToast("Favorites style: ${mode.label}")
+  }
+
+  fun setDesignSwitcherHidden(hidden: Boolean) {
+    discoveryState.value = discoveryState.value.copy(isDesignSwitcherHidden = hidden)
+  }
+
+  fun selectCollection(collectionId: String) {
+    discoveryState.value = discoveryState.value.copy(selectedCollectionId = collectionId)
+  }
+
+  fun addRecentSearch(query: String) {
+    val clean = query.trim()
+    if (clean.isEmpty()) return
+    val updated = (listOf(clean) + discoveryState.value.recentSearches.filterNot {
+      it.equals(clean, ignoreCase = true)
+    }).take(6)
+    discoveryState.value = discoveryState.value.copy(recentSearches = updated)
+  }
+
+  fun removeRecentSearch(query: String) {
+    discoveryState.value =
+      discoveryState.value.copy(
+        recentSearches = discoveryState.value.recentSearches.filterNot {
+          it.equals(query, ignoreCase = true)
+        }
+      )
+  }
+
+  fun clearRecentSearches() {
+    discoveryState.value = discoveryState.value.copy(recentSearches = emptyList())
   }
 
   fun selectAddress(address: DeliveryAddress) {
@@ -448,6 +575,31 @@ class PizzabiViewModel(application: Application) : AndroidViewModel(application)
         showToast("Saved to your favorites")
       }
     }
+  }
+
+  fun setFavorite(menuItemId: String, favorite: Boolean) {
+    viewModelScope.launch {
+      if (favorite) {
+        dao.addFavorite(FavoriteEntity(menuItemId))
+      } else {
+        dao.removeFavorite(menuItemId)
+      }
+    }
+  }
+
+  fun restoreDefaultFavorites() {
+    viewModelScope.launch {
+      listOf("hot_honey_pepperoni", "margherita", "garlic_herb_knots", "tiramisu_al_forno")
+        .forEach { dao.addFavorite(FavoriteEntity(it)) }
+      showToast("Restored 4 saved favorites")
+    }
+  }
+
+  fun addAllFavoritesToCart() {
+    val favoriteItems = PizzabiCatalog.menuItems.filter { it.id in uiState.value.favorites }
+    if (favoriteItems.isEmpty()) return
+    favoriteItems.forEach { quickAddMenuItem(it) }
+    showToast("Added ${favoriteItems.size} favorites to your cart")
   }
 
   fun quickAddMenuItem(item: MenuItem) {

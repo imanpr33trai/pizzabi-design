@@ -1,0 +1,280 @@
+<!-- Pizzabi - Favorites -->
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;min-height:100vh;}body{overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#263A30",
+        "primary-olive": "#263A30",
+        "terracotta": "#C65B3D",
+        "terracotta-hover": "#B34F33",
+        "brass": "#C6A15B",
+        "brass-light": "#F7F0E3",
+        "sage": "#84947B",
+        "sage-light": "#EDF2EB",
+        "background-light": "#F7F3EA",
+        "surface-light": "#FFFFFF",
+        "surface-secondary": "#F0ECE2",
+        "border-light": "#E7E0D4",
+        "text-primary": "#30251F",
+        "text-secondary": "#756D63",
+        "background-dark": "#141B17",
+        "surface-dark": "#1D2721",
+        "surface-elevated-dark": "#253128",
+        "border-dark": "#38443A",
+        "text-primary-dark": "#F4F0E7",
+        "text-secondary-dark": "#B8B5A9",
+        "accent-dark": "#D6B875"
+      },
+      borderRadius: {
+        "DEFAULT": "0.25rem",
+        "lg": "0.5rem",
+        "xl": "0.75rem",
+        "2xl": "1rem",
+        "full": "9999px"
+      },
+      spacing: {
+        "margin": "1rem",
+        "space-xs": "0.25rem",
+        "space-sm": "0.5rem",
+        "space-md": "0.875rem",
+        "space-lg": "1.25rem",
+        "space-xl": "2rem"
+      },
+      fontFamily: {
+        "body": ["Plus Jakarta Sans", "sans-serif"],
+        "display": ["Plus Jakarta Sans", "sans-serif"]
+      }
+    }
+  }
+};</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background-light dark:bg-background-dark text-text-primary dark:text-text-primary-dark font-body antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-border-light/80 dark:border-border-dark pt-safe transition-colors"><div class="h-14 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="Go back" class="w-10 h-10 -ml-1 flex items-center justify-center rounded-full text-text-primary dark:text-text-primary-dark hover:bg-surface-secondary dark:hover:bg-surface-dark transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[22px]">arrow_back</span></button><img alt="Pizzabi Brand Emblem" class="h-6 w-auto object-contain dark:brightness-125" src="https://lh3.googleusercontent.com/aida/ALJJyrA1XhrsF1ettVA_gz1zreN8sDLAtegjEHPizbUEh2NvExb4PVj-A9pX4FUfhoUEEkL3x5tFKkRhFsQ9c95X_N9bz_w4SFhGZ19pqaJYI4NUCfsfoxc42k4qOvNGIqszqs0X8zuuDPATmXxmFvvxajiJ_YML8HchkudxAZausXNjVyIhqfXNEBiJXigEAWmgPozoYo3ZAi5QYB_1VhLRTbInCdIysgSfbVvV9xcGH7kv"/><h1 class="font-display font-bold text-[17px] tracking-tight text-text-primary dark:text-text-primary-dark truncate">Pizza Customizer</h1></div><div class="flex items-center gap-space-xs"><button aria-label="Toggle theme" class="w-9 h-9 flex items-center justify-center rounded-full text-text-secondary dark:text-text-secondary-dark hover:text-text-primary dark:hover:text-text-primary-dark hover:bg-surface-secondary dark:hover:bg-surface-dark transition-colors" onclick="document.documentElement.classList.toggle('dark')" type="button"><span class="material-symbols-outlined text-[19px]">light_mode</span></button><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1.5 ring-border-light dark:ring-border-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXWGS-nlRAzhRBhZWC8ZW1Yn_1mr56DqH8-OfSKutunNMcJxZ6kRNiP0-oEJuev4C4Lcb3pOlP9kDhzTyIwMly0LymvXmOe-hViThTLhbivJDzpV5JSwjlJF6h8rgDzZ_8CbmOY-cXuqi50NaCktCmGz2v7MdqjVNKqYmQGFxBJRGSzn7nRUVYtxgo1wMjIu-XaVreZgRkgoAWdAxZB7-zIjDQZyRz9lJL_QfRZrs"/></div></div></header><main class="flex-1 w-full bg-background-light dark:bg-background-dark pt-14 pb-safe transition-colors"><div class="flex flex-col w-full px-margin py-space-lg gap-space-lg">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<h2 class="font-section-heading text-section-heading text-text-primary-light truncate">Saved Favorites</h2>
+<span class="px-space-sm py-space-xs rounded-full bg-surface-secondary-light text-text-secondary-light font-label-sm text-label-sm uppercase tracking-wider shrink-0" id="fav-count-badge">4 items</span>
+</div>
+<button class="px-space-md py-space-xs rounded-full bg-surface-secondary-light text-primary-container font-label-sm text-label-sm hover:bg-surface-container-high active:scale-95 transition-all shrink-0 flex items-center gap-1" id="add-all-btn" type="button">
+<span class="material-symbols-outlined text-[15px]">shopping_bag</span>
+<span>Add all</span>
+</button>
+</div>
+<div class="flex flex-col gap-space-md" id="favorites-list">
+<article class="fav-card bg-surface-light rounded-xl shadow-sm overflow-hidden flex flex-col sm:flex-row transition-all duration-300" data-id="1" data-name="Hot Honey Cupped Pepperoni">
+<div class="relative w-full h-44 shrink-0 overflow-hidden bg-surface-secondary-light">
+<img class="w-full h-full object-cover" data-alt="Artisanal wood-fired Hot Honey Cupped Pepperoni pizza on a warm rustic ceramic plate, charred sourdough crust with blistered edges, crispy cupped pepperoni slices glistening with golden chili-infused wildflower honey, fresh basil leaves, soft natural morning light, warm ivory and terracotta Mediterranean dining aesthetic, shallow depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBblNwYd13KK8W0w2jsm0zqWKezEe-nI0ASXl7YG4EjYuu8USVBfbN_Jc1xAR29Xj36blNDlreRQkKCor8K5BU46BEdRazysb0ND1KcrSIns184kdHYMxlGLBxB4gz6HOsWJUC4E6iwrDeokwsg80dcR9D7-XQWe390yo7y8Of70Q3efrj2Nin9QdFz7ijaUJ7Af8IUq28SrEZxD-BMtXgAcd5xvQcXxM031yDy1To"/>
+<button aria-label="Remove Hot Honey Cupped Pepperoni from favorites" class="fav-heart-btn absolute top-3 right-3 w-10 h-10 rounded-full bg-surface-light/90 backdrop-blur-sm shadow-sm flex items-center justify-center text-secondary hover:scale-105 active:scale-90 transition-transform" type="button">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+<span class="absolute bottom-3 left-3 px-space-sm py-space-xs rounded-full bg-primary-container/90 backdrop-blur-sm text-on-primary font-label-sm text-label-sm">Wood-Fired</span>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<h3 class="font-product-title text-product-title text-text-primary-light leading-snug">Hot Honey Cupped Pepperoni</h3>
+<span class="font-price text-price text-text-primary-light shrink-0">$22.50</span>
+</div>
+<p class="font-body text-body text-text-secondary-light line-clamp-2">Crispy natural-casing pepperoni, fior di latte, wildflower chili honey, and 48-hour fermented sourdough.</p>
+<div class="pt-space-xs flex items-center justify-between gap-space-sm">
+<span class="font-supporting text-supporting text-success-light flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">local_fire_department</span>
+<span>Chef's pick</span>
+</span>
+<button class="add-cart-btn px-space-md py-space-sm rounded-xl bg-primary-container text-on-primary font-button text-button flex items-center gap-space-xs hover:bg-primary active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+<span>Add to Cart</span>
+</button>
+</div>
+</div>
+</article>
+<article class="fav-card bg-surface-light rounded-xl shadow-sm overflow-hidden flex flex-col transition-all duration-300" data-id="2" data-name="San Marzano Classic Margherita">
+<div class="relative w-full h-44 shrink-0 overflow-hidden bg-surface-secondary-light">
+<img class="w-full h-full object-cover" data-alt="Authentic Neapolitan San Marzano Classic Margherita pizza resting on a warm cream linen napkin and wooden board, vibrant crushed red San Marzano tomato sauce, creamy melted buffalo mozzarella pools, bright green sweet basil leaves, drizzle of cold-pressed olive oil, warm sunlit Mediterranean trattoria atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8D8Pd8MccZW2oQ964G6_W3dLhLNWLLCINlvhY8np3XzfoI6z5ofQ5ypvA4cgcjxcWbNZQup-MxvzHtZLUFB3RRnDQq6LTlg25dCUBkShkheXg1IIHRFtnDk7q47C82VFm0j12SEoaVaZkkD-KBw0kBn9kGZgk53WE5EkOfHcWkivaQO2kylA_unwHH9cRgnTF9fnHCxeEPEkaAn7qAeaTleBMWRlpF60O8ouwHj4"/>
+<button aria-label="Remove San Marzano Classic Margherita from favorites" class="fav-heart-btn absolute top-3 right-3 w-10 h-10 rounded-full bg-surface-light/90 backdrop-blur-sm shadow-sm flex items-center justify-center text-secondary hover:scale-105 active:scale-90 transition-transform" type="button">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+<span class="absolute bottom-3 left-3 px-space-sm py-space-xs rounded-full bg-surface-secondary-light/95 backdrop-blur-sm text-primary-container font-label-sm text-label-sm">Vegetarian</span>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<h3 class="font-product-title text-product-title text-text-primary-light leading-snug">San Marzano Classic Margherita</h3>
+<span class="font-price text-price text-text-primary-light shrink-0">$18.00</span>
+</div>
+<p class="font-body text-body text-text-secondary-light line-clamp-2">DOP San Marzano tomatoes, fresh buffalo mozzarella, sweet basil, and cold-pressed Sicilian olive oil.</p>
+<div class="pt-space-xs flex items-center justify-between gap-space-sm">
+<span class="font-supporting text-supporting text-text-secondary-light flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">eco</span>
+<span>Organic flour</span>
+</span>
+<button class="add-cart-btn px-space-md py-space-sm rounded-xl bg-secondary text-on-secondary font-button text-button flex items-center gap-space-xs hover:opacity-95 active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+<span>Add to Cart</span>
+</button>
+</div>
+</div>
+</article>
+<article class="fav-card bg-surface-light rounded-xl shadow-sm overflow-hidden flex flex-col transition-all duration-300" data-id="3" data-name="Garlic Herb Dough Knots">
+<div class="relative w-full h-44 shrink-0 overflow-hidden bg-surface-secondary-light">
+<img class="w-full h-full object-cover" data-alt="Warm golden-baked Garlic Herb Dough Knots piled in a handmade terracotta bowl, brushed with melted garlic butter, finely chopped fresh rosemary and parsley, dusted with aged Parmigiano-Reggiano, served beside a small ramekin of marinara sauce, warm ivory linen background, appetizing artisanal food photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXbPXXKp2Z3ndSmSbaKyL2Eprg2i9A_JPjttnJi3TVQzrrbFlsFOpRAAN8gB4OvorOvTi2Z63tZXd3uH714Ss-Y-Bm1x9kf590J03jn8ogaSsx8eMNV-6WC8kBnjp7P5KzP7oR9Mdk6e_XG0uhudxkJpfw2I6q2qDW0LPmn6ORb7h4Y8t_zMROWVdMEH9eIAaefXtEfTR5UTD2-gW1oE6aEo6I1Qgbd34d09rsbxQ"/>
+<button aria-label="Remove Garlic Herb Dough Knots from favorites" class="fav-heart-btn absolute top-3 right-3 w-10 h-10 rounded-full bg-surface-light/90 backdrop-blur-sm shadow-sm flex items-center justify-center text-secondary hover:scale-105 active:scale-90 transition-transform" type="button">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+<span class="absolute bottom-3 left-3 px-space-sm py-space-xs rounded-full bg-surface-secondary-light/95 backdrop-blur-sm text-primary-container font-label-sm text-label-sm">Shareable</span>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<h3 class="font-product-title text-product-title text-text-primary-light leading-snug">Garlic Herb Dough Knots</h3>
+<span class="font-price text-price text-text-primary-light shrink-0">$9.50</span>
+</div>
+<p class="font-body text-body text-text-secondary-light line-clamp-2">Hand-tied sourdough knots brushed with roasted garlic butter, rosemary, aged Parmigiano, and warm marinara.</p>
+<div class="pt-space-xs flex items-center justify-between gap-space-sm">
+<span class="font-supporting text-supporting text-text-secondary-light flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">bakery_dining</span>
+<span>Baked to order</span>
+</span>
+<button class="add-cart-btn px-space-md py-space-sm rounded-xl bg-primary-container text-on-primary font-button text-button flex items-center gap-space-xs hover:bg-primary active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+<span>Add to Cart</span>
+</button>
+</div>
+</div>
+</article>
+<article class="fav-card bg-surface-light rounded-xl shadow-sm overflow-hidden flex flex-col transition-all duration-300" data-id="4" data-name="Tiramisu Al Forno">
+<div class="relative w-full h-44 shrink-0 overflow-hidden bg-surface-secondary-light">
+<img class="w-full h-full object-cover" data-alt="Artisanal Tiramisu Al Forno served in a rustic cream ceramic ramekin, velvety whipped mascarpone cream layers, espresso-soaked savoiardi ladyfingers, generous dusting of rich dark Dutch-process cocoa powder, warm golden-hour café lighting, cozy Mediterranean dessert presentation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMg8V6uxVft5kxcPWQOSPplYSqReIDtrpKFhCaAd-Y2hvaWluyD_8Biujs6Q8JUu5aE26z-_NeeCZZA_nxdRuQLky_yTq9ve8icLR8f5mz1qDlomOeIxDHPGVm917Okwc6nWtBeYW0KfluzPSUlqYJ72dH3_Q9PqcEs3089nVeyAEDfE-pbLR-RDJzbudrTs06Clkpkl-cv2GUNCP2q_FunDTBeg5HvD7vuV4f9bM"/>
+<button aria-label="Remove Tiramisu Al Forno from favorites" class="fav-heart-btn absolute top-3 right-3 w-10 h-10 rounded-full bg-surface-light/90 backdrop-blur-sm shadow-sm flex items-center justify-center text-secondary hover:scale-105 active:scale-90 transition-transform" type="button">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+<span class="absolute bottom-3 left-3 px-space-sm py-space-xs rounded-full bg-tertiary-fixed/95 backdrop-blur-sm text-on-tertiary-fixed-variant font-label-sm text-label-sm">Dolci</span>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<h3 class="font-product-title text-product-title text-text-primary-light leading-snug">Tiramisu Al Forno</h3>
+<span class="font-price text-price text-text-primary-light shrink-0">$11.00</span>
+</div>
+<p class="font-body text-body text-text-secondary-light line-clamp-2">Espresso-soaked savoiardi, whipped mascarpone zabaglione, and single-origin dark cocoa dusting.</p>
+<div class="pt-space-xs flex items-center justify-between gap-space-sm">
+<span class="font-supporting text-supporting text-text-secondary-light flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">coffee</span>
+<span>House-made</span>
+</span>
+<button class="add-cart-btn px-space-md py-space-sm rounded-xl bg-secondary text-on-secondary font-button text-button flex items-center gap-space-xs hover:opacity-95 active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+<span>Add to Cart</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+<div class="hidden flex-col items-center justify-center text-center py-space-xl px-space-lg bg-surface-light rounded-xl shadow-sm gap-space-md" id="empty-favorites">
+<div class="w-16 h-16 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[32px]">favorite</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<h3 class="font-section-heading text-section-heading text-text-primary-light">Your favorites list is resting</h3>
+<p class="font-body text-body text-text-secondary-light max-w-xs">Tap the heart on any wood-fired pizza, knot, or dolci to keep your cravings close.</p>
+</div>
+<button class="px-space-lg py-space-sm rounded-xl bg-primary-container text-on-primary font-button text-button active:scale-95 transition-transform" id="restore-favorites-btn" type="button">
+      Restore Saved Items
+    </button>
+</div>
+<div class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-40 px-space-md py-space-sm rounded-full bg-primary-container text-on-primary shadow-md flex items-center gap-space-md max-w-[90vw]" id="toast-banner">
+<span class="font-supporting text-supporting truncate" id="toast-message">Removed from favorites</span>
+<button class="font-label-sm text-label-sm uppercase tracking-wider text-tertiary-fixed-dim hover:underline shrink-0" id="toast-undo-btn" type="button">Undo</button>
+</div>
+</div>
+<script>
+  (function () {
+    const list = document.getElementById('favorites-list');
+    const countBadge = document.getElementById('fav-count-badge');
+    const emptyState = document.getElementById('empty-favorites');
+    const restoreBtn = document.getElementById('restore-favorites-btn');
+    const addAllBtn = document.getElementById('add-all-btn');
+    const toast = document.getElementById('toast-banner');
+    const toastMessage = document.getElementById('toast-message');
+    const toastUndoBtn = document.getElementById('toast-undo-btn');
+
+    let lastRemovedCard = null;
+    let toastTimer = null;
+
+    function updateCount() {
+      const visibleCards = list.querySelectorAll('.fav-card:not(.hidden)').length;
+      countBadge.textContent = visibleCards === 1 ? '1 item' : `${visibleCards} items`;
+      if (visibleCards === 0) {
+        emptyState.classList.remove('hidden');
+        emptyState.classList.add('flex');
+        addAllBtn.classList.add('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+        emptyState.classList.remove('flex');
+        addAllBtn.classList.remove('hidden');
+      }
+    }
+
+    function showToast(message, showUndo) {
+      toastMessage.textContent = message;
+      toastUndoBtn.style.display = showUndo ? 'inline-block' : 'none';
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3500);
+    }
+
+    list.addEventListener('click', (e) => {
+      const heartBtn = e.target.closest('.fav-heart-btn');
+      if (heartBtn) {
+        const card = heartBtn.closest('.fav-card');
+        lastRemovedCard = card;
+        card.style.opacity = '0';
+        card.style.transform = 'scale(0.96)';
+        setTimeout(() => {
+          card.classList.add('hidden');
+          card.style.opacity = '';
+          card.style.transform = '';
+          updateCount();
+          showToast(`Removed ${card.dataset.name}`, true);
+        }, 200);
+        return;
+      }
+
+      const addBtn = e.target.closest('.add-cart-btn');
+      if (addBtn) {
+        const originalHTML = addBtn.innerHTML;
+        addBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">check</span><span>Added</span>';
+        addBtn.disabled = true;
+        setTimeout(() => {
+          addBtn.innerHTML = originalHTML;
+          addBtn.disabled = false;
+        }, 1200);
+      }
+    });
+
+    toastUndoBtn.addEventListener('click', () => {
+      if (lastRemovedCard) {
+        lastRemovedCard.classList.remove('hidden');
+        lastRemovedCard = null;
+        updateCount();
+        toast.classList.add('hidden');
+      }
+    });
+
+    restoreBtn.addEventListener('click', () => {
+      list.querySelectorAll('.fav-card').forEach((card) => card.classList.remove('hidden'));
+      updateCount();
+    });
+
+    addAllBtn.addEventListener('click', () => {
+      const visibleBtns = list.querySelectorAll('.fav-card:not(.hidden) .add-cart-btn');
+      visibleBtns.forEach((btn) => btn.click());
+      showToast(`Added ${visibleBtns.length} items to your cart`, false);
+    });
+  })();
+</script></main></body></html>

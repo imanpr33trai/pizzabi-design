@@ -1,6 +1,7 @@
 package com.example.data
 
 import com.example.R
+import com.example.model.CuratedCollection
 import com.example.model.DeliveryAddress
 import com.example.model.DietaryBadge
 import com.example.model.ExtraTopping
@@ -42,6 +43,91 @@ object PizzabiCatalog {
   const val HEARTH_CRAFT_URL =
     "https://lh3.googleusercontent.com/aida-public/AB6AXuDn4fLsvwZbXS3Wk2UcZp0W4nf7qn3__sbstzheUYIpF2LYVsnqeZFgSrtriIjx21nzD94Z9SwLpslhZmIl6foYJW_eplavvYWz3lsOsQLWehneYlZallX_Ey3nKCr7cyYkwNQ_jxToMItDUB2nTPKEe6ipLo7qbw6aPtGINfxISyJ42upzT4EwQ9pqm2pPmjOGgK8TfvAcJ_BmeZoErikxnPE3-LyFks1gPTFVk8M"
 
+  const val ROMANA_CRISPY_URL =
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuAnvn2K6Tv7AOzVMhlfOQQh3kCegBps4THEKKT41Ar91xPlGeCz3DmaXnG3M_rejYoRP2sZ1YQXcqnsDi66wn358_irPx6nyxT2RQHwAGSJpTe6_h8ZHooBZSvor4HXLqspgSYawxiTs9ectixoBq5gqYukmHlvbMChnLUWqVwrRxFZD4yry7lc_yOFc_QZ0JXtW0WHcu4azFaTi18IR16xu-pQJcstTORH7fJLWOk"
+
+  const val CALZONE_URL =
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuACrNLsxC1OAXE-6m5i-6yrKgyi_ZVAy1VrNWILAfhy5Lw6C-a6IYbBP_Llnp949m53NbyKPuGqE317-ls0lbIaqSEwiwA-JUTuZ0eBxsWlQzcXM0Waq5hcxcw8Ydi-SnVXvSY7W2bQMcWFk90l_5Its72QQiuYqiu_Icwgl35c0F7opDhKc6dNY5PK4S6hk0DI5bOfxarCDFZY9tVFH0yzyWFlfm4oxnGad8D6TFo"
+
+  const val FRESH_SALAD_URL =
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuBDtg7Y2SxwQBplkOOnojq2PnSSjVXNd6Vsu-RpzBqxkEQnLdjjbaZRbRMjwMkM89suRBOMO38GTO_uNqhWbN6euwV7yUUHB9MmUL-T__pkIUiD44dTbV6Yf7pGLApVX8JdZFW0LkXHsd42RIjFgQJDaBgAa-rm-0KbJ5_yd7CTeEVanJ95Tp9G-j-7f79qJ2x6zaoi7S-UE8f9U2Moqzn90AiLgZncfnl6D1jTe-Q"
+
+  const val TIRAMISU_URL =
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuCMg8V6uxVft5kxcPWQOSPplYSqReIDtrpKFhCaAd-Y2hvaWluyD_8Biujs6Q8JUu5aE26z-_NeeCZZA_nxdRuQLky_yTq9ve8icLR8f5mz1qDlomOeIxDHPGVm917Okwc6nWtBeYW0KfluzPSUlqYJ72dH3_Q9PqcEs3089nVeyAEDfE-pbLR-RDJzbudrTs06Clkpkl-cv2GUNCP2q_FunDTBeg5HvD7vuV4f9bM"
+
+  const val DOLCI_DRINKS_URL =
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuBLSy8JCYr79lU8K7FDzatW_E69G4fsSirZOnUpZKXoyUKsBf_xlOGcIofck0fgn-qPw2FIuEt0tuHmyFjTpGtDetjpCIxS0DNlv7a_Ver1upab6ZdbSC7q8AUNoYIvEWBSgw_tE3Kvd48zBAoI45YOJN0qB-0cFlj1gGN-2frlPB5MFS2HX2BTnS4YRGHrpz1N0iFCX5XXQRRilGHGVw5WyLAcdpZK_H4h15-wRBI"
+
+  val curatedCollections: List<CuratedCollection> =
+    listOf(
+      CuratedCollection(
+        id = "wood_fired_neapolitan",
+        title = "Wood-Fired Neapolitan",
+        subtitle = "12 artisanal pizzas • 48-hour fermented dough",
+        badgeLabel = "850°F Stone Deck",
+        filterGroup = "wood-fired",
+        itemCountLabel = "12 items",
+        isPopular = true,
+        imageUrl = MARGHERITA_URL,
+        fallbackResId = R.drawable.img_pizza_margherita_1795872894103,
+      ),
+      CuratedCollection(
+        id = "romana_crispy",
+        title = "Romana Crispy",
+        subtitle = "Thin-rolled Roman crusts with audible crunch",
+        badgeLabel = "Stone Crisp Bake",
+        filterGroup = "crispy",
+        itemCountLabel = "8 items",
+        isPopular = false,
+        imageUrl = ROMANA_CRISPY_URL,
+        fallbackResId = R.drawable.img_pizza_truffle_1795872895656,
+      ),
+      CuratedCollection(
+        id = "artisanal_calzones",
+        title = "Artisanal Calzones",
+        subtitle = "Folded sourdough pockets with bubbling mozzarella",
+        badgeLabel = "Folded Hearth",
+        filterGroup = "crispy",
+        itemCountLabel = "5 items",
+        isPopular = false,
+        imageUrl = CALZONE_URL,
+        fallbackResId = R.drawable.img_pizza_pepperoni_1795872895235,
+      ),
+      CuratedCollection(
+        id = "signature_sides",
+        title = "Signature Sides & Knots",
+        subtitle = "Hand-tied garlic herb knots & whipped burrata focaccia",
+        badgeLabel = "Baked to Order",
+        filterGroup = "sides",
+        itemCountLabel = "9 items",
+        isPopular = false,
+        imageUrl = GARLIC_KNOTS_URL,
+        fallbackResId = R.drawable.img_garlic_knots_1795872894878,
+      ),
+      CuratedCollection(
+        id = "fresh_salads",
+        title = "Fresh Salads",
+        subtitle = "Crisp Mediterranean greens, olives & aged pecorino",
+        badgeLabel = "Farm Harvest",
+        filterGroup = "sides",
+        itemCountLabel = "6 items",
+        isPopular = false,
+        imageUrl = FRESH_SALAD_URL,
+        fallbackResId = R.drawable.img_garlic_knots_1795872894878,
+      ),
+      CuratedCollection(
+        id = "dolci_drinks",
+        title = "Dolci & Italian Drinks",
+        subtitle = "House-made Tiramisu Al Forno & Sicilian craft sodas",
+        badgeLabel = "Dolci & Spritz",
+        filterGroup = "dolci",
+        itemCountLabel = "7 items",
+        isPopular = false,
+        imageUrl = DOLCI_DRINKS_URL,
+        fallbackResId = R.drawable.img_pizza_margherita_1795872894103,
+      ),
+    )
+
   val menuItems: List<MenuItem> =
     listOf(
       MenuItem(
@@ -67,6 +153,8 @@ object PizzabiCatalog {
         personalPrice = 14.00,
         mediumPrice = 16.50,
         largePrice = 21.00,
+        isChefPick = true,
+        collectionIds = listOf("wood_fired_neapolitan"),
       ),
       MenuItem(
         id = "hot_honey_pepperoni",
@@ -92,6 +180,9 @@ object PizzabiCatalog {
         personalPrice = 16.00,
         mediumPrice = 19.00,
         largePrice = 23.50,
+        isChefPick = true,
+        isQuickCraving = true,
+        collectionIds = listOf("wood_fired_neapolitan"),
       ),
       MenuItem(
         id = "wild_truffle_shiitake",
@@ -116,6 +207,8 @@ object PizzabiCatalog {
         personalPrice = 18.00,
         mediumPrice = 21.00,
         largePrice = 25.50,
+        isChefPick = true,
+        collectionIds = listOf("wood_fired_neapolitan", "romana_crispy"),
       ),
       MenuItem(
         id = "diavola_calabrese",
@@ -140,6 +233,8 @@ object PizzabiCatalog {
         personalPrice = 16.50,
         mediumPrice = 19.50,
         largePrice = 24.00,
+        isQuickCraving = true,
+        collectionIds = listOf("wood_fired_neapolitan"),
       ),
       MenuItem(
         id = "burrata_marinara_gf",
@@ -164,6 +259,9 @@ object PizzabiCatalog {
         personalPrice = 15.00,
         mediumPrice = 17.50,
         largePrice = 22.00,
+        isVegan = true,
+        isGlutenFree = true,
+        collectionIds = listOf("wood_fired_neapolitan"),
       ),
       MenuItem(
         id = "cacio_pepe_bianca",
@@ -188,6 +286,51 @@ object PizzabiCatalog {
         personalPrice = 15.50,
         mediumPrice = 18.50,
         largePrice = 23.00,
+        collectionIds = listOf("wood_fired_neapolitan", "romana_crispy"),
+      ),
+      MenuItem(
+        id = "romana_crudo_arugula",
+        name = "Romana Crudo & Wild Arugula",
+        description =
+          "Ultra-crispy thin Roman crust with prosciutto crudo, peppery baby arugula, shaved Parmigiano & lemon EVOO.",
+        basePrice = 19.50,
+        rating = 4.87,
+        reviewCount = 152,
+        prepTime = "12-16 min",
+        prepMinutes = 13,
+        metaTag = "Thin Roman",
+        category = MenuCategory.WOOD_FIRED,
+        badge = DietaryBadge.CHEF_SPECIAL,
+        calories = 670,
+        isVegetarian = false,
+        isSpicy = false,
+        isPizza = true,
+        imageResId = R.drawable.img_pizza_truffle_1795872895656,
+        imageUrl = ROMANA_CRISPY_URL,
+        isChefPick = true,
+        collectionIds = listOf("romana_crispy"),
+      ),
+      MenuItem(
+        id = "artisanal_ricotta_calzone",
+        name = "Baked Ricotta & San Marzano Calzone",
+        description =
+          "Golden semolina-dusted sourdough folded around creamy sheep ricotta, fior di latte, basil & warm marinara.",
+        basePrice = 17.50,
+        rating = 4.83,
+        reviewCount = 119,
+        prepTime = "16-20 min",
+        prepMinutes = 17,
+        metaTag = "Folded Hearth",
+        category = MenuCategory.WOOD_FIRED,
+        badge = DietaryBadge.VEGETARIAN,
+        calories = 750,
+        isVegetarian = true,
+        isSpicy = false,
+        isPizza = true,
+        imageResId = R.drawable.img_pizza_pepperoni_1795872895235,
+        imageUrl = CALZONE_URL,
+        isChefPick = true,
+        collectionIds = listOf("artisanal_calzones"),
       ),
       MenuItem(
         id = "garlic_herb_knots",
@@ -208,6 +351,8 @@ object PizzabiCatalog {
         isPizza = false,
         imageResId = R.drawable.img_garlic_knots_1795872894878,
         imageUrl = GARLIC_KNOTS_URL,
+        isQuickCraving = true,
+        collectionIds = listOf("signature_sides"),
       ),
       MenuItem(
         id = "truffle_burrata_knots",
@@ -228,6 +373,53 @@ object PizzabiCatalog {
         isPizza = false,
         imageResId = R.drawable.img_garlic_knots_1795872894878,
         imageUrl = GARLIC_KNOTS_URL,
+        isChefPick = true,
+        collectionIds = listOf("signature_sides"),
+      ),
+      MenuItem(
+        id = "radicchio_arugula_salad",
+        name = "Mediterranean Radicchio Salad",
+        description =
+          "Crisp radicchio & baby arugula with heirloom cherry tomatoes, Kalamata olives, pecorino & oregano vinaigrette.",
+        basePrice = 13.50,
+        rating = 4.78,
+        reviewCount = 134,
+        prepTime = "8-12 min",
+        prepMinutes = 9,
+        metaTag = "Fresh Harvest",
+        category = MenuCategory.SIGNATURE_SIDES,
+        badge = DietaryBadge.VEGETARIAN,
+        calories = 310,
+        isVegetarian = true,
+        isSpicy = false,
+        isPizza = false,
+        imageResId = R.drawable.img_garlic_knots_1795872894878,
+        imageUrl = FRESH_SALAD_URL,
+        isGlutenFree = true,
+        collectionIds = listOf("fresh_salads", "signature_sides"),
+      ),
+      MenuItem(
+        id = "tiramisu_al_forno",
+        name = "Tiramisu Al Forno",
+        description =
+          "Espresso-soaked savoiardi, whipped mascarpone zabaglione & single-origin dark Dutch cocoa dusting.",
+        basePrice = 11.00,
+        rating = 4.94,
+        reviewCount = 285,
+        prepTime = "Chilled",
+        prepMinutes = 5,
+        metaTag = "House-made Dolci",
+        category = MenuCategory.SIGNATURE_SIDES,
+        badge = DietaryBadge.CHEF_SPECIAL,
+        calories = 420,
+        isVegetarian = true,
+        isSpicy = false,
+        isPizza = false,
+        imageResId = R.drawable.img_garlic_knots_1795872894878,
+        imageUrl = TIRAMISU_URL,
+        isChefPick = true,
+        isQuickCraving = true,
+        collectionIds = listOf("dolci_drinks"),
       ),
       MenuItem(
         id = "blood_orange_aranciata",
@@ -247,7 +439,10 @@ object PizzabiCatalog {
         isSpicy = false,
         isPizza = false,
         imageResId = R.drawable.img_pizza_margherita_1795872894103,
-        imageUrl = MARGHERITA_URL,
+        imageUrl = DOLCI_DRINKS_URL,
+        isVegan = true,
+        isGlutenFree = true,
+        collectionIds = listOf("dolci_drinks"),
       ),
       MenuItem(
         id = "chinotto_espresso_soda",
@@ -267,7 +462,10 @@ object PizzabiCatalog {
         isSpicy = false,
         isPizza = false,
         imageResId = R.drawable.img_pizza_truffle_1795872895656,
-        imageUrl = TRUFFLE_URL,
+        imageUrl = DOLCI_DRINKS_URL,
+        isVegan = true,
+        isGlutenFree = true,
+        collectionIds = listOf("dolci_drinks"),
       ),
     )
 

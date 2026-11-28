@@ -31,8 +31,10 @@ import com.example.data.PizzabiCatalog
 import com.example.model.MenuCategory
 import com.example.model.PaymentSimulationOutcome
 import com.example.model.PaymentStatusMode
+import com.example.model.SearchDesignMode
 import com.example.ui.components.AddressSelectorBottomSheet
 import com.example.ui.components.CulinaryFiltersBottomSheet
+import com.example.ui.components.DesignSwitcherOverlay
 import com.example.ui.components.PizzabiBottomNavigationBar
 import com.example.ui.components.PizzabiDelightToast
 import com.example.ui.components.PizzabiHomeTopBar
@@ -41,8 +43,10 @@ import com.example.ui.components.TopLevelDestination
 import com.example.ui.screens.AddDeliveryAddressScreen
 import com.example.ui.screens.CartReviewScreen
 import com.example.ui.screens.CategoriesScreen
+import com.example.ui.screens.CategoryProductsScreen
 import com.example.ui.screens.DeliveryDetailsScreen
 import com.example.ui.screens.DeliveryRadiusAlertScreen
+import com.example.ui.screens.FavoritesScreen
 import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.LiveOrderTrackingScreen
 import com.example.ui.screens.OrdersScreen
@@ -53,6 +57,8 @@ import com.example.ui.screens.PaymentStatusScreen
 import com.example.ui.screens.PaymentSuccessScreen
 import com.example.ui.screens.PizzaCustomizerScreen
 import com.example.ui.screens.ProfileScreen
+import com.example.ui.screens.SearchResultsFiltersScreen
+import com.example.ui.screens.SearchScreen
 import com.example.ui.screens.ShoppingCartScreen
 import com.example.ui.theme.PizzabiTheme
 import com.example.viewmodel.PizzabiViewModel
@@ -74,10 +80,18 @@ object PizzabiRoutes {
   const val PAYMENT_STATUS = "payment_status/{mode}"
   const val PAYMENT_SUCCESS = "payment_success"
   const val OVEN_SLOT_EXPIRED = "oven_slot_expired"
+  const val FAVORITES = "favorites"
+  const val SEARCH = "search"
+  const val SEARCH_RESULTS = "search_results/{openFilter}"
+  const val CATEGORY_PRODUCTS = "category_products/{collectionId}"
 
   fun customizer(pizzaId: String) = "customizer/$pizzaId"
 
   fun paymentStatus(mode: PaymentStatusMode) = "payment_status/${mode.name}"
+
+  fun searchResults(openFilter: Boolean) = "search_results/$openFilter"
+
+  fun categoryProducts(collectionId: String) = "category_products/$collectionId"
 }
 
 class MainActivity : ComponentActivity() {
@@ -181,7 +195,13 @@ fun PizzabiAppShell(
                   viewModel.updateSearchQuery("Truffle")
                   viewModel.showToast("Voice search: \"Truffle\"")
                 },
-                onOpenFilters = { showFilterSheet = true },
+                onOpenFilters = {
+                  if (uiState.discovery.searchDesignMode == SearchDesignMode.RESULTS_FILTERS) {
+                    navController.navigate(PizzabiRoutes.searchResults(openFilter = true))
+                  } else {
+                    showFilterSheet = true
+                  }
+                },
                 onHeroOrderNow = {
                   viewModel.setPromoApplied(true)
                   navController.navigate(PizzabiRoutes.customizer("hot_honey_pepperoni"))
@@ -194,8 +214,16 @@ fun PizzabiAppShell(
                 onQuickAdd = viewModel::quickAddMenuItem,
                 onUpdateCartQuantity = viewModel::updateCartItemQuantity,
                 onViewAllSides = {
-                  viewModel.selectCategory(MenuCategory.SIGNATURE_SIDES)
-                  navigateTopLevel(TopLevelDestination.CATEGORIES)
+                  viewModel.selectCollection("signature_sides")
+                  navController.navigate(PizzabiRoutes.categoryProducts("signature_sides"))
+                },
+                onOpenSearchStudio = {
+                  when (uiState.discovery.searchDesignMode) {
+                    SearchDesignMode.DEDICATED_SEARCH -> navController.navigate(PizzabiRoutes.SEARCH)
+                    SearchDesignMode.RESULTS_FILTERS ->
+                      navController.navigate(PizzabiRoutes.searchResults(openFilter = false))
+                    SearchDesignMode.HOME_INLINE -> navController.navigate(PizzabiRoutes.SEARCH)
+                  }
                 },
               )
             }
@@ -210,6 +238,10 @@ fun PizzabiAppShell(
                 onToggleFavorite = viewModel::toggleFavorite,
                 onQuickAdd = viewModel::quickAddMenuItem,
                 onUpdateCartQuantity = viewModel::updateCartItemQuantity,
+                onOpenCollection = { collectionId ->
+                  viewModel.selectCollection(collectionId)
+                  navController.navigate(PizzabiRoutes.categoryProducts(collectionId))
+                },
               )
             }
 
@@ -254,6 +286,7 @@ fun PizzabiAppShell(
                   navController.navigate(PizzabiRoutes.customizer(pizzaId))
                 },
                 onShowToast = viewModel::showToast,
+                onOpenFavoritesScreen = { navController.navigate(PizzabiRoutes.FAVORITES) },
               )
             }
 
@@ -553,8 +586,119 @@ fun PizzabiAppShell(
                 onShowToast = viewModel::showToast,
               )
             }
+
+            composable(PizzabiRoutes.FAVORITES) {
+              FavoritesScreen(
+                uiState = uiState,
+                onBackClick = { navController.popBackStack() },
+                onToggleTheme = viewModel::toggleTheme,
+                onProfileClick = { navigateTopLevel(TopLevelDestination.PROFILE) },
+                onSetFavorite = viewModel::setFavorite,
+                onQuickAdd = viewModel::quickAddMenuItem,
+                onAddAllFavorites = viewModel::addAllFavoritesToCart,
+                onRestoreDefaults = viewModel::restoreDefaultFavorites,
+                onOpenPizzaCustomizer = { pizzaId ->
+                  navController.navigate(PizzabiRoutes.customizer(pizzaId))
+                },
+              )
+            }
+
+            composable(PizzabiRoutes.SEARCH) {
+              SearchScreen(
+                uiState = uiState,
+                onBackClick = { navController.popBackStack() },
+                onToggleTheme = viewModel::toggleTheme,
+                onProfileClick = { navigateTopLevel(TopLevelDestination.PROFILE) },
+                onQueryChange = viewModel::updateSearchQuery,
+                onSubmitSearch = { query ->
+                  viewModel.updateSearchQuery(query)
+                  viewModel.addRecentSearch(query)
+                  navController.navigate(PizzabiRoutes.searchResults(openFilter = false))
+                },
+                onOpenFilterResults = {
+                  navController.navigate(PizzabiRoutes.searchResults(openFilter = true))
+                },
+                onRemoveRecentSearch = viewModel::removeRecentSearch,
+                onClearRecentSearches = viewModel::clearRecentSearches,
+                onQuickAdd = viewModel::quickAddMenuItem,
+                onOpenPizzaCustomizer = { pizzaId ->
+                  navController.navigate(PizzabiRoutes.customizer(pizzaId))
+                },
+              )
+            }
+
+            composable(
+              route = PizzabiRoutes.SEARCH_RESULTS,
+              arguments = listOf(navArgument("openFilter") { type = NavType.BoolType }),
+            ) { backStackEntry ->
+              val openFilter = backStackEntry.arguments?.getBoolean("openFilter") ?: false
+              SearchResultsFiltersScreen(
+                uiState = uiState,
+                openFilterInitially = openFilter,
+                onBackClick = { navController.popBackStack() },
+                onToggleTheme = viewModel::toggleTheme,
+                onProfileClick = { navigateTopLevel(TopLevelDestination.PROFILE) },
+                onQueryChange = viewModel::updateSearchQuery,
+                onToggleVegetarian = viewModel::toggleVegetarianFilter,
+                onToggleVegan = viewModel::toggleVeganFilter,
+                onToggleGlutenFree = viewModel::toggleGlutenFreeFilter,
+                onMaxPriceChange = viewModel::setMaxPriceFilter,
+                onSelectMinRating = viewModel::setMinRatingFilter,
+                onToggleInStockSlot = viewModel::toggleInStockSlotOnly,
+                onCycleSort = viewModel::updateSortOption,
+                onResetFilters = viewModel::resetMenuFiltersOnly,
+                onQuickAdd = viewModel::quickAddMenuItem,
+                onUpdateCartQuantity = viewModel::updateCartItemQuantity,
+                onOpenPizzaCustomizer = { pizzaId ->
+                  navController.navigate(PizzabiRoutes.customizer(pizzaId))
+                },
+              )
+            }
+
+            composable(
+              route = PizzabiRoutes.CATEGORY_PRODUCTS,
+              arguments = listOf(navArgument("collectionId") { type = NavType.StringType }),
+            ) { backStackEntry ->
+              val collectionId =
+                backStackEntry.arguments?.getString("collectionId") ?: "wood_fired_neapolitan"
+              CategoryProductsScreen(
+                collectionId = collectionId,
+                uiState = uiState,
+                onBackClick = { navController.popBackStack() },
+                onToggleTheme = viewModel::toggleTheme,
+                onProfileClick = { navigateTopLevel(TopLevelDestination.PROFILE) },
+                onOpenFilterSheet = {
+                  navController.navigate(PizzabiRoutes.searchResults(openFilter = true))
+                },
+                onOpenPizzaCustomizer = { pizzaId ->
+                  navController.navigate(PizzabiRoutes.customizer(pizzaId))
+                },
+                onQuickAdd = viewModel::quickAddMenuItem,
+                onUpdateCartQuantity = viewModel::updateCartItemQuantity,
+              )
+            }
           }
         }
+
+        // Hideable Side Design Switcher (switches duplicate designs + jumps between screens)
+        DesignSwitcherOverlay(
+          discovery = uiState.discovery,
+          onSetHidden = viewModel::setDesignSwitcherHidden,
+          onSelectCategoriesMode = viewModel::setCategoriesDesignMode,
+          onSelectSearchMode = viewModel::setSearchDesignMode,
+          onSelectFavoritesMode = viewModel::setFavoritesDesignMode,
+          onNavigateRoute = { route ->
+            when (route) {
+              PizzabiRoutes.HOME -> navigateTopLevel(TopLevelDestination.HOME)
+              PizzabiRoutes.CATEGORIES -> navigateTopLevel(TopLevelDestination.CATEGORIES)
+              PizzabiRoutes.CART -> navigateTopLevel(TopLevelDestination.CART)
+              PizzabiRoutes.ORDERS -> navigateTopLevel(TopLevelDestination.ORDERS)
+              PizzabiRoutes.PROFILE -> navigateTopLevel(TopLevelDestination.PROFILE)
+              else -> navController.navigate(route) { launchSingleTop = true }
+            }
+          },
+          modifier = Modifier.align(Alignment.CenterEnd),
+        )
 
         // Delight micro-experience toast floating cleanly above bottom bar
         PizzabiDelightToast(

@@ -2,6 +2,42 @@ package com.example.model
 
 import androidx.annotation.DrawableRes
 
+enum class CategoriesDesignMode(val label: String) {
+  GRID_2COL("2-Col Grid"),
+  CURATED_LIST("Classic List"),
+}
+
+enum class SearchDesignMode(val label: String) {
+  DEDICATED_SEARCH("Search Studio"),
+  RESULTS_FILTERS("Results & Filter Sheet"),
+  HOME_INLINE("Home Inline"),
+}
+
+enum class FavoritesDesignMode(val label: String) {
+  DEDICATED_FAVORITES("Favorites Screen"),
+  PROFILE_SAVED("Profile Section"),
+}
+
+enum class CategoryCollectionFilter(val label: String, val key: String) {
+  ALL("All", "all"),
+  WOOD_FIRED("Wood-Fired", "wood-fired"),
+  CRISPY("Crispy & Folded", "crispy"),
+  SIDES("Sides & Salads", "sides"),
+  DOLCI("Dolci", "dolci"),
+}
+
+data class CuratedCollection(
+  val id: String,
+  val title: String,
+  val subtitle: String,
+  val badgeLabel: String,
+  val filterGroup: String,
+  val itemCountLabel: String,
+  val isPopular: Boolean = false,
+  val imageUrl: String,
+  @DrawableRes val fallbackResId: Int,
+)
+
 enum class MenuCategory(val label: String) {
   ALL("All"),
   WOOD_FIRED("Wood-Fired Classic"),
@@ -52,6 +88,12 @@ data class MenuItem(
   val personalPrice: Double = (basePrice - 3.0).coerceAtLeast(12.0),
   val mediumPrice: Double = basePrice,
   val largePrice: Double = basePrice + 4.5,
+  val isVegan: Boolean = false,
+  val isGlutenFree: Boolean = false,
+  val isChefPick: Boolean = false,
+  val inStockNextSlot: Boolean = true,
+  val isQuickCraving: Boolean = false,
+  val collectionIds: List<String> = emptyList(),
 )
 
 enum class PizzaSize(val label: String, val slices: String) {

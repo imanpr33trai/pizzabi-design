@@ -2,12 +2,16 @@ package com.example
 
 import com.example.data.PizzabiCatalog
 import com.example.model.CartItem
+import com.example.model.CategoriesDesignMode
+import com.example.model.CategoryCollectionFilter
 import com.example.model.CrustOption
 import com.example.model.DeliveryAddress
 import com.example.model.DropOffPreference
+import com.example.model.FavoritesDesignMode
 import com.example.model.MenuCategory
 import com.example.model.PaymentOptionId
 import com.example.model.PizzaSize
+import com.example.model.SearchDesignMode
 import com.example.viewmodel.PizzabiViewModel
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -124,5 +128,28 @@ class ExampleUnitTest {
     assertEquals(3, DropOffPreference.entries.size)
     assertEquals("Razorpay UPI", PaymentOptionId.UPI_SAVED.gatewayLabel)
     assertEquals("Leave at Door", DropOffPreference.LEAVE_AT_DOOR.label)
+  }
+
+  @Test
+  fun curated_collections_all_have_matching_menu_items() {
+    assertEquals(6, PizzabiCatalog.curatedCollections.size)
+    PizzabiCatalog.curatedCollections.forEach { collection ->
+      assertTrue(
+        "Expected at least one menu item mapped to collection ${collection.id}",
+        PizzabiCatalog.menuItems.any { collection.id in it.collectionIds },
+      )
+    }
+  }
+
+  @Test
+  fun dietary_flags_quick_cravings_and_design_switcher_modes_are_configured() {
+    assertTrue(PizzabiCatalog.menuItems.any { it.isVegan })
+    assertTrue(PizzabiCatalog.menuItems.any { it.isGlutenFree })
+    assertTrue(PizzabiCatalog.menuItems.any { it.isChefPick })
+    assertTrue(PizzabiCatalog.menuItems.any { it.isQuickCraving })
+    assertEquals(2, CategoriesDesignMode.entries.size)
+    assertEquals(3, SearchDesignMode.entries.size)
+    assertEquals(2, FavoritesDesignMode.entries.size)
+    assertEquals(5, CategoryCollectionFilter.entries.size)
   }
 }

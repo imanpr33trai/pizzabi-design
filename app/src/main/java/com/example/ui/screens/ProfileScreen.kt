@@ -57,6 +57,7 @@ fun ProfileScreen(
   onOpenPizzaCustomizer: (String) -> Unit,
   onShowToast: (String) -> Unit,
   modifier: Modifier = Modifier,
+  onOpenFavoritesScreen: () -> Unit = {},
 ) {
   val colors = MaterialTheme.pizzabiColors
   val favoritePizzas = PizzabiCatalog.menuItems.filter { it.id in uiState.favorites }
@@ -236,11 +237,30 @@ fun ProfileScreen(
       // Saved Favorites
       item {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-          Text(
-            text = "Saved Artisanal Pies (${favoritePizzas.size})",
-            style = MaterialTheme.typography.titleMedium,
-            color = colors.textPrimary,
-          )
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+          ) {
+            Text(
+              text = "Saved Artisanal Pies (${favoritePizzas.size})",
+              style = MaterialTheme.typography.titleMedium,
+              color = colors.textPrimary,
+            )
+            Surface(
+              onClick = onOpenFavoritesScreen,
+              shape = RoundedCornerShape(50),
+              color = colors.brandOliveSoft,
+              modifier = Modifier.testTag("profile_open_favorites_btn"),
+            ) {
+              Text(
+                text = "Open Gallery",
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                color = colors.brandOliveText,
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+              )
+            }
+          }
           if (favoritePizzas.isEmpty()) {
             Surface(
               shape = RoundedCornerShape(16.dp),

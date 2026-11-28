@@ -1,0 +1,308 @@
+<!-- Pizzabi - Category Products -->
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;min-height:100vh;}body{overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#263A30",
+        "primary-olive": "#263A30",
+        "terracotta": "#C65B3D",
+        "terracotta-hover": "#B34F33",
+        "brass": "#C6A15B",
+        "brass-light": "#F7F0E3",
+        "sage": "#84947B",
+        "sage-light": "#EDF2EB",
+        "background-light": "#F7F3EA",
+        "surface-light": "#FFFFFF",
+        "surface-secondary": "#F0ECE2",
+        "border-light": "#E7E0D4",
+        "text-primary": "#30251F",
+        "text-secondary": "#756D63",
+        "background-dark": "#141B17",
+        "surface-dark": "#1D2721",
+        "surface-elevated-dark": "#253128",
+        "border-dark": "#38443A",
+        "text-primary-dark": "#F4F0E7",
+        "text-secondary-dark": "#B8B5A9",
+        "accent-dark": "#D6B875"
+      },
+      borderRadius: {
+        "DEFAULT": "0.25rem",
+        "lg": "0.5rem",
+        "xl": "0.75rem",
+        "2xl": "1rem",
+        "full": "9999px"
+      },
+      spacing: {
+        "margin": "1rem",
+        "space-xs": "0.25rem",
+        "space-sm": "0.5rem",
+        "space-md": "0.875rem",
+        "space-lg": "1.25rem",
+        "space-xl": "2rem"
+      },
+      fontFamily: {
+        "body": ["Plus Jakarta Sans", "sans-serif"],
+        "display": ["Plus Jakarta Sans", "sans-serif"]
+      }
+    }
+  }
+};</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background-light dark:bg-background-dark text-text-primary dark:text-text-primary-dark font-body antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-border-light/80 dark:border-border-dark pt-safe transition-colors"><div class="h-14 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="Go back" class="w-10 h-10 -ml-1 flex items-center justify-center rounded-full text-text-primary dark:text-text-primary-dark hover:bg-surface-secondary dark:hover:bg-surface-dark transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[22px]">arrow_back</span></button><img alt="Pizzabi Brand Emblem" class="h-6 w-auto object-contain dark:brightness-125" src="https://lh3.googleusercontent.com/aida/ALJJyrA1XhrsF1ettVA_gz1zreN8sDLAtegjEHPizbUEh2NvExb4PVj-A9pX4FUfhoUEEkL3x5tFKkRhFsQ9c95X_N9bz_w4SFhGZ19pqaJYI4NUCfsfoxc42k4qOvNGIqszqs0X8zuuDPATmXxmFvvxajiJ_YML8HchkudxAZausXNjVyIhqfXNEBiJXigEAWmgPozoYo3ZAi5QYB_1VhLRTbInCdIysgSfbVvV9xcGH7kv"/><h1 class="font-display font-bold text-[17px] tracking-tight text-text-primary dark:text-text-primary-dark truncate">Pizza Customizer</h1></div><div class="flex items-center gap-space-xs"><button aria-label="Toggle theme" class="w-9 h-9 flex items-center justify-center rounded-full text-text-secondary dark:text-text-secondary-dark hover:text-text-primary dark:hover:text-text-primary-dark hover:bg-surface-secondary dark:hover:bg-surface-dark transition-colors" onclick="document.documentElement.classList.toggle('dark')" type="button"><span class="material-symbols-outlined text-[19px]">light_mode</span></button><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1.5 ring-border-light dark:ring-border-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXWGS-nlRAzhRBhZWC8ZW1Yn_1mr56DqH8-OfSKutunNMcJxZ6kRNiP0-oEJuev4C4Lcb3pOlP9kDhzTyIwMly0LymvXmOe-hViThTLhbivJDzpV5JSwjlJF6h8rgDzZ_8CbmOY-cXuqi50NaCktCmGz2v7MdqjVNKqYmQGFxBJRGSzn7nRUVYtxgo1wMjIu-XaVreZgRkgoAWdAxZB7-zIjDQZyRz9lJL_QfRZrs"/></div></div></header><main class="flex-1 w-full bg-background-light dark:bg-background-dark pt-14 pb-safe transition-colors"><div class="flex flex-col w-full pb-8">
+<!-- Category Subheader & Filter Trigger -->
+<div class="px-margin pt-space-md pb-space-sm flex items-start justify-between gap-space-sm">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm uppercase">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+          850°F Stone Deck
+        </span>
+</div>
+<h2 class="font-screen-heading text-screen-heading text-text-primary-light mt-1.5 truncate">
+        Wood-Fired Neapolitan
+      </h2>
+<p class="font-supporting text-supporting text-text-secondary-light mt-0.5">
+        12 artisanal pizzas • 48-hour fermented dough
+      </p>
+</div>
+<button aria-label="Filter and sort pizzas" class="shrink-0 w-10 h-10 rounded-full bg-surface-light shadow-sm flex items-center justify-center text-text-primary-light active:scale-95 transition-transform" id="sortToggleBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</button>
+</div>
+<!-- Horizontal Quick-Filter Chips -->
+<div aria-label="Pizza dietary and chef filters" class="px-margin py-space-sm flex items-center gap-space-sm overflow-x-auto" role="tablist">
+<button class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary font-button text-button transition-all active:scale-95" data-filter="all" type="button">
+      All
+    </button>
+<button class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface-secondary-light text-text-primary-light font-button text-button transition-all active:scale-95 flex items-center gap-1.5" data-filter="veg" type="button">
+<span class="material-symbols-outlined text-[16px] text-success-light" style="font-variation-settings: 'FILL' 1;">eco</span>
+      Vegetarian
+    </button>
+<button class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface-secondary-light text-text-primary-light font-button text-button transition-all active:scale-95 flex items-center gap-1.5" data-filter="spicy" type="button">
+<span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">whatshot</span>
+      Spicy
+    </button>
+<button class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface-secondary-light text-text-primary-light font-button text-button transition-all active:scale-95 flex items-center gap-1.5" data-filter="chef" type="button">
+<span class="material-symbols-outlined text-[16px] text-on-tertiary-fixed-variant" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+      Chef's Pick
+    </button>
+</div>
+<!-- Product Cards List -->
+<div class="px-margin mt-space-sm flex flex-col gap-space-md" id="pizzaList">
+<!-- Card 1: Hot Honey Cupped Pepperoni -->
+<article class="pizza-card w-full bg-surface-light rounded-2xl shadow-sm overflow-hidden flex flex-col transition-all" data-tags="spicy chef">
+<div class="relative w-full h-48 bg-surface-secondary-light overflow-hidden">
+<img alt="Hot Honey Cupped Pepperoni Pizza" class="w-full h-full object-cover" data-alt="Artisanal wood-fired Neapolitan pizza topped with crispy cupped pepperoni, melted fior di latte mozzarella, charred blistered crust, and a glistening drizzle of golden hot honey, photographed from a 45-degree angle on a warm terracotta and cream linen table in soft natural Mediterranean sunlight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTrrHro5kiVNjxXr9FuZCxTDn_-t680edwy9vSzYHZpetsx1BJ3JH8pJ0wKKF8Dc3kU_hnHrcFUMCaUP4ITGWuPd0QmdEvm0GFz_VPkVZy8cQkDOS6uDzVkln1jq6UBDyFNbuYDGgwanDnUfWVogcGjlOLzg4R1JCfWibAe_FWiGcLcirGiPJJoXDoUe6YkDedBGI296Al-4dnhyA0wtGhrpO_m6K7Ojs3ckl-AzY"/>
+<div class="absolute top-3 left-3 flex items-center gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm uppercase flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">whatshot</span>
+            Spicy
+          </span>
+<span class="px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm uppercase flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+            Chef's Pick
+          </span>
+</div>
+<div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-surface-light/95 backdrop-blur-sm shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-on-tertiary-fixed-variant" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-text-primary-light">4.9</span>
+</div>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<h3 class="font-product-title text-product-title text-text-primary-light">
+            Hot Honey Cupped Pepperoni
+          </h3>
+</div>
+<p class="font-body text-body text-text-secondary-light line-clamp-2">
+          Charred sourdough crust, crushed San Marzano tomatoes, fior di latte, crispy Ezzo pepperoni, and Calabrian chili blossom honey.
+        </p>
+<div class="pt-space-xs flex items-center justify-between gap-space-sm">
+<span class="font-price text-price text-text-primary-light">$20.50</span>
+<div class="add-control">
+<button class="add-btn px-4 py-2 rounded-xl bg-secondary text-on-secondary font-button text-button flex items-center gap-1 active:scale-95 transition-transform shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+              Add
+            </button>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 2: San Marzano Classic Margherita -->
+<article class="pizza-card w-full bg-surface-light rounded-2xl shadow-sm overflow-hidden flex flex-col transition-all" data-tags="veg chef">
+<div class="relative w-full h-48 bg-surface-secondary-light overflow-hidden">
+<img alt="San Marzano Classic Margherita Pizza" class="w-full h-full object-cover" data-alt="Authentic wood-fired Neapolitan Margherita pizza with vibrant red San Marzano tomato sauce, creamy puddles of fresh buffalo mozzarella, whole sweet basil leaves, and an airy leopard-spotted crust on a warm stone surface in golden afternoon light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC14vGyvfmExXbpOYXUGF3OrXEqZoMxWkemS5lQb2U9H86K2FlzeDu8hwX6di-wMRp8ME8FL_xU-AnEjm9c-mxVGv7cXJBBVO8pBGVjvdc6zCnAsYtEq4uHCreb6GLkIS1RnKKukr01-nDM5tWxuq-UmOlmZe3LgLySIRudQy4jVRcdbXk2mKydcrERyY5RYMJK1kYS2kOC1CQge2ME-JueOeEGbyhTW2_P-TywZ-Q"/>
+<div class="absolute top-3 left-3 flex items-center gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm uppercase flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">eco</span>
+            Veg
+          </span>
+<span class="px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm uppercase flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+            Chef's Pick
+          </span>
+</div>
+<div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-surface-light/95 backdrop-blur-sm shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-on-tertiary-fixed-variant" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-text-primary-light">4.9</span>
+</div>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<h3 class="font-product-title text-product-title text-text-primary-light">
+          San Marzano Classic Margherita
+        </h3>
+<p class="font-body text-body text-text-secondary-light line-clamp-2">
+          DOP San Marzano crushed tomatoes, fresh buffalo mozzarella, torn sweet basil, and cold-pressed Sicilian extra virgin olive oil.
+        </p>
+<div class="pt-space-xs flex items-center justify-between gap-space-sm">
+<span class="font-price text-price text-text-primary-light">$16.50</span>
+<div class="add-control">
+<button class="add-btn px-4 py-2 rounded-xl bg-secondary text-on-secondary font-button text-button flex items-center gap-1 active:scale-95 transition-transform shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+              Add
+            </button>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 3: Truffle & Wild Mushroom -->
+<article class="pizza-card w-full bg-surface-light rounded-2xl shadow-sm overflow-hidden flex flex-col transition-all" data-tags="veg">
+<div class="relative w-full h-48 bg-surface-secondary-light overflow-hidden">
+<img alt="Truffle and Wild Mushroom Pizza" class="w-full h-full object-cover" data-alt="Gourmet white Neapolitan wood-fired pizza topped with roasted wild cremini and chanterelle mushrooms, creamy fontina cheese, fresh thyme sprigs, and shaved black truffle over a blistered golden crust, styled on warm ivory ceramic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDT3EaRTsp2S_UAwVq6FGFzWMModbpIc2DW9sDmdamgAKAd4CAvqSD0egEuhbpQLsLNPdXrPOGk5otSDl1ve7YODuMwapz9HfALVyWSYv9yqWwWjDKblKL3dz9KhUeFy5IzMxdfPHMZydWkGpKIQlCuV8UUQV4Z9x2vRn0BOE9KU2OoIrwt-UZT0GuqRFJGV6u0WQnH6NItNv3skdbnv9e-kyej9s91v08SnHwlYrA"/>
+<div class="absolute top-3 left-3 flex items-center gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm uppercase flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">eco</span>
+            Veg
+          </span>
+</div>
+<div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-surface-light/95 backdrop-blur-sm shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-on-tertiary-fixed-variant" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-text-primary-light">4.8</span>
+</div>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<h3 class="font-product-title text-product-title text-text-primary-light">
+          Truffle &amp; Wild Mushroom
+        </h3>
+<p class="font-body text-body text-text-secondary-light line-clamp-2">
+          Roasted cremini &amp; chanterelle mushrooms, aged fontina, caramelized shallots, lemon thyme, and Umbrian black truffle oil.
+        </p>
+<div class="pt-space-xs flex items-center justify-between gap-space-sm">
+<span class="font-price text-price text-text-primary-light">$22.00</span>
+<div class="add-control">
+<button class="add-btn px-4 py-2 rounded-xl bg-secondary text-on-secondary font-button text-button flex items-center gap-1 active:scale-95 transition-transform shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+              Add
+            </button>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 4: Diavola & Calabrian Chili -->
+<article class="pizza-card w-full bg-surface-light rounded-2xl shadow-sm overflow-hidden flex flex-col transition-all" data-tags="spicy">
+<div class="relative w-full h-48 bg-surface-secondary-light overflow-hidden">
+<img alt="Diavola and Calabrian Chili Pizza" class="w-full h-full object-cover" data-alt="Fiery wood-fired Diavola Neapolitan pizza with spicy soppressata salami, crushed red Calabrian chilies, melted smoked provolone, and charred crust edges, photographed in warm artisanal lighting with rustic olive wood accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqU_UwnNyaZG72i3LsdUynimPHlVuUDne4TqWaRIAW8k4RrzL5vdNTC6oOIMtXVDEgLcVyk_Ni635TH8JcQZeYkYzybLO9YxhU2SVD7LvMGVlADhq9QCbUKJp2OhgB_beUcer8x2LCtll4ogDtbosnT2PkRurh0fRbDJ2FLYSGm3tI0JS8PxYkkUZwg1pO9pvwtWh4KmYcBTs6uWnad6_n0Xc3gAz2OuZ9qovDwW8"/>
+<div class="absolute top-3 left-3 flex items-center gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm uppercase flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">whatshot</span>
+            Spicy
+          </span>
+</div>
+<div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-surface-light/95 backdrop-blur-sm shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-on-tertiary-fixed-variant" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-text-primary-light">4.9</span>
+</div>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<h3 class="font-product-title text-product-title text-text-primary-light">
+          Diavola &amp; Calabrian Chili
+        </h3>
+<p class="font-body text-body text-text-secondary-light line-clamp-2">
+          Spicy soppressata, crushed Calabrian chilies, smoked provolone, San Marzano tomato base, and oregano-infused olive oil.
+        </p>
+<div class="pt-space-xs flex items-center justify-between gap-space-sm">
+<span class="font-price text-price text-text-primary-light">$19.50</span>
+<div class="add-control">
+<button class="add-btn px-4 py-2 rounded-xl bg-secondary text-on-secondary font-button text-button flex items-center gap-1 active:scale-95 transition-transform shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+              Add
+            </button>
+</div>
+</div>
+</div>
+</article>
+</div>
+</div>
+<script>
+  (function () {
+    const chips = document.querySelectorAll('.filter-chip');
+    const cards = document.querySelectorAll('.pizza-card');
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const filter = chip.getAttribute('data-filter');
+
+        chips.forEach((c) => {
+          c.classList.remove('bg-primary-container', 'text-on-primary');
+          c.classList.add('bg-surface-secondary-light', 'text-text-primary-light');
+        });
+        chip.classList.remove('bg-surface-secondary-light', 'text-text-primary-light');
+        chip.classList.add('bg-primary-container', 'text-on-primary');
+
+        cards.forEach((card) => {
+          const tags = card.getAttribute('data-tags') || '';
+          if (filter === 'all' || tags.includes(filter)) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    document.querySelectorAll('.add-control').forEach((container) => {
+      const renderAddButton = () => {
+        container.innerHTML = `
+          <button type="button" class="add-btn px-4 py-2 rounded-xl bg-secondary text-on-secondary font-button text-button flex items-center gap-1 active:scale-95 transition-transform shadow-sm">
+            <span class="material-symbols-outlined text-[18px]">add</span>
+            Add
+          </button>
+        `;
+        container.querySelector('.add-btn').addEventListener('click', () => renderStepper(1));
+      };
+
+      const renderStepper = (qty) => {
+        if (qty <= 0) {
+          renderAddButton();
+          return;
+        }
+        container.innerHTML = `
+          <div class="flex items-center gap-2 bg-surface-secondary-light rounded-full px-2 py-1">
+            <button type="button" class="qty-dec w-7 h-7 rounded-full bg-surface-light text-text-primary-light flex items-center justify-center active:scale-90 transition-transform shadow-sm" aria-label="Decrease quantity">
+              <span class="material-symbols-outlined text-[16px]">remove</span>
+            </button>
+            <span class="font-button text-button text-text-primary-light min-w-[1.25rem] text-center">${qty}</span>
+            <button type="button" class="qty-inc w-7 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center active:scale-90 transition-transform shadow-sm" aria-label="Increase quantity">
+              <span class="material-symbols-outlined text-[16px]">add</span>
+            </button>
+          </div>
+        `;
+        container.querySelector('.qty-dec').addEventListener('click', () => renderStepper(qty - 1));
+        container.querySelector('.qty-inc').addEventListener('click', () => renderStepper(qty + 1));
+      };
+
+      const initialBtn = container.querySelector('.add-btn');
+      if (initialBtn) {
+        initialBtn.addEventListener('click', () => renderStepper(1));
+      }
+    });
+  })();
+</script></main></body></html>

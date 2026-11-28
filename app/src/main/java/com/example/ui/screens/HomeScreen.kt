@@ -98,6 +98,7 @@ fun HomeScreen(
   onUpdateCartQuantity: (String, Int) -> Unit,
   onViewAllSides: () -> Unit,
   modifier: Modifier = Modifier,
+  onOpenSearchStudio: (() -> Unit)? = null,
 ) {
   val colors = MaterialTheme.pizzabiColors
   val pizzaItems =
@@ -127,10 +128,15 @@ fun HomeScreen(
       item {
         SearchAndFilterHub(
           query = uiState.searchQuery,
-          hasActiveFilters = uiState.filterVegetarianOnly || uiState.filterSpicyOnly,
+          hasActiveFilters =
+            uiState.filterVegetarianOnly ||
+              uiState.filterSpicyOnly ||
+              uiState.discovery.filterVeganOnly ||
+              uiState.discovery.filterGlutenFreeOnly,
           onQueryChange = onSearchChange,
           onMicClick = onMicClick,
           onFilterClick = onOpenFilters,
+          onSearchIconClick = onOpenSearchStudio,
         )
       }
 
@@ -391,6 +397,7 @@ private fun SearchAndFilterHub(
   onQueryChange: (String) -> Unit,
   onMicClick: () -> Unit,
   onFilterClick: () -> Unit,
+  onSearchIconClick: (() -> Unit)? = null,
 ) {
   val colors = MaterialTheme.pizzabiColors
   Row(
@@ -410,9 +417,15 @@ private fun SearchAndFilterHub(
       ) {
         Icon(
           imageVector = Icons.Filled.Search,
-          contentDescription = null,
-          tint = colors.textSecondary,
-          modifier = Modifier.size(20.dp),
+          contentDescription = if (onSearchIconClick != null) "Open full search" else null,
+          tint = colors.brandOliveText,
+          modifier =
+            Modifier
+              .size(22.dp)
+              .clip(CircleShape)
+              .let { mod ->
+                if (onSearchIconClick != null) mod.clickable(onClick = onSearchIconClick) else mod
+              },
         )
         Spacer(modifier = Modifier.width(8.dp))
         Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
