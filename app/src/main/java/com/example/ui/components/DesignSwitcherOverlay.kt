@@ -32,6 +32,8 @@ import androidx.compose.material.icons.filled.DashboardCustomize
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Layers
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.ReceiptLong
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Visibility
@@ -62,6 +64,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.model.CategoriesDesignMode
 import com.example.model.FavoritesDesignMode
+import com.example.model.OrdersDesignMode
+import com.example.model.ProfileDesignMode
 import com.example.model.SearchDesignMode
 import com.example.ui.theme.pizzabiColors
 import com.example.viewmodel.DiscoveryAndSwitcherState
@@ -76,6 +80,8 @@ fun DesignSwitcherOverlay(
   onSelectFavoritesMode: (FavoritesDesignMode) -> Unit,
   onNavigateRoute: (String) -> Unit,
   modifier: Modifier = Modifier,
+  onSelectOrdersMode: (OrdersDesignMode) -> Unit = {},
+  onSelectProfileMode: (ProfileDesignMode) -> Unit = {},
 ) {
   val colors = MaterialTheme.pizzabiColors
   var showSheet by remember { mutableStateOf(false) }
@@ -343,6 +349,58 @@ fun DesignSwitcherOverlay(
           }
         }
 
+        // 4. Orders Duplicate Design Switcher
+        VariantSelectorCard(
+          icon = Icons.Filled.ReceiptLong,
+          title = "Orders Design",
+          subtitle = "Switch between My Orders Hub and Classic Orders List",
+        ) {
+          FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+          ) {
+            OrdersDesignMode.entries.forEach { mode ->
+              val selected = discovery.ordersDesignMode == mode
+              SwitcherChoiceChip(
+                label = mode.label,
+                selected = selected,
+                onClick = {
+                  onSelectOrdersMode(mode)
+                  onNavigateRoute("orders")
+                  showSheet = false
+                },
+                testTag = "switcher_orders_${mode.name}",
+              )
+            }
+          }
+        }
+
+        // 5. Profile Duplicate Design Switcher
+        VariantSelectorCard(
+          icon = Icons.Filled.Person,
+          title = "Profile & Account Design",
+          subtitle = "Switch between Profile Account Hub and Classic Profile",
+        ) {
+          FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+          ) {
+            ProfileDesignMode.entries.forEach { mode ->
+              val selected = discovery.profileDesignMode == mode
+              SwitcherChoiceChip(
+                label = mode.label,
+                selected = selected,
+                onClick = {
+                  onSelectProfileMode(mode)
+                  onNavigateRoute("profile")
+                  showSheet = false
+                },
+                testTag = "switcher_profile_${mode.name}",
+              )
+            }
+          }
+        }
+
         // Quick Jump to All Stitch Screens
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
           Row(
@@ -365,6 +423,44 @@ fun DesignSwitcherOverlay(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
           ) {
+            QuickJumpPill("Order Details") {
+              onNavigateRoute("order_details")
+              showSheet = false
+            }
+            QuickJumpPill("Orders Hub") {
+              onSelectOrdersMode(OrdersDesignMode.HUB_REDESIGN)
+              onNavigateRoute("orders")
+              showSheet = false
+            }
+            QuickJumpPill("Completed Receipt") {
+              onNavigateRoute("completed_order_receipt")
+              showSheet = false
+            }
+            QuickJumpPill("Cancel & Refund") {
+              onNavigateRoute("order_cancellation_refund")
+              showSheet = false
+            }
+            QuickJumpPill("Profile Hub") {
+              onSelectProfileMode(ProfileDesignMode.ACCOUNT_HUB)
+              onNavigateRoute("profile")
+              showSheet = false
+            }
+            QuickJumpPill("Hearth Rewards") {
+              onNavigateRoute("hearth_rewards")
+              showSheet = false
+            }
+            QuickJumpPill("Payment Vault") {
+              onNavigateRoute("saved_payment_methods")
+              showSheet = false
+            }
+            QuickJumpPill("Personal & Dietary") {
+              onNavigateRoute("personal_info_dietary")
+              showSheet = false
+            }
+            QuickJumpPill("App Settings") {
+              onNavigateRoute("app_settings")
+              showSheet = false
+            }
             QuickJumpPill("Favorites") {
               onNavigateRoute("favorites")
               showSheet = false

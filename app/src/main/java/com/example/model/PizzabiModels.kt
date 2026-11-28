@@ -262,4 +262,140 @@ data class TrackedOrder(
   val courierHint: String,
   val items: List<OrderSummaryItem>,
   val isCompleted: Boolean = false,
+  val isCancelled: Boolean = false,
+  val refundReference: String = "",
+  val cancellationReason: String = "",
 )
+
+enum class OrdersDesignMode(val label: String) {
+  HUB_REDESIGN("Orders Hub"),
+  CLASSIC_LIST("Classic List"),
+}
+
+enum class ProfileDesignMode(val label: String) {
+  ACCOUNT_HUB("Account Hub"),
+  CLASSIC_PROFILE("Classic Profile"),
+}
+
+enum class ThemeAppearanceMode(val label: String, val subtitle: String) {
+  WARM_IVORY("Warm Ivory", "Artisanal Daylight"),
+  NOCTURNAL("Nocturnal", "Hearth Charcoal"),
+  OS_MATCH("OS Match", "System Sync"),
+}
+
+enum class CrustBakePreference(val label: String, val subtitle: String) {
+  LEOPARD_WELL_DONE(
+    "Leopard Charred / Well Done",
+    "Extra blistered 850°F crisp rims & charred spots",
+  ),
+  CLASSIC_SOFT(
+    "Classic Neapolitan Soft",
+    "48h pillowy fermented cornicione with tender chew",
+  ),
+  THIN_ROMAN(
+    "Thin Roman Crisp",
+    "Rolled thin for an audible cracker-crisp slice",
+  ),
+}
+
+enum class RefundDestinationMode(val label: String, val subtitle: String) {
+  ORIGINAL_METHOD("Original Payment Method", "UPI / Card • Instant or 3–5 business days"),
+  HEARTH_WALLET("Pizzabi Hearth Wallet (+5% Bonus)", "Instant credit • Extra $2.00 bonus ember"),
+}
+
+data class VaultUpiItem(
+  val id: String,
+  val vpa: String,
+  val bankLabel: String,
+  val isVerified: Boolean = true,
+  val isDefault: Boolean = false,
+)
+
+data class VaultCardItem(
+  val id: String,
+  val brand: String,
+  val lastFour: String,
+  val expiry: String,
+  val nickname: String,
+  val isDefault: Boolean = false,
+)
+
+data class HearthPerkItem(
+  val id: String,
+  val title: String,
+  val subtitle: String,
+  val badgeLabel: String,
+  val pointsRequired: Int,
+  val isClaimed: Boolean = false,
+)
+
+data class HearthRewardItem(
+  val id: String,
+  val title: String,
+  val subtitle: String,
+  val pointsCost: Int,
+  val imageUrl: String,
+  @DrawableRes val fallbackResId: Int,
+  val menuItemId: String? = null,
+)
+
+data class LoyaltyActivityItem(
+  val id: String,
+  val title: String,
+  val dateLabel: String,
+  val pointsDelta: Int,
+)
+
+data class UserProfileAccountState(
+  val fullName: String = "Alex Rivera",
+  val mobileNumber: String = "+1 (555) 019-2834",
+  val email: String = "alex.rivera@pizzabi.club",
+  val tierSubtitle: String = "Culinary Explorer • Tier: Woodfire Patron",
+  val birthdayDate: String = "October 14",
+  val dietaryTags: Set<String> = setOf("Vegetarian", "No Mushrooms"),
+  val crustBakePreference: CrustBakePreference = CrustBakePreference.LEOPARD_WELL_DONE,
+  val ecoCutleryOnly: Boolean = true,
+)
+
+data class AppSettingsState(
+  val themeAppearance: ThemeAppearanceMode = ThemeAppearanceMode.WARM_IVORY,
+  val orderOvenTrackerAlerts: Boolean = true,
+  val courierProximityPing: Boolean = true,
+  val hearthDropsPromos: Boolean = true,
+  val secretMenuWhatsapp: Boolean = false,
+  val liveHearthCamEnabled: Boolean = true,
+  val hapticsEnabled: Boolean = true,
+  val highResPhotos: Boolean = true,
+  val defaultOrderTab: String = "Active Orders",
+  val biometricCheckout: Boolean = true,
+  val cacheSizeLabel: String = "42.8 MB",
+)
+
+data class SavedPaymentVaultState(
+  val upis: List<VaultUpiItem> = emptyList(),
+  val cards: List<VaultCardItem> = emptyList(),
+  val doorstepUpiQrEnabled: Boolean = true,
+  val doorstepCodEnabled: Boolean = false,
+  val refundDestination: RefundDestinationMode = RefundDestinationMode.ORIGINAL_METHOD,
+)
+
+data class LoyaltyRewardsState(
+  val points: Int = 1420,
+  val tierName: String = "Gold Hearth Master",
+  val levelLabel: String = "Level 3",
+  val nextTierName: String = "Woodfire Maestro",
+  val pointsToNextTier: Int = 80,
+  val tierProgress: Float = 0.94f,
+  val memberQrId: String = "ID: PZB-ALX-9824",
+  val perks: List<HearthPerkItem> = emptyList(),
+  val redeemedRewardIds: Set<String> = emptySet(),
+  val activity: List<LoyaltyActivityItem> = emptyList(),
+)
+
+data class CompletedOrderFeedbackState(
+  val rating: Int = 5,
+  val selectedTags: Set<String> = setOf("Piping Hot", "Crispy Leopard Crust"),
+  val complimentText: String = "",
+  val isSubmitted: Boolean = false,
+)
+

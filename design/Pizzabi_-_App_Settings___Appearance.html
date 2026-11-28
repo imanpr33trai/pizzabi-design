@@ -1,0 +1,386 @@
+<!-- Pizzabi - App Settings & Appearance -->
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "tertiary-fixed-dim": "#e9c178", "surface-secondary-light": "#F0ECE2", "surface-tint": "#4e6358", "on-tertiary-fixed-variant": "#5d4202", "border-dark": "#38443A", "surface-container-low": "#fdf2e5", "surface-container-lowest": "#ffffff", "surface-variant": "#ece1d4", "on-tertiary-container": "#be9954", "tertiary-container": "#483200", "primary-fixed": "#d1e8d9", "on-surface-variant": "#424844", "on-secondary-container": "#741f06", "surface-container": "#f8ece0", "tertiary": "#2d1e00", "border-light": "#E7E0D4", "on-primary-container": "#8ea497", "surface-container-highest": "#ece1d4", "surface-secondary-dark": "#253128", "on-secondary-fixed": "#3b0900", "surface-container-high": "#f2e6da", "text-primary-dark": "#F4F0E7", "on-tertiary-fixed": "#271900", "success-light": "#52734F", "inverse-primary": "#b5ccbe", "on-secondary": "#ffffff", "on-primary-fixed": "#0b1f16", "primary-fixed-dim": "#b5ccbe", "inverse-on-surface": "#faefe2", "tertiary-fixed": "#ffdea5", "secondary-container": "#ff8665", "on-error": "#ffffff", "on-secondary-fixed-variant": "#81290f", "background-light": "#F7F3EA", "on-primary": "#ffffff", "on-primary-fixed-variant": "#374b41", "on-background": "#201b13", "secondary": "#a13f24", "surface-elevated-dark": "#2B382E", "outline": "#737874", "surface": "#fff8f3", "success-dark": "#91B18A", "on-surface": "#201b13", "text-primary-light": "#30251F", "primary-cta-dark": "#D47656", "error-container": "#ffdad6", "surface-dim": "#e3d8cc", "on-error-container": "#93000a", "background-dark": "#141B17", "secondary-fixed": "#ffdbd1", "surface-bright": "#fff8f3", "secondary-fixed-dim": "#ffb5a0", "background": "#fff8f3", "primary-brand-dark": "#A8B99E", "on-tertiary": "#ffffff", "surface-light": "#FFFFFF", "accent-dark": "#D6B875", "primary": "#11241b", "text-secondary-light": "#756D63", "inverse-surface": "#352f27", "primary-container": "#263a30", "outline-variant": "#c2c8c3", "text-secondary-dark": "#B8B5A9", "surface-dark": "#1D2721", "error": "#ba1a1a" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-lg": "1.25rem", "gutter": "1rem", "space-xs": "0.25rem", "space-md": "0.875rem", "margin-desktop": "2.5rem", "space-xl": "2rem", "margin": "1rem", "space-sm": "0.5rem", "gutter-desktop": "1.5rem", "margin-tablet": "1.5rem" }, fontFamily: { "product-title": ["Plus Jakarta Sans"], "button": ["Plus Jakarta Sans"], "supporting": ["Plus Jakarta Sans"], "section-heading": ["Plus Jakarta Sans"], "display": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "price": ["Plus Jakarta Sans"], "screen-heading": ["Plus Jakarta Sans"], "body": ["Plus Jakarta Sans"] }, fontSize: { "product-title": ["17px", { lineHeight: "22px", fontWeight: "600" }], "button": ["15px", { lineHeight: "20px", fontWeight: "600" }], "supporting": ["13px", { lineHeight: "18px", fontWeight: "400" }], "section-heading": ["19px", { lineHeight: "24px", fontWeight: "600" }], "display": ["30px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "700" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "600" }], "price": ["22px", { lineHeight: "26px", letterSpacing: "-0.01em", fontWeight: "700" }], "screen-heading": ["24px", { lineHeight: "30px", letterSpacing: "-0.01em", fontWeight: "700" }], "body": ["14px", { lineHeight: "20px", fontWeight: "400" }] } } } };</script><style>@layer base { html, body { width: 100%; margin: 0; padding: 0; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body min-h-full flex flex-col antialiased selection:bg-secondary/20 selection:text-secondary"><header class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(48,37,31,0.04)] pt-safe"><div class="h-16 px-gutter flex items-center justify-between"><div class="flex items-center gap-space-xs"><button aria-label="Go back" class="w-11 h-11 -ml-space-xs flex items-center justify-center rounded-full text-on-surface hover:bg-surface-secondary-light active:scale-95 transition-all" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><h1 class="font-section-heading text-section-heading text-on-surface truncate pr-space-xs">Pizzabi   App Settings &amp; Appearance</h1></div><div class="flex items-center gap-space-xs"><button aria-label="Toggle appearance" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-secondary-light active:scale-95 transition-all"><span class="material-symbols-outlined text-[22px]">dark_mode</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col flex-1 w-full bg-surface pt-16 pb-safe"><div class="flex flex-col w-full pb-10">
+<!-- Subtle Hero / Status Card -->
+<div class="px-gutter pt-space-md pb-space-xs">
+<div class="relative overflow-hidden rounded-xl bg-surface-container p-space-md shadow-sm">
+<div class="relative z-10 flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">tune</span>
+</div>
+<div class="min-w-0">
+<p class="font-section-heading text-section-heading text-on-surface truncate">Custom Kitchen Feel</p>
+<p class="font-supporting text-supporting text-on-surface-variant truncate">Fine-tuned for artisan crusts &amp; swift couriers</p>
+</div>
+</div>
+<span class="px-space-sm py-1 rounded-full bg-success-light/15 text-success-light font-label-sm text-label-sm shrink-0">V2.4 SYNCED</span>
+</div>
+</div>
+</div>
+<!-- Section 1: Appearance & Theme Selection -->
+<section class="mt-space-lg px-gutter">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]" style="font-variation-settings: 'FILL' 1;">palette</span>
+<h2 class="font-section-heading text-section-heading text-on-surface">Visual Appearance</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">3 Modes</span>
+</div>
+<!-- Theme Selectors -->
+<div class="grid grid-cols-3 gap-space-sm" id="theme-selector-group">
+<!-- Light Theme (Active Default) -->
+<button class="theme-card relative flex flex-col text-left p-space-sm rounded-xl bg-surface-container-high transition-all active:scale-[0.98] shadow-md ring-2 ring-primary-container" onclick="selectTheme(this, 'light')" type="button">
+<div class="w-full h-16 rounded-lg bg-background-light p-1.5 flex flex-col justify-between overflow-hidden shadow-sm">
+<div class="flex items-center justify-between">
+<div class="w-7 h-2 rounded bg-primary-container"></div>
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+</div>
+<div class="space-y-1">
+<div class="w-11/12 h-1.5 rounded bg-surface-variant"></div>
+<div class="w-7/12 h-1.5 rounded bg-surface-secondary-light"></div>
+</div>
+<div class="flex gap-1">
+<div class="w-4 h-2.5 rounded bg-secondary-container"></div>
+<div class="w-4 h-2.5 rounded bg-primary-fixed"></div>
+</div>
+</div>
+<div class="mt-space-xs flex items-center justify-between w-full">
+<span class="font-button text-[12px] text-on-surface leading-tight font-semibold">Warm Ivory</span>
+<span class="check-icon material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<span class="font-supporting text-[10px] text-on-surface-variant mt-0.5 line-clamp-1">Deep Olive &amp; Sun Hearth</span>
+</button>
+<!-- Dark Theme -->
+<button class="theme-card relative flex flex-col text-left p-space-sm rounded-xl bg-surface-container-low transition-all active:scale-[0.98]" onclick="selectTheme(this, 'dark')" type="button">
+<div class="w-full h-16 rounded-lg bg-background-dark p-1.5 flex flex-col justify-between overflow-hidden shadow-inner">
+<div class="flex items-center justify-between">
+<div class="w-7 h-2 rounded bg-surface-elevated-dark"></div>
+<div class="w-2 h-2 rounded-full bg-primary-brand-dark"></div>
+</div>
+<div class="space-y-1">
+<div class="w-10/12 h-1.5 rounded bg-surface-secondary-dark"></div>
+<div class="w-6/12 h-1.5 rounded bg-surface-secondary-dark"></div>
+</div>
+<div class="flex gap-1">
+<div class="w-4 h-2.5 rounded bg-primary-cta-dark"></div>
+<div class="w-4 h-2.5 rounded bg-accent-dark"></div>
+</div>
+</div>
+<div class="mt-space-xs flex items-center justify-between w-full">
+<span class="font-button text-[12px] text-on-surface leading-tight font-semibold">Nocturnal</span>
+<span class="check-icon hidden material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<span class="font-supporting text-[10px] text-on-surface-variant mt-0.5 line-clamp-1">Charcoal &amp; Sage Embers</span>
+</button>
+<!-- System Theme -->
+<button class="theme-card relative flex flex-col text-left p-space-sm rounded-xl bg-surface-container-low transition-all active:scale-[0.98]" onclick="selectTheme(this, 'system')" type="button">
+<div class="w-full h-16 rounded-lg overflow-hidden flex shadow-sm">
+<div class="w-1/2 h-full bg-background-light p-1.5 flex flex-col justify-between">
+<div class="w-5 h-1.5 rounded bg-primary-container"></div>
+<div class="w-4 h-1.5 rounded bg-surface-variant"></div>
+<div class="w-3 h-2 rounded bg-secondary-container"></div>
+</div>
+<div class="w-1/2 h-full bg-background-dark p-1.5 flex flex-col justify-between">
+<div class="w-5 h-1.5 rounded bg-surface-elevated-dark"></div>
+<div class="w-4 h-1.5 rounded bg-surface-secondary-dark"></div>
+<div class="w-3 h-2 rounded bg-primary-brand-dark"></div>
+</div>
+</div>
+<div class="mt-space-xs flex items-center justify-between w-full">
+<span class="font-button text-[12px] text-on-surface leading-tight font-semibold">OS Match</span>
+<span class="check-icon hidden material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<span class="font-supporting text-[10px] text-on-surface-variant mt-0.5 line-clamp-1">Syncs with Device</span>
+</button>
+</div>
+</section>
+<!-- Section 2: Kitchen & Delivery Alerts (Hearth Radar) -->
+<section class="mt-space-xl px-gutter">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<h2 class="font-section-heading text-section-heading text-on-surface">Kitchen &amp; Delivery Alerts</h2>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary/10 text-secondary font-label-sm text-label-sm">LIVE RADAR</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-sm space-y-space-md">
+<!-- Item 1: Oven Bake Live Ping -->
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-secondary text-[20px]" style="font-variation-settings: 'FILL' 1;">outdoor_grill</span>
+</div>
+<div class="space-y-0.5">
+<p class="font-product-title text-[15px] text-on-surface leading-tight">Oven Synchronous Bake Live Ping</p>
+<p class="font-supporting text-supporting text-on-surface-variant">Instant notification the exact moment raw dough hits our 850°F artisanal volcanic stone hearth.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0 mt-1">
+<input checked="" class="sr-only peer" onchange="togglePulse(this)" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-surface-container-lowest after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-container-lowest after:border-surface-variant after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-success-light"></div>
+</label>
+</div>
+<!-- Item 2: Courier Thermal Vault -->
+<div class="flex items-start justify-between gap-space-sm pt-space-sm">
+<div class="flex gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-primary-container text-[20px]" style="font-variation-settings: 'FILL' 1;">electric_moped</span>
+</div>
+<div class="space-y-0.5">
+<p class="font-product-title text-[15px] text-on-surface leading-tight">Courier Thermal Vault Proximity</p>
+<p class="font-supporting text-supporting text-on-surface-variant">Gentle chime when your rider reaches a 5-minute radius, holding optimal 158°F heat retention.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0 mt-1">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-surface-container-lowest after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-container-lowest after:border-surface-variant after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-success-light"></div>
+</label>
+</div>
+<!-- Item 3: Exclusive Hearth Club Drops -->
+<div class="flex items-start justify-between gap-space-sm pt-space-sm">
+<div class="flex gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-tertiary-fixed-dim text-[20px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+</div>
+<div class="space-y-0.5">
+<p class="font-product-title text-[15px] text-on-surface leading-tight">Exclusive Hearth Club Drops</p>
+<p class="font-supporting text-supporting text-on-surface-variant">Priority reserve access to seasonal white truffle oil allocations &amp; 72-hour sourdough batches.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0 mt-1">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-surface-container-lowest after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-container-lowest after:border-surface-variant after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-success-light"></div>
+</label>
+</div>
+<!-- Item 4: WhatsApp Sync -->
+<div class="flex items-start justify-between gap-space-sm pt-space-sm">
+<div class="flex gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-success-light text-[20px]">chat</span>
+</div>
+<div class="space-y-0.5">
+<div class="flex items-center gap-1.5 flex-wrap">
+<p class="font-product-title text-[15px] text-on-surface leading-tight">WhatsApp Live Tracking</p>
+<span class="text-[11px] font-label-sm px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant">+1 555-019-2834</span>
+</div>
+<p class="font-supporting text-supporting text-on-surface-variant">Dispatch paperless receipts, route maps, and oven cameras directly to your chat stream.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0 mt-1">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-surface-container-lowest after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-container-lowest after:border-surface-variant after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-success-light"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- Section 3: Visual Crust Preview (Delight Banner) -->
+<div class="mt-space-lg px-gutter">
+<div class="relative rounded-xl overflow-hidden shadow-sm h-36 bg-surface-container-high flex items-end">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Close up mouth-watering macro shot of Neapolitan artisan pizza baking inside wood fired oven with blistering leopard spotted crust bubbling buffalo mozzarella fresh basil and charred embers with warm golden hearth glow" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAPVK5JyE-Itrq_pNsItLXEm_QU1frKCzZf7lvRUa76F5_X9_DmJUdxCxHLSH4J-wyZubEK56RQPbB_yioaT3-EEyQVcMDVr6jZ0-A_DyjHkMdp0slFkRlMbpvBUTT0Z9qwtRjpPTt7ymKIvd3svNh9tomUZptoTqOjmqkQxf-8JAiKmrjZmjtf5b4sc-T3C5gec1Y19grmeeNIFqrFopHUHCzC4g6PrMW2YOL-Uys')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/40 to-transparent"></div>
+<div class="relative z-10 p-space-md flex items-center justify-between w-full">
+<div>
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim uppercase tracking-wider">Hearth Cam Preview</span>
+<p class="font-product-title text-[15px] text-on-primary">Ultra-definition crust streams</p>
+</div>
+<span class="material-symbols-outlined text-on-primary text-[22px]">videocam</span>
+</div>
+</div>
+</div>
+<!-- Section 4: App Experience & Sensory Controls -->
+<section class="mt-space-xl px-gutter">
+<div class="flex items-center gap-space-xs mb-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]" style="font-variation-settings: 'FILL' 1;">magic_button</span>
+<h2 class="font-section-heading text-section-heading text-on-surface">App Experience &amp; Data</h2>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<!-- Haptic Feedback -->
+<div class="p-space-md flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface text-[18px]">vibration</span>
+</div>
+<div class="min-w-0">
+<p class="font-product-title text-[15px] text-on-surface">Haptic Crust Physics</p>
+<p class="font-supporting text-supporting text-on-surface-variant truncate">Tactile clicks when rotating pies or dusting semolina</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-surface-container-lowest after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-container-lowest after:border-surface-variant after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-success-light"></div>
+</label>
+</div>
+<!-- High-Res Food Photography -->
+<div class="p-space-md flex items-center justify-between gap-space-sm bg-surface-container-low/40">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface text-[18px]">photo_camera</span>
+</div>
+<div class="min-w-0">
+<p class="font-product-title text-[15px] text-on-surface">4K Blistered Crust Previews</p>
+<p class="font-supporting text-supporting text-on-surface-variant truncate">Full sensory resolution on Wi-Fi connections</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant">Wi-Fi Only</span>
+</div>
+<!-- Language & Regional Standard -->
+<button class="w-full p-space-md flex items-center justify-between gap-space-sm text-left hover:bg-surface-container-high transition-colors active:scale-[0.99]" type="button">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface text-[18px]">language</span>
+</div>
+<div class="min-w-0">
+<p class="font-product-title text-[15px] text-on-surface">Language &amp; Units</p>
+<p class="font-supporting text-supporting text-on-surface-variant truncate">English (US) • Imperial (°F, miles, oz)</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Section 5: Privacy, Security & Data Sanitization -->
+<section class="mt-space-xl px-gutter">
+<div class="flex items-center gap-space-xs mb-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]" style="font-variation-settings: 'FILL' 1;">security</span>
+<h2 class="font-section-heading text-section-heading text-on-surface">Security &amp; Privacy</h2>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm divide-y-0 space-y-space-xs p-space-sm">
+<!-- Biometric Login -->
+<div class="p-space-sm flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">fingerprint</span>
+</div>
+<div class="min-w-0">
+<p class="font-product-title text-[15px] text-on-surface">Biometric Fast Checkout</p>
+<p class="font-supporting text-supporting text-on-surface-variant truncate">Face ID / Touch ID for repeat pie ordering</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-surface-container-lowest after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-container-lowest after:border-surface-variant after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-success-light"></div>
+</label>
+</div>
+<!-- Clear Cache Action Link -->
+<div class="pt-space-xs">
+<button class="w-full p-space-sm rounded-lg flex items-center justify-between text-left hover:bg-surface-container transition-colors active:scale-[0.99]" onclick="showFeedback('App search cache cleared!')" type="button">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface text-[18px]">cached</span>
+</div>
+<div class="min-w-0">
+<p class="font-button text-[14px] text-on-surface">Purge Cache &amp; Custom Dough Specs</p>
+<p class="font-supporting text-supporting text-on-surface-variant">Frees 42.8 MB of locally saved dough textures</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">chevron_right</span>
+</button>
+</div>
+<!-- Delete Account & Anonymize Link -->
+<div class="pt-space-xs">
+<button class="w-full p-space-sm rounded-lg flex items-center justify-between text-left hover:bg-error-container/20 transition-colors active:scale-[0.99]" onclick="confirmPurge()" type="button">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-8 h-8 rounded-lg bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">person_remove</span>
+</div>
+<div class="min-w-0">
+<p class="font-button text-[14px] text-error font-medium">Delete Account &amp; Anonymize Data</p>
+<p class="font-supporting text-supporting text-error/70">Permanent erasure under culinary privacy law</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-error/60 text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Interactive Toast Feedback -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-primary text-on-primary px-4 py-2 rounded-full shadow-xl flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 z-50" id="toast-pill">
+<span class="material-symbols-outlined text-[18px] text-secondary-fixed">check_circle</span>
+<span class="font-supporting text-supporting" id="toast-text">Preference updated</span>
+</div>
+<!-- Section 6: Footer Branding & Legal -->
+<footer class="mt-space-xl px-gutter flex flex-col items-center text-center space-y-space-md">
+<!-- Emblem -->
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center shadow-inner">
+<span class="material-symbols-outlined text-secondary text-[24px]" style="font-variation-settings: 'FILL' 1;">local_pizza</span>
+</div>
+<div class="space-y-1">
+<p class="font-button text-[13px] text-on-surface font-semibold tracking-wide">Pizzabi Artisanal Kitchen Ltd.</p>
+<p class="font-supporting text-[11px] text-on-surface-variant">Version 2.4.0 (Build 491) • Crafted with Fermented Love</p>
+</div>
+<!-- Legal Links -->
+<div class="flex items-center justify-center gap-4 flex-wrap pt-space-xs">
+<a class="font-supporting text-supporting text-on-surface-variant hover:text-secondary transition-colors underline underline-offset-4 decoration-surface-variant" href="#terms">Terms of Service</a>
+<span class="w-1 h-1 rounded-full bg-surface-variant"></span>
+<a class="font-supporting text-supporting text-on-surface-variant hover:text-secondary transition-colors underline underline-offset-4 decoration-surface-variant" href="#privacy">Privacy Policy</a>
+<span class="w-1 h-1 rounded-full bg-surface-variant"></span>
+<a class="font-supporting text-supporting text-on-surface-variant hover:text-secondary transition-colors underline underline-offset-4 decoration-surface-variant" href="#charter">Thermal Quality Charter</a>
+</div>
+<p class="font-supporting text-[11px] text-outline pt-space-xs max-w-xs leading-normal">
+      Every pizza logged through Pizzabi is backed by our 850°F guarantee: delivered crisp, piping hot, or baked anew.
+    </p>
+</footer>
+</div>
+<script>
+  function selectTheme(buttonElement, mode) {
+    const parent = document.getElementById('theme-selector-group');
+    if (!parent) return;
+
+    const cards = parent.querySelectorAll('.theme-card');
+    cards.forEach(card => {
+      card.classList.remove('bg-surface-container-high', 'ring-2', 'ring-primary-container', 'shadow-md');
+      card.classList.add('bg-surface-container-low');
+      const check = card.querySelector('.check-icon');
+      if (check) check.classList.add('hidden');
+    });
+
+    buttonElement.classList.remove('bg-surface-container-low');
+    buttonElement.classList.add('bg-surface-container-high', 'ring-2', 'ring-primary-container', 'shadow-md');
+    const activeCheck = buttonElement.querySelector('.check-icon');
+    if (activeCheck) activeCheck.classList.remove('hidden');
+
+    const names = {
+      'light': 'Warm Ivory theme enabled',
+      'dark': 'Nocturnal Dark preview set',
+      'system': 'System default synced'
+    };
+    showFeedback(names[mode] || 'Theme preference updated');
+  }
+
+  function showFeedback(message) {
+    const toast = document.getElementById('toast-pill');
+    const toastText = document.getElementById('toast-text');
+    if (!toast || !toastText) return;
+
+    toastText.innerText = message;
+    toast.classList.remove('opacity-0', 'pointer-events-none');
+    toast.classList.add('opacity-100');
+
+    setTimeout(() => {
+      toast.classList.remove('opacity-100');
+      toast.classList.add('opacity-0', 'pointer-events-none');
+    }, 2400);
+  }
+
+  function togglePulse(checkbox) {
+    if (checkbox.checked) {
+      showFeedback('Synchronous hearth radar connected');
+    } else {
+      showFeedback('Hearth push ping paused');
+    }
+  }
+
+  function confirmPurge() {
+    if (confirm("Permanently erase your Pizzabi profile and saved flavor profiles?")) {
+      showFeedback('Account removal requested.');
+    }
+  }
+</script></main></body></html>

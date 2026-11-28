@@ -5,12 +5,17 @@ import com.example.model.CuratedCollection
 import com.example.model.DeliveryAddress
 import com.example.model.DietaryBadge
 import com.example.model.ExtraTopping
+import com.example.model.HearthPerkItem
+import com.example.model.HearthRewardItem
+import com.example.model.LoyaltyActivityItem
 import com.example.model.MenuCategory
 import com.example.model.MenuItem
 import com.example.model.OrderSummaryItem
 import com.example.model.OrderTimelineStep
 import com.example.model.PairingItem
 import com.example.model.TrackedOrder
+import com.example.model.VaultCardItem
+import com.example.model.VaultUpiItem
 
 object PizzabiCatalog {
   const val LOGO_URL =
@@ -57,6 +62,21 @@ object PizzabiCatalog {
 
   const val DOLCI_DRINKS_URL =
     "https://lh3.googleusercontent.com/aida-public/AB6AXuBLSy8JCYr79lU8K7FDzatW_E69G4fsSirZOnUpZKXoyUKsBf_xlOGcIofck0fgn-qPw2FIuEt0tuHmyFjTpGtDetjpCIxS0DNlv7a_Ver1upab6ZdbSC7q8AUNoYIvEWBSgw_tE3Kvd48zBAoI45YOJN0qB-0cFlj1gGN-2frlPB5MFS2HX2BTnS4YRGHrpz1N0iFCX5XXQRRilGHGVw5WyLAcdpZK_H4h15-wRBI"
+
+  const val COURIER_MARCO_DOSSIER_URL =
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuCeep0_276-izzlJe7kmsYv2OvJWhzwF6WJ9Rd4yQ0f75YCPo42udtf07JOSAfodDJRZgfx15quEV2L-FQ3RdfuRUKzoAv050GzTI8K-6krB5OADmrn_PxPgov3Sujqq_5aeK07WCYphOboNi1Y7-JtM0GfTNoKNDLEzeIM4VUoUSthB7jFgBkCSwhxbgb1qgd3eyFGKdyJUr72dA_K5hKHLdU0cnbUV_sFLmt-i6Y"
+
+  const val HEARTH_CAM_PREVIEW_URL =
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuAPVK5JyE-Itrq_pNsItLXEm_QU1frKCzZf7lvRUa76F5_X9_DmJUdxCxHLSH4J-wyZubEK56RQPbB_yioaT3-EEyQVcMDVr6jZ0-A_DyjHkMdp0slFkRlMbpvBUTT0Z9qwtRjpPTt7ymKIvd3svNh9tomUZptoTqOjmqkQxf-8JAiKmrjZmjtf5b4sc-T3C5gec1Y19grmeeNIFqrFopHUHCzC4g6PrMW2YOL-Uys"
+
+  const val EVOO_REWARD_URL =
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuCH8KGWnIujAiveXaq1RSDIaB8CLU8S6XN2iwVY3YOUsCpgqCexpLC0WqLcVn5TOUYwUucKr9ICNfppmSprTEH9MMOlTtt5yDL0rpDWpkRvVwVhCx7WpAbh8F1mI_Ek6VHZHoBE8HotSOoRtUET37DF9j9B4pbtSy-It7PpZgPYArYrU1e0L9lLJl9P12Ur5lTrJ9EVaj24q3Qo38tZnaLc_5StIhtUykqWuPci-HA"
+
+  const val DIAVOLA_ORDER_URL =
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuCWMyT_JBZsjSRMLY7zpCHabFBnyBiKPzMUWz7lBdNQSwTfgTtKzfTUBwNQIiSzlj22TEs_Ld3UfNx82toBPlGnCnj8zGtH-Hd5Mjx7T3fvIZcAS5tUDSeFFXdIiwyVRpVMKDwO2l-fiwoiCEkBtV--UN3AI-NtIzJVuuv32SXsQ0f5Gprglse_NxTdV1_Z_rEdabxkmP5VHKRs0PaEd6gDYtU8GsBF2OgBj2Qxtns"
+
+  const val VERACE_ORDER_URL =
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuDPjmqFUAuXlHD702oWtRNUjECCU3tA_8KVhbpf9MrW7CNyens3jeq5kN8r4OcV-k1JI_2yG9OimarROnDgbWN5CIn2HCDfS8WOmBABBDEAuw7irpjEscd2qgbzYxSIlvX1AsZmcw0pm_TmSbHVeV-ZZ0UxeHJ8M1oHIkKEjyBpJvzLhRHdp7REs4z8jLCeTM_VnuVuYLBOM98nlEAe745f5c6zFj_mE3RPYy26Ga4"
 
   val curatedCollections: List<CuratedCollection> =
     listOf(
@@ -641,11 +661,55 @@ object PizzabiCatalog {
   val defaultPastOrders: List<TrackedOrder> =
     listOf(
       TrackedOrder(
-        orderNumber = "#PZB-88410",
-        etaWindow = "Delivered Nov 21",
-        etaDetail = "Delivered in 27 mins • Crispness rated 5.0",
+        orderNumber = "#PZB-87102",
+        etaWindow = "Delivered Hot • 7:42 PM",
+        etaDetail = "Delivered in 27 mins • Thermal Vault 148°F",
         statusBadge = "Delivered",
-        heroHeadline = "Delivered hot from Oak-Fired Brick Oven #02.",
+        heroHeadline = "Delivered Hot & Crispy from Oak-Fired Brick Oven #02.",
+        currentStepIndex = 4,
+        placedAtLabel = "Yesterday • 7:15 PM",
+        deliveryWindowLabel = "7:42 PM",
+        subtotal = 45.50,
+        promoDiscount = 9.10,
+        deliveryFee = 0.0,
+        tax = 3.64,
+        totalPaid = 40.04,
+        paymentMethod = "Razorpay UPI (alex@okaxis)",
+        address = "742 Evergreen Terr, Apt 4B",
+        deliveryNote = "Leave at front door. Intercom code: #4902",
+        courierName = "Marco Valenti",
+        courierRating = 4.96,
+        courierVehicle = "Vespa E-Scooter • 148°F Thermal Vault",
+        courierHint = "Delivered in 27 mins with zero crust steam.",
+        items =
+          listOf(
+            OrderSummaryItem(
+              name = "Hot Honey Cupped Pepperoni",
+              details = "12\" Medium • Mike's Hot Honey • Basil",
+              quantity = 1,
+              lineTotal = 20.50,
+            ),
+            OrderSummaryItem(
+              name = "San Marzano Margherita",
+              details = "12\" Medium • Buffalo Mozzarella",
+              quantity = 1,
+              lineTotal = 16.50,
+            ),
+            OrderSummaryItem(
+              name = "Garlic Herb Dough Knots",
+              details = "6 pieces • Warm Marinara Dip",
+              quantity = 1,
+              lineTotal = 8.50,
+            ),
+          ),
+        isCompleted = true,
+      ),
+      TrackedOrder(
+        orderNumber = "#PZB-84920",
+        etaWindow = "Delivered Nov 21",
+        etaDetail = "Delivered in 25 mins • Crispness rated 5.0",
+        statusBadge = "Delivered",
+        heroHeadline = "Delivered hot from Oak-Fired Brick Oven #01.",
         currentStepIndex = 4,
         placedAtLabel = "Nov 21 • 6:48 PM",
         deliveryWindowLabel = "7:15 PM",
@@ -679,26 +743,26 @@ object PizzabiCatalog {
         isCompleted = true,
       ),
       TrackedOrder(
-        orderNumber = "#PZB-87902",
-        etaWindow = "Delivered Nov 14",
-        etaDetail = "Delivered in 24 mins",
-        statusBadge = "Delivered",
-        heroHeadline = "Delivered hot from Oak-Fired Brick Oven #01.",
-        currentStepIndex = 4,
+        orderNumber = "#PZB-82190",
+        etaWindow = "Refunded Nov 14",
+        etaDetail = "100% Reimbursed via Razorpay UPI",
+        statusBadge = "Cancelled & Refunded",
+        heroHeadline = "Cancelled prior to dough stretch — full refund completed.",
+        currentStepIndex = 0,
         placedAtLabel = "Nov 14 • 8:05 PM",
-        deliveryWindowLabel = "8:29 PM",
-        subtotal = 28.00,
-        promoDiscount = 0.0,
+        deliveryWindowLabel = "Cancelled at 8:07 PM",
+        subtotal = 45.50,
+        promoDiscount = 9.10,
         deliveryFee = 0.0,
-        tax = 2.24,
-        totalPaid = 30.24,
-        paymentMethod = "Razorpay",
-        address = "418 Mercer Loft, Suite 300",
-        deliveryNote = "Front desk drop-off.",
-        courierName = "Marco Valenti",
-        courierRating = 4.96,
-        courierVehicle = "Vespa E-Scooter • Insulated Heat-Vault",
-        courierHint = "Order completed.",
+        tax = 3.64,
+        totalPaid = 40.04,
+        paymentMethod = "Razorpay UPI (alex@okaxis)",
+        address = "1200 Artisan Way, Suite 300",
+        deliveryNote = "Customer cancelled before oven prep.",
+        courierName = "Unassigned",
+        courierRating = 5.0,
+        courierVehicle = "Cancelled before dispatch",
+        courierHint = "Full refund settled to alex@okaxis.",
         items =
           listOf(
             OrderSummaryItem(
@@ -708,13 +772,156 @@ object PizzabiCatalog {
               lineTotal = 19.50,
             ),
             OrderSummaryItem(
-              name = "Garlic Herb Knots",
+              name = "San Marzano Margherita",
+              details = "12\" Medium • Buffalo Mozzarella",
+              quantity = 1,
+              lineTotal = 16.50,
+            ),
+            OrderSummaryItem(
+              name = "Garlic Herb Dough Knots",
               details = "6 pieces • Marinara Dip",
               quantity = 1,
-              lineTotal = 8.50,
+              lineTotal = 9.50,
             ),
           ),
-        isCompleted = true,
+        isCompleted = false,
+        isCancelled = true,
+        refundReference = "rfnd_91823910",
+        cancellationReason = "Requested address change prior to dough stretching",
+      ),
+    )
+
+  val defaultVaultUpis: List<VaultUpiItem> =
+    listOf(
+      VaultUpiItem(
+        id = "upi_1",
+        vpa = "alex@okaxis",
+        bankLabel = "Google Pay • Axis Bank",
+        isVerified = true,
+        isDefault = true,
+      ),
+      VaultUpiItem(
+        id = "upi_2",
+        vpa = "alex.rivera@okhdfcbank",
+        bankLabel = "HDFC UPI • Instant Auto-Debit",
+        isVerified = true,
+        isDefault = false,
+      ),
+    )
+
+  val defaultVaultCards: List<VaultCardItem> =
+    listOf(
+      VaultCardItem(
+        id = "card_1",
+        brand = "Visa",
+        lastFour = "4821",
+        expiry = "08/28",
+        nickname = "Personal Sapphire",
+        isDefault = false,
+      ),
+      VaultCardItem(
+        id = "card_2",
+        brand = "Mastercard",
+        lastFour = "1092",
+        expiry = "11/27",
+        nickname = "Studio Corporate",
+        isDefault = false,
+      ),
+    )
+
+  val defaultHearthPerks: List<HearthPerkItem> =
+    listOf(
+      HearthPerkItem(
+        id = "perk_priority",
+        title = "Priority 850°F Brick-Oven Firing",
+        subtitle = "Skip peak Friday queue (+6 mins faster bake)",
+        badgeLabel = "ACTIVE TIER PERK",
+        pointsRequired = 0,
+        isClaimed = true,
+      ),
+      HearthPerkItem(
+        id = "perk_knots",
+        title = "Complimentary Garlic Herb Knots",
+        subtitle = "6 hand-tied sourdough knots on any pizza order",
+        badgeLabel = "500 EMBERS",
+        pointsRequired = 500,
+        isClaimed = false,
+      ),
+      HearthPerkItem(
+        id = "perk_bday",
+        title = "Birthday Artisanal Margherita Pass",
+        subtitle = "Valid throughout October • San Marzano 12\"",
+        badgeLabel = "MEMBER GIFT",
+        pointsRequired = 0,
+        isClaimed = false,
+      ),
+    )
+
+  val bakeHouseRewards: List<HearthRewardItem> =
+    listOf(
+      HearthRewardItem(
+        id = "reward_margherita",
+        title = "San Marzano Margherita",
+        subtitle = "12\" Wood-Fired Classic",
+        pointsCost = 1500,
+        imageUrl = MARGHERITA_URL,
+        fallbackResId = R.drawable.img_pizza_margherita_1795872894103,
+        menuItemId = "margherita",
+      ),
+      HearthRewardItem(
+        id = "reward_knots",
+        title = "Truffle Garlic Knots",
+        subtitle = "6 pcs • Marinara Dip",
+        pointsCost = 800,
+        imageUrl = GARLIC_KNOTS_URL,
+        fallbackResId = R.drawable.img_garlic_knots_1795872894878,
+        menuItemId = "garlic_herb_knots",
+      ),
+      HearthRewardItem(
+        id = "reward_tiramisu",
+        title = "Tiramisu Al Forno",
+        subtitle = "Espresso Mascarpone Dolci",
+        pointsCost = 950,
+        imageUrl = TIRAMISU_URL,
+        fallbackResId = R.drawable.img_garlic_knots_1795872894878,
+        menuItemId = "tiramisu_al_forno",
+      ),
+      HearthRewardItem(
+        id = "reward_evoo",
+        title = "Single Estate EVOO",
+        subtitle = "500ml Sicilian Harvest Tin",
+        pointsCost = 2200,
+        imageUrl = EVOO_REWARD_URL,
+        fallbackResId = R.drawable.img_pizza_truffle_1795872895656,
+        menuItemId = null,
+      ),
+    )
+
+  val defaultLoyaltyActivity: List<LoyaltyActivityItem> =
+    listOf(
+      LoyaltyActivityItem(
+        id = "act_1",
+        title = "Order #PZB-87102 Earned Embers",
+        dateLabel = "Yesterday • 7:42 PM",
+        pointsDelta = 400,
+      ),
+      LoyaltyActivityItem(
+        id = "act_2",
+        title = "Order #PZB-84920 Truffle Feast",
+        dateLabel = "Nov 21 • 7:15 PM",
+        pointsDelta = 405,
+      ),
+      LoyaltyActivityItem(
+        id = "act_3",
+        title = "Redeemed Complimentary Truffle Dip",
+        dateLabel = "Nov 10 • 6:30 PM",
+        pointsDelta = -250,
+      ),
+      LoyaltyActivityItem(
+        id = "act_4",
+        title = "Gold Tier Milestone Bonus",
+        dateLabel = "Nov 02 • Account Sync",
+        pointsDelta = 250,
       ),
     )
 }

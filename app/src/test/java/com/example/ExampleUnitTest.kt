@@ -4,14 +4,19 @@ import com.example.data.PizzabiCatalog
 import com.example.model.CartItem
 import com.example.model.CategoriesDesignMode
 import com.example.model.CategoryCollectionFilter
+import com.example.model.CrustBakePreference
 import com.example.model.CrustOption
 import com.example.model.DeliveryAddress
 import com.example.model.DropOffPreference
 import com.example.model.FavoritesDesignMode
 import com.example.model.MenuCategory
+import com.example.model.OrdersDesignMode
 import com.example.model.PaymentOptionId
 import com.example.model.PizzaSize
+import com.example.model.ProfileDesignMode
+import com.example.model.RefundDestinationMode
 import com.example.model.SearchDesignMode
+import com.example.model.ThemeAppearanceMode
 import com.example.viewmodel.PizzabiViewModel
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -151,5 +156,26 @@ class ExampleUnitTest {
     assertEquals(3, SearchDesignMode.entries.size)
     assertEquals(2, FavoritesDesignMode.entries.size)
     assertEquals(5, CategoryCollectionFilter.entries.size)
+    assertEquals(2, OrdersDesignMode.entries.size)
+    assertEquals(2, ProfileDesignMode.entries.size)
+  }
+
+  @Test
+  fun loyalty_rewards_vault_and_portal_configs_are_complete() {
+    assertEquals(3, ThemeAppearanceMode.entries.size)
+    assertEquals(3, CrustBakePreference.entries.size)
+    assertEquals(2, RefundDestinationMode.entries.size)
+    assertEquals(4, PizzabiCatalog.bakeHouseRewards.size)
+    assertEquals(2, PizzabiCatalog.defaultVaultUpis.size)
+    assertEquals(2, PizzabiCatalog.defaultVaultCards.size)
+    assertTrue(PizzabiCatalog.defaultVaultUpis.any { it.isDefault && it.vpa == "alex@okaxis" })
+
+    val receiptOrder = PizzabiCatalog.defaultPastOrders.first { it.orderNumber == "#PZB-87102" }
+    assertTrue(receiptOrder.isCompleted)
+    assertEquals(40.04, receiptOrder.totalPaid, 0.001)
+
+    val cancelledOrder = PizzabiCatalog.defaultPastOrders.first { it.orderNumber == "#PZB-82190" }
+    assertTrue(cancelledOrder.isCancelled)
+    assertEquals("rfnd_91823910", cancelledOrder.refundReference)
   }
 }

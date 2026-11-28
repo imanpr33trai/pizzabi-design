@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
@@ -28,10 +29,10 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.data.PizzabiCatalog
-import com.example.model.MenuCategory
 import com.example.model.PaymentSimulationOutcome
 import com.example.model.PaymentStatusMode
 import com.example.model.SearchDesignMode
+import com.example.model.ThemeAppearanceMode
 import com.example.ui.components.AddressSelectorBottomSheet
 import com.example.ui.components.CulinaryFiltersBottomSheet
 import com.example.ui.components.DesignSwitcherOverlay
@@ -41,22 +42,29 @@ import com.example.ui.components.PizzabiHomeTopBar
 import com.example.ui.components.PizzabiNavigationRail
 import com.example.ui.components.TopLevelDestination
 import com.example.ui.screens.AddDeliveryAddressScreen
+import com.example.ui.screens.AppSettingsScreen
 import com.example.ui.screens.CartReviewScreen
 import com.example.ui.screens.CategoriesScreen
 import com.example.ui.screens.CategoryProductsScreen
+import com.example.ui.screens.CompletedOrderReceiptScreen
 import com.example.ui.screens.DeliveryDetailsScreen
 import com.example.ui.screens.DeliveryRadiusAlertScreen
 import com.example.ui.screens.FavoritesScreen
+import com.example.ui.screens.HearthRewardsScreen
 import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.LiveOrderTrackingScreen
+import com.example.ui.screens.OrderCancellationRefundScreen
+import com.example.ui.screens.OrderDetailsScreen
 import com.example.ui.screens.OrdersScreen
 import com.example.ui.screens.OvenSlotExpiredScreen
 import com.example.ui.screens.PaymentMethodScreen
 import com.example.ui.screens.PaymentProcessingScreen
 import com.example.ui.screens.PaymentStatusScreen
 import com.example.ui.screens.PaymentSuccessScreen
+import com.example.ui.screens.PersonalInfoDietaryScreen
 import com.example.ui.screens.PizzaCustomizerScreen
 import com.example.ui.screens.ProfileScreen
+import com.example.ui.screens.SavedPaymentMethodsScreen
 import com.example.ui.screens.SearchResultsFiltersScreen
 import com.example.ui.screens.SearchScreen
 import com.example.ui.screens.ShoppingCartScreen
@@ -84,6 +92,13 @@ object PizzabiRoutes {
   const val SEARCH = "search"
   const val SEARCH_RESULTS = "search_results/{openFilter}"
   const val CATEGORY_PRODUCTS = "category_products/{collectionId}"
+  const val ORDER_DETAILS = "order_details"
+  const val ORDER_CANCELLATION_REFUND = "order_cancellation_refund"
+  const val COMPLETED_ORDER_RECEIPT = "completed_order_receipt"
+  const val APP_SETTINGS = "app_settings"
+  const val PERSONAL_INFO_DIETARY = "personal_info_dietary"
+  const val SAVED_PAYMENT_METHODS = "saved_payment_methods"
+  const val HEARTH_REWARDS = "hearth_rewards"
 
   fun customizer(pizzaId: String) = "customizer/$pizzaId"
 
@@ -101,9 +116,19 @@ class MainActivity : ComponentActivity() {
     setContent {
       val viewModel: PizzabiViewModel = viewModel()
       val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+      val systemDark = isSystemInDarkTheme()
+      val effectiveDarkTheme =
+        if (uiState.appSettings.themeAppearance == ThemeAppearanceMode.OS_MATCH) {
+          systemDark
+        } else {
+          uiState.isDarkTheme
+        }
 
-      PizzabiTheme(darkTheme = uiState.isDarkTheme) {
-        PizzabiAppShell(viewModel = viewModel, uiState = uiState)
+      PizzabiTheme(darkTheme = effectiveDarkTheme) {
+        PizzabiAppShell(
+          viewModel = viewModel,
+          uiState = uiState.copy(isDarkTheme = effectiveDarkTheme),
+        )
       }
     }
   }
@@ -273,6 +298,19 @@ fun PizzabiAppShell(
                   viewModel.reorderPastOrder(order)
                   navigateTopLevel(TopLevelDestination.CART)
                 },
+                onOpenOrderDetails = { navController.navigate(PizzabiRoutes.ORDER_DETAILS) },
+                onOpenCompletedReceipt = { orderNumber ->
+                  viewModel.selectReceiptOrder(orderNumber)
+                  navController.navigate(PizzabiRoutes.COMPLETED_ORDER_RECEIPT)
+                },
+                onOpenCancellationRefund = { orderNumber ->
+                  viewModel.selectCancelledOrder(orderNumber)
+                  navController.navigate(PizzabiRoutes.ORDER_CANCELLATION_REFUND)
+                },
+                onBrowseMenu = { navigateTopLevel(TopLevelDestination.HOME) },
+                onQuickCravingTap = { itemId ->
+                  navController.navigate(PizzabiRoutes.customizer(itemId))
+                },
               )
             }
 
@@ -281,12 +319,19 @@ fun PizzabiAppShell(
                 uiState = uiState,
                 onToggleTheme = viewModel::toggleTheme,
                 onOpenAddresses = { navController.navigate(PizzabiRoutes.DELIVERY_DETAILS) },
-                onOpenPaymentMethods = { navController.navigate(PizzabiRoutes.PAYMENT_METHOD) },
+                onOpenPaymentMethods = { navController.navigate(PizzabiRoutes.SAVED_PAYMENT_METHODS) },
                 onOpenPizzaCustomizer = { pizzaId ->
                   navController.navigate(PizzabiRoutes.customizer(pizzaId))
                 },
                 onShowToast = viewModel::showToast,
                 onOpenFavoritesScreen = { navController.navigate(PizzabiRoutes.FAVORITES) },
+                onOpenPersonalDietary = {
+                  navController.navigate(PizzabiRoutes.PERSONAL_INFO_DIETARY)
+                },
+                onOpenPaymentVault = { navController.navigate(PizzabiRoutes.SAVED_PAYMENT_METHODS) },
+                onOpenOrdersHub = { navigateTopLevel(TopLevelDestination.ORDERS) },
+                onOpenHearthRewards = { navController.navigate(PizzabiRoutes.HEARTH_REWARDS) },
+                onOpenAppSettings = { navController.navigate(PizzabiRoutes.APP_SETTINGS) },
               )
             }
 
@@ -677,6 +722,117 @@ fun PizzabiAppShell(
                 onUpdateCartQuantity = viewModel::updateCartItemQuantity,
               )
             }
+
+            composable(PizzabiRoutes.ORDER_DETAILS) {
+              OrderDetailsScreen(
+                uiState = uiState,
+                onBackClick = { navController.popBackStack() },
+                onToggleTheme = viewModel::toggleTheme,
+                onProfileClick = { navigateTopLevel(TopLevelDestination.PROFILE) },
+                onTrackLiveOrder = { navController.navigate(PizzabiRoutes.ORDER_TRACKING) },
+                onCancelOrder = { reason ->
+                  viewModel.cancelActiveOrder(reason)
+                  navController.navigate(PizzabiRoutes.ORDER_CANCELLATION_REFUND) {
+                    popUpTo(PizzabiRoutes.ORDER_DETAILS) { inclusive = true }
+                  }
+                },
+                onShowToast = viewModel::showToast,
+              )
+            }
+
+            composable(PizzabiRoutes.ORDER_CANCELLATION_REFUND) {
+              OrderCancellationRefundScreen(
+                uiState = uiState,
+                onBackClick = { navController.popBackStack() },
+                onToggleTheme = viewModel::toggleTheme,
+                onProfileClick = { navigateTopLevel(TopLevelDestination.PROFILE) },
+                onBrowseMenu = { navigateTopLevel(TopLevelDestination.HOME) },
+                onReturnToOrdersHub = { navigateTopLevel(TopLevelDestination.ORDERS) },
+                onShowToast = viewModel::showToast,
+              )
+            }
+
+            composable(PizzabiRoutes.COMPLETED_ORDER_RECEIPT) {
+              CompletedOrderReceiptScreen(
+                uiState = uiState,
+                onBackClick = { navController.popBackStack() },
+                onToggleTheme = viewModel::toggleTheme,
+                onProfileClick = { navigateTopLevel(TopLevelDestination.PROFILE) },
+                onSelectRating = viewModel::setFeedbackRating,
+                onToggleFeedbackTag = viewModel::toggleFeedbackTag,
+                onComplimentChange = viewModel::updateOvenMasterCompliment,
+                onSubmitFeedback = viewModel::submitOrderFeedback,
+                onReorderFeast = { order ->
+                  viewModel.reorderPastOrder(order)
+                  navigateTopLevel(TopLevelDestination.CART)
+                },
+                onBackToMenu = { navigateTopLevel(TopLevelDestination.HOME) },
+                onShowToast = viewModel::showToast,
+              )
+            }
+
+            composable(PizzabiRoutes.APP_SETTINGS) {
+              AppSettingsScreen(
+                uiState = uiState,
+                onBackClick = { navController.popBackStack() },
+                onToggleTheme = viewModel::toggleTheme,
+                onProfileClick = { navigateTopLevel(TopLevelDestination.PROFILE) },
+                onSelectAppearance = viewModel::setThemeAppearance,
+                onUpdateSettings = viewModel::updateAppSettings,
+                onPurgeCache = viewModel::purgeImageCache,
+                onShowToast = viewModel::showToast,
+              )
+            }
+
+            composable(PizzabiRoutes.PERSONAL_INFO_DIETARY) {
+              PersonalInfoDietaryScreen(
+                uiState = uiState,
+                onBackClick = { navController.popBackStack() },
+                onToggleTheme = viewModel::toggleTheme,
+                onProfileClick = { navigateTopLevel(TopLevelDestination.PROFILE) },
+                onSaveProfile = { name, mobile, email, tags, crust, eco ->
+                  viewModel.savePersonalProfile(name, mobile, email, tags, crust, eco)
+                  navController.popBackStack()
+                },
+                onShowToast = viewModel::showToast,
+              )
+            }
+
+            composable(PizzabiRoutes.SAVED_PAYMENT_METHODS) {
+              SavedPaymentMethodsScreen(
+                uiState = uiState,
+                onBackClick = { navController.popBackStack() },
+                onToggleTheme = viewModel::toggleTheme,
+                onProfileClick = { navigateTopLevel(TopLevelDestination.PROFILE) },
+                onSetDefaultUpi = viewModel::setDefaultVaultUpi,
+                onEditUpi = viewModel::editVaultUpi,
+                onDeleteUpi = viewModel::deleteVaultUpi,
+                onAddUpi = viewModel::addVaultUpi,
+                onSetDefaultCard = viewModel::setDefaultVaultCard,
+                onUpdateCardNickname = viewModel::updateVaultCardNickname,
+                onDeleteCard = viewModel::deleteVaultCard,
+                onAddCard = viewModel::addVaultCard,
+                onToggleDoorstepQr = viewModel::setDoorstepUpiQr,
+                onToggleDoorstepCod = viewModel::setDoorstepCod,
+                onSelectRefundDestination = viewModel::setRefundDestination,
+                onSavePreferences = {
+                  viewModel.showToast("Razorpay Vault preferences saved!")
+                  navController.popBackStack()
+                },
+              )
+            }
+
+            composable(PizzabiRoutes.HEARTH_REWARDS) {
+              HearthRewardsScreen(
+                uiState = uiState,
+                onBackClick = { navController.popBackStack() },
+                onToggleTheme = viewModel::toggleTheme,
+                onProfileClick = { navigateTopLevel(TopLevelDestination.PROFILE) },
+                onClaimPerk = viewModel::claimHearthPerk,
+                onRedeemReward = viewModel::redeemBakeHouseReward,
+                onBrowseMenu = { navigateTopLevel(TopLevelDestination.HOME) },
+              )
+            }
           }
         }
 
@@ -687,6 +843,8 @@ fun PizzabiAppShell(
           onSelectCategoriesMode = viewModel::setCategoriesDesignMode,
           onSelectSearchMode = viewModel::setSearchDesignMode,
           onSelectFavoritesMode = viewModel::setFavoritesDesignMode,
+          onSelectOrdersMode = viewModel::setOrdersDesignMode,
+          onSelectProfileMode = viewModel::setProfileDesignMode,
           onNavigateRoute = { route ->
             when (route) {
               PizzabiRoutes.HOME -> navigateTopLevel(TopLevelDestination.HOME)

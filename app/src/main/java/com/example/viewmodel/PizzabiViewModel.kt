@@ -10,23 +10,36 @@ import com.example.data.local.FavoriteEntity
 import com.example.data.local.PizzabiDatabase
 import com.example.data.local.PizzabiPreferences
 import com.example.model.AddressTag
+import com.example.model.AppSettingsState
 import com.example.model.CartItem
 import com.example.model.CategoriesDesignMode
+import com.example.model.CompletedOrderFeedbackState
+import com.example.model.CrustBakePreference
 import com.example.model.CrustOption
 import com.example.model.DeliveryAddress
 import com.example.model.DropOffPreference
 import com.example.model.ExtraTopping
 import com.example.model.FavoritesDesignMode
+import com.example.model.LoyaltyActivityItem
+import com.example.model.LoyaltyRewardsState
 import com.example.model.MenuCategory
 import com.example.model.MenuItem
 import com.example.model.OrderSummaryItem
+import com.example.model.OrdersDesignMode
 import com.example.model.PairingItem
 import com.example.model.PaymentOptionId
 import com.example.model.PaymentSimulationOutcome
 import com.example.model.PizzaSize
+import com.example.model.ProfileDesignMode
+import com.example.model.RefundDestinationMode
+import com.example.model.SavedPaymentVaultState
 import com.example.model.SearchDesignMode
 import com.example.model.SortOption
+import com.example.model.ThemeAppearanceMode
 import com.example.model.TrackedOrder
+import com.example.model.UserProfileAccountState
+import com.example.model.VaultCardItem
+import com.example.model.VaultUpiItem
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -68,6 +81,8 @@ data class DiscoveryAndSwitcherState(
   val categoriesDesignMode: CategoriesDesignMode = CategoriesDesignMode.GRID_2COL,
   val searchDesignMode: SearchDesignMode = SearchDesignMode.DEDICATED_SEARCH,
   val favoritesDesignMode: FavoritesDesignMode = FavoritesDesignMode.DEDICATED_FAVORITES,
+  val ordersDesignMode: OrdersDesignMode = OrdersDesignMode.HUB_REDESIGN,
+  val profileDesignMode: ProfileDesignMode = ProfileDesignMode.ACCOUNT_HUB,
   val isDesignSwitcherHidden: Boolean = false,
   val selectedCollectionId: String = "wood_fired_neapolitan",
   val recentSearches: List<String> = listOf("Truffle", "Hot Honey", "Garlic Knots", "Vegan"),
@@ -98,6 +113,21 @@ data class PizzabiUiState(
   val pastOrders: List<TrackedOrder> = PizzabiCatalog.defaultPastOrders,
   val checkout: CheckoutFlowState = CheckoutFlowState(),
   val discovery: DiscoveryAndSwitcherState = DiscoveryAndSwitcherState(),
+  val account: UserProfileAccountState = UserProfileAccountState(),
+  val appSettings: AppSettingsState = AppSettingsState(),
+  val paymentVault: SavedPaymentVaultState =
+    SavedPaymentVaultState(
+      upis = PizzabiCatalog.defaultVaultUpis,
+      cards = PizzabiCatalog.defaultVaultCards,
+    ),
+  val loyalty: LoyaltyRewardsState =
+    LoyaltyRewardsState(
+      perks = PizzabiCatalog.defaultHearthPerks,
+      activity = PizzabiCatalog.defaultLoyaltyActivity,
+    ),
+  val receiptFeedback: CompletedOrderFeedbackState = CompletedOrderFeedbackState(),
+  val selectedReceiptOrderNumber: String = "#PZB-87102",
+  val selectedCancelledOrderNumber: String = "#PZB-82190",
   val toastMessage: String? = null,
 )
 
@@ -116,6 +146,25 @@ class PizzabiViewModel(application: Application) : AndroidViewModel(application)
   private val savedAddresses = MutableStateFlow(PizzabiCatalog.savedAddresses)
   private val checkoutState = MutableStateFlow(CheckoutFlowState())
   private val discoveryState = MutableStateFlow(DiscoveryAndSwitcherState())
+  private val accountState = MutableStateFlow(UserProfileAccountState())
+  private val appSettingsState = MutableStateFlow(AppSettingsState())
+  private val paymentVaultState =
+    MutableStateFlow(
+      SavedPaymentVaultState(
+        upis = PizzabiCatalog.defaultVaultUpis,
+        cards = PizzabiCatalog.defaultVaultCards,
+      )
+    )
+  private val loyaltyState =
+    MutableStateFlow(
+      LoyaltyRewardsState(
+        perks = PizzabiCatalog.defaultHearthPerks,
+        activity = PizzabiCatalog.defaultLoyaltyActivity,
+      )
+    )
+  private val receiptFeedbackState = MutableStateFlow(CompletedOrderFeedbackState())
+  private val selectedReceiptOrderNumber = MutableStateFlow("#PZB-87102")
+  private val selectedCancelledOrderNumber = MutableStateFlow("#PZB-82190")
 
   init {
     viewModelScope.launch {
@@ -201,12 +250,43 @@ class PizzabiViewModel(application: Application) : AndroidViewModel(application)
       OrderAndAddressSnapshot(liveOrder, history, addresses, checkout, toast)
     }
 
+  private val accountAndPortalFlow =
+    combine(
+      accountState,
+      appSettingsState,
+      paymentVaultState,
+      loyaltyState,
+      combine(receiptFeedbackState, selectedReceiptOrderNumber, selectedCancelledOrderNumber) {
+        feedback,
+        receiptId,
+        cancelledId ->
+        Triple(feedback, receiptId, cancelledId)
+      },
+    ) { account, settings, vault, loyalty, receiptTriple ->
+      AccountAndPortalSnapshot(
+        account = account,
+        appSettings = settings,
+        paymentVault = vault,
+        loyalty = loyalty,
+        feedback = receiptTriple.first,
+        selectedReceiptId = receiptTriple.second,
+        selectedCancelledId = receiptTriple.third,
+      )
+    }
+
   val uiState: StateFlow<PizzabiUiState> =
-    combine(filterStateFlow, persistentFlow, orderAndAddressFlow, discoveryState) {
+    combine(
+      filterStateFlow,
+      persistentFlow,
+      orderAndAddressFlow,
+      discoveryState,
+      accountAndPortalFlow,
+    ) {
       filters,
       persistent,
       orderSnapshot,
-      discovery ->
+      discovery,
+      portal ->
       val cart =
         persistent.cartEntities.map {
           CartItem(
@@ -271,6 +351,17 @@ class PizzabiViewModel(application: Application) : AndroidViewModel(application)
             }
           }
 
+      val resolvedAppearance =
+        if (portal.appSettings.themeAppearance == ThemeAppearanceMode.OS_MATCH) {
+          portal.appSettings
+        } else {
+          portal.appSettings.copy(
+            themeAppearance =
+              if (persistent.darkTheme) ThemeAppearanceMode.NOCTURNAL
+              else ThemeAppearanceMode.WARM_IVORY
+          )
+        }
+
       PizzabiUiState(
         isDarkTheme = persistent.darkTheme,
         selectedCategory = filters.category,
@@ -289,6 +380,13 @@ class PizzabiViewModel(application: Application) : AndroidViewModel(application)
         pastOrders = orderSnapshot.history,
         checkout = orderSnapshot.checkout,
         discovery = discovery,
+        account = portal.account,
+        appSettings = resolvedAppearance,
+        paymentVault = portal.paymentVault,
+        loyalty = portal.loyalty,
+        receiptFeedback = portal.feedback,
+        selectedReceiptOrderNumber = portal.selectedReceiptId,
+        selectedCancelledOrderNumber = portal.selectedCancelledId,
         toastMessage = orderSnapshot.toast,
       )
     }
@@ -299,7 +397,13 @@ class PizzabiViewModel(application: Application) : AndroidViewModel(application)
       )
 
   fun toggleTheme() {
-    viewModelScope.launch { prefs.setDarkTheme(!uiState.value.isDarkTheme) }
+    val nextDark = !uiState.value.isDarkTheme
+    appSettingsState.value =
+      appSettingsState.value.copy(
+        themeAppearance =
+          if (nextDark) ThemeAppearanceMode.NOCTURNAL else ThemeAppearanceMode.WARM_IVORY
+      )
+    viewModelScope.launch { prefs.setDarkTheme(nextDark) }
   }
 
   fun selectCategory(category: MenuCategory) {
@@ -388,6 +492,16 @@ class PizzabiViewModel(application: Application) : AndroidViewModel(application)
   fun setFavoritesDesignMode(mode: FavoritesDesignMode) {
     discoveryState.value = discoveryState.value.copy(favoritesDesignMode = mode)
     showToast("Favorites style: ${mode.label}")
+  }
+
+  fun setOrdersDesignMode(mode: OrdersDesignMode) {
+    discoveryState.value = discoveryState.value.copy(ordersDesignMode = mode)
+    showToast("Orders style: ${mode.label}")
+  }
+
+  fun setProfileDesignMode(mode: ProfileDesignMode) {
+    discoveryState.value = discoveryState.value.copy(profileDesignMode = mode)
+    showToast("Profile style: ${mode.label}")
   }
 
   fun setDesignSwitcherHidden(hidden: Boolean) {
@@ -915,6 +1029,290 @@ class PizzabiViewModel(application: Application) : AndroidViewModel(application)
     }
   }
 
+  // --- Order Details, Receipt & Cancellation Actions ---
+
+  fun selectReceiptOrder(orderNumber: String) {
+    selectedReceiptOrderNumber.value = orderNumber
+  }
+
+  fun selectCancelledOrder(orderNumber: String) {
+    selectedCancelledOrderNumber.value = orderNumber
+  }
+
+  fun cancelActiveOrder(reason: String = "Requested cancellation prior to delivery dispatch") {
+    val current = activeOrder.value
+    val rfndRef = "rfnd_${(10000000..99999999).random()}"
+    val cancelledOrder =
+      current.copy(
+        statusBadge = "Cancelled & Refunded",
+        etaWindow = "Cancelled • Full Refund",
+        etaDetail = "100% Reimbursed via ${current.paymentMethod}",
+        heroHeadline = "Cancelled — full refund ($${"%.2f".format(current.totalPaid)}) initiated.",
+        currentStepIndex = 0,
+        isCompleted = false,
+        isCancelled = true,
+        refundReference = rfndRef,
+        cancellationReason = reason,
+      )
+    pastOrders.value =
+      listOf(cancelledOrder) + pastOrders.value.filterNot { it.orderNumber == current.orderNumber }
+    selectedCancelledOrderNumber.value = cancelledOrder.orderNumber
+    showToast("Order ${cancelledOrder.orderNumber} cancelled • Refund $rfndRef initiated")
+  }
+
+  fun setFeedbackRating(stars: Int) {
+    receiptFeedbackState.value = receiptFeedbackState.value.copy(rating = stars.coerceIn(1, 5))
+  }
+
+  fun toggleFeedbackTag(tag: String) {
+    val current = receiptFeedbackState.value.selectedTags
+    val next = if (tag in current) current - tag else current + tag
+    receiptFeedbackState.value = receiptFeedbackState.value.copy(selectedTags = next)
+  }
+
+  fun updateOvenMasterCompliment(note: String) {
+    receiptFeedbackState.value = receiptFeedbackState.value.copy(complimentText = note)
+  }
+
+  fun submitOrderFeedback() {
+    val wasSubmitted = receiptFeedbackState.value.isSubmitted
+    receiptFeedbackState.value = receiptFeedbackState.value.copy(isSubmitted = true)
+    if (!wasSubmitted) {
+      loyaltyState.value =
+        loyaltyState.value.copy(
+          points = loyaltyState.value.points + 25,
+          activity =
+            listOf(
+              LoyaltyActivityItem(
+                id = "act_fb_${System.currentTimeMillis()}",
+                title = "Wood-Fired Feedback Bonus",
+                dateLabel = "Just now",
+                pointsDelta = 25,
+              )
+            ) + loyaltyState.value.activity,
+        )
+      showToast("Grazie! +25 Hearth Embers awarded for your feedback")
+    } else {
+      showToast("Feedback updated for our Pizzaiolos!")
+    }
+  }
+
+  // --- App Settings & Appearance Actions ---
+
+  fun setThemeAppearance(mode: ThemeAppearanceMode) {
+    appSettingsState.value = appSettingsState.value.copy(themeAppearance = mode)
+    viewModelScope.launch {
+      when (mode) {
+        ThemeAppearanceMode.WARM_IVORY -> prefs.setDarkTheme(false)
+        ThemeAppearanceMode.NOCTURNAL -> prefs.setDarkTheme(true)
+        ThemeAppearanceMode.OS_MATCH -> Unit
+      }
+    }
+    showToast("Appearance set to ${mode.label}")
+  }
+
+  fun updateAppSettings(transform: (AppSettingsState) -> AppSettingsState) {
+    appSettingsState.value = transform(appSettingsState.value)
+  }
+
+  fun purgeImageCache() {
+    appSettingsState.value = appSettingsState.value.copy(cacheSizeLabel = "0.0 MB")
+    showToast("Cleared 42.8 MB of cached hearth photography")
+  }
+
+  // --- Personal Info & Dietary Preferences Actions ---
+
+  fun savePersonalProfile(
+    fullName: String,
+    mobileNumber: String,
+    email: String,
+    dietaryTags: Set<String>,
+    crustBakePreference: CrustBakePreference,
+    ecoCutleryOnly: Boolean,
+  ) {
+    accountState.value =
+      accountState.value.copy(
+        fullName = fullName.trim().ifEmpty { "Alex Rivera" },
+        mobileNumber = mobileNumber.trim().ifEmpty { "+1 (555) 019-2834" },
+        email = email.trim().ifEmpty { "alex.rivera@pizzabi.club" },
+        dietaryTags = dietaryTags,
+        crustBakePreference = crustBakePreference,
+        ecoCutleryOnly = ecoCutleryOnly,
+      )
+    showToast("Saved profile & hearth bake preferences!")
+  }
+
+  // --- Razorpay Vault & Payment Methods Actions ---
+
+  fun setDefaultVaultUpi(upiId: String) {
+    val current = paymentVaultState.value
+    paymentVaultState.value =
+      current.copy(
+        upis = current.upis.map { it.copy(isDefault = it.id == upiId) },
+        cards = current.cards.map { it.copy(isDefault = false) },
+      )
+    showToast("Default UPI updated in Razorpay Vault")
+  }
+
+  fun editVaultUpi(upiId: String, newVpa: String) {
+    val clean = newVpa.trim()
+    if (clean.isEmpty()) return
+    val current = paymentVaultState.value
+    paymentVaultState.value =
+      current.copy(upis = current.upis.map { if (it.id == upiId) it.copy(vpa = clean) else it })
+    showToast("Updated UPI ID to $clean")
+  }
+
+  fun deleteVaultUpi(upiId: String) {
+    val current = paymentVaultState.value
+    val next = current.upis.filterNot { it.id == upiId }
+    paymentVaultState.value = current.copy(upis = next)
+    showToast("Removed UPI handle from vault")
+  }
+
+  fun addVaultUpi(vpa: String, bankLabel: String) {
+    val cleanVpa = vpa.trim()
+    if (cleanVpa.isEmpty()) return
+    val newItem =
+      VaultUpiItem(
+        id = "upi_${System.currentTimeMillis()}",
+        vpa = cleanVpa,
+        bankLabel = bankLabel.trim().ifEmpty { "Verified UPI Handle" },
+        isVerified = true,
+        isDefault = paymentVaultState.value.upis.isEmpty(),
+      )
+    paymentVaultState.value =
+      paymentVaultState.value.copy(upis = paymentVaultState.value.upis + newItem)
+    showToast("Verified & linked $cleanVpa")
+  }
+
+  fun setDefaultVaultCard(cardId: String) {
+    val current = paymentVaultState.value
+    paymentVaultState.value =
+      current.copy(
+        cards = current.cards.map { it.copy(isDefault = it.id == cardId) },
+        upis = current.upis.map { it.copy(isDefault = false) },
+      )
+    showToast("Default tokenized card updated")
+  }
+
+  fun updateVaultCardNickname(cardId: String, nickname: String) {
+    val clean = nickname.trim()
+    if (clean.isEmpty()) return
+    paymentVaultState.value =
+      paymentVaultState.value.copy(
+        cards =
+          paymentVaultState.value.cards.map {
+            if (it.id == cardId) it.copy(nickname = clean) else it
+          }
+      )
+    showToast("Card nickname updated to $clean")
+  }
+
+  fun deleteVaultCard(cardId: String) {
+    paymentVaultState.value =
+      paymentVaultState.value.copy(
+        cards = paymentVaultState.value.cards.filterNot { it.id == cardId }
+      )
+    showToast("Tokenized card removed")
+  }
+
+  fun addVaultCard(brand: String, lastFour: String, expiry: String, nickname: String) {
+    val cleanDigits = lastFour.filter { it.isDigit() }.takeLast(4).padStart(4, '4')
+    val newCard =
+      VaultCardItem(
+        id = "card_${System.currentTimeMillis()}",
+        brand = brand.trim().ifEmpty { "Visa" },
+        lastFour = cleanDigits,
+        expiry = expiry.trim().ifEmpty { "09/29" },
+        nickname = nickname.trim().ifEmpty { "Hearth Card" },
+        isDefault = false,
+      )
+    paymentVaultState.value =
+      paymentVaultState.value.copy(cards = paymentVaultState.value.cards + newCard)
+    showToast("Tokenized ${newCard.brand} •••• ${newCard.lastFour}")
+  }
+
+  fun setDoorstepUpiQr(enabled: Boolean) {
+    paymentVaultState.value = paymentVaultState.value.copy(doorstepUpiQrEnabled = enabled)
+  }
+
+  fun setDoorstepCod(enabled: Boolean) {
+    paymentVaultState.value = paymentVaultState.value.copy(doorstepCodEnabled = enabled)
+  }
+
+  fun setRefundDestination(mode: RefundDestinationMode) {
+    paymentVaultState.value = paymentVaultState.value.copy(refundDestination = mode)
+  }
+
+  // --- Hearth Rewards & Loyalty Actions ---
+
+  fun claimHearthPerk(perkId: String) {
+    val current = loyaltyState.value
+    val perk = current.perks.firstOrNull { it.id == perkId } ?: return
+    if (perk.isClaimed) {
+      showToast("${perk.title} is already active in your bag")
+      return
+    }
+    if (current.points < perk.pointsRequired) {
+      showToast("Need ${perk.pointsRequired - current.points} more Embers to unlock")
+      return
+    }
+    val nextPoints = current.points - perk.pointsRequired
+    loyaltyState.value =
+      current.copy(
+        points = nextPoints,
+        perks = current.perks.map { if (it.id == perkId) it.copy(isClaimed = true) else it },
+        activity =
+          if (perk.pointsRequired > 0) {
+            listOf(
+              LoyaltyActivityItem(
+                id = "act_perk_${System.currentTimeMillis()}",
+                title = "Claimed ${perk.title}",
+                dateLabel = "Just now",
+                pointsDelta = -perk.pointsRequired,
+              )
+            ) + current.activity
+          } else {
+            current.activity
+          },
+      )
+    showToast("Activated perk: ${perk.title}")
+  }
+
+  fun redeemBakeHouseReward(rewardId: String) {
+    val reward = PizzabiCatalog.bakeHouseRewards.firstOrNull { it.id == rewardId } ?: return
+    val current = loyaltyState.value
+    if (reward.id in current.redeemedRewardIds) {
+      showToast("${reward.title} voucher already redeemed!")
+      return
+    }
+    if (current.points < reward.pointsCost) {
+      showToast("Need ${reward.pointsCost - current.points} more Hearth Embers")
+      return
+    }
+    loyaltyState.value =
+      current.copy(
+        points = current.points - reward.pointsCost,
+        redeemedRewardIds = current.redeemedRewardIds + reward.id,
+        activity =
+          listOf(
+            LoyaltyActivityItem(
+              id = "act_rew_${System.currentTimeMillis()}",
+              title = "Redeemed ${reward.title}",
+              dateLabel = "Just now",
+              pointsDelta = -reward.pointsCost,
+            )
+          ) + current.activity,
+      )
+    reward.menuItemId?.let { id ->
+      PizzabiCatalog.menuItems.firstOrNull { it.id == id }?.let { item ->
+        quickAddMenuItem(item)
+      }
+    }
+    showToast("Redeemed ${reward.title} for ${reward.pointsCost} Embers!")
+  }
+
   fun showToast(message: String) {
     viewModelScope.launch {
       toastMessage.value = message
@@ -988,5 +1386,15 @@ class PizzabiViewModel(application: Application) : AndroidViewModel(application)
     val addresses: List<DeliveryAddress>,
     val checkout: CheckoutFlowState,
     val toast: String?,
+  )
+
+  private data class AccountAndPortalSnapshot(
+    val account: UserProfileAccountState,
+    val appSettings: AppSettingsState,
+    val paymentVault: SavedPaymentVaultState,
+    val loyalty: LoyaltyRewardsState,
+    val feedback: CompletedOrderFeedbackState,
+    val selectedReceiptId: String,
+    val selectedCancelledId: String,
   )
 }
