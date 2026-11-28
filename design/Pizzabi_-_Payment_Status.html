@@ -1,0 +1,225 @@
+<!-- Pizzabi - Payment Status -->
+<!DOCTYPE html><html class="h-full" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_stack" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base { html, body { width: 100%; margin: 0; padding: 0; } body { overscroll-behavior-y: none; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } } ::-webkit-scrollbar { display: none; } * { -ms-overflow-style: none; scrollbar-width: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-error": "#ffffff", "text-primary-light": "#30251F", "primary-cta-dark": "#D47656", "surface-dim": "#e3d8cc", "on-primary-container": "#8ea497", "on-secondary-fixed-variant": "#81290f", "on-error-container": "#93000a", "success-light": "#52734F", "on-primary-fixed-variant": "#374b41", "error-container": "#ffdad6", "on-tertiary-fixed": "#271900", "text-primary-dark": "#F4F0E7", "on-tertiary-fixed-variant": "#5d4202", "tertiary-fixed": "#ffdea5", "background-light": "#F7F3EA", "on-secondary": "#ffffff", "surface-container-low": "#fdf2e5", "background": "#fff8f3", "on-tertiary-container": "#be9954", "primary-fixed-dim": "#b5ccbe", "surface-tint": "#4e6358", "on-surface": "#201b13", "accent-dark": "#D6B875", "outline-variant": "#c2c8c3", "inverse-surface": "#352f27", "surface-container-highest": "#ece1d4", "surface-container": "#f8ece0", "primary-fixed": "#d1e8d9", "background-dark": "#141B17", "secondary-fixed": "#ffdbd1", "error": "#ba1a1a", "on-tertiary": "#ffffff", "primary-brand-dark": "#A8B99E", "on-primary": "#ffffff", "border-light": "#E7E0D4", "secondary-fixed-dim": "#ffb5a0", "surface-elevated-dark": "#2B382E", "secondary": "#a13f24", "surface-container-lowest": "#ffffff", "surface-light": "#FFFFFF", "surface-bright": "#fff8f3", "tertiary-fixed-dim": "#e9c178", "border-dark": "#38443A", "on-secondary-container": "#741f06", "surface": "#fff8f3", "text-secondary-dark": "#B8B5A9", "primary-container": "#263a30", "surface-dark": "#1D2721", "tertiary-container": "#483200", "outline": "#737874", "text-secondary-light": "#756D63", "on-surface-variant": "#424844", "tertiary": "#2d1e00", "surface-variant": "#ece1d4", "surface-secondary-dark": "#253128", "inverse-primary": "#b5ccbe", "secondary-container": "#ff8665", "on-primary-fixed": "#0b1f16", "on-background": "#201b13", "inverse-on-surface": "#faefe2", "surface-secondary-light": "#F0ECE2", "surface-container-high": "#f2e6da", "success-dark": "#91B18A", "on-secondary-fixed": "#3b0900", "primary": "#11241b" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xs": "0.25rem", "gutter": "1rem", "margin-desktop": "2.5rem", "space-md": "0.875rem", "space-lg": "1.25rem", "gutter-desktop": "1.5rem", "margin-tablet": "1.5rem", "margin": "1rem", "space-sm": "0.5rem", "space-xl": "2rem" }, fontFamily: { "section-heading": ["Plus Jakarta Sans"], "button": ["Plus Jakarta Sans"], "supporting": ["Plus Jakarta Sans"], "screen-heading": ["Plus Jakarta Sans"], "display": ["Plus Jakarta Sans"], "price": ["Plus Jakarta Sans"], "body": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "product-title": ["Plus Jakarta Sans"] }, fontSize: { "section-heading": ["19px", { lineHeight: "24px", fontWeight: "600" }], "button": ["15px", { lineHeight: "20px", fontWeight: "600" }], "supporting": ["13px", { lineHeight: "18px", fontWeight: "400" }], "screen-heading": ["24px", { lineHeight: "30px", letterSpacing: "-0.01em", fontWeight: "700" }], "display": ["30px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "700" }], "price": ["22px", { lineHeight: "26px", letterSpacing: "-0.01em", fontWeight: "700" }], "body": ["14px", { lineHeight: "20px", fontWeight: "400" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "600" }], "product-title": ["17px", { lineHeight: "22px", fontWeight: "600" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background-light text-text-primary-light min-h-screen flex flex-col antialiased selection:bg-secondary/20"><header class="fixed top-0 w-full z-50 pt-safe bg-background-light/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(48,37,31,0.04)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Go back" class="w-11 h-11 flex items-center justify-center rounded-full text-text-primary-light hover:bg-surface-secondary-light active:scale-95 transition-all" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[22px]">arrow_back</span></button><h1 class="font-screen-heading text-screen-heading tracking-tight text-text-primary-light truncate">Payment Status</h1></div><div class="flex items-center gap-space-sm"><button aria-label="Toggle appearance theme" class="w-11 h-11 flex items-center justify-center rounded-full text-text-primary-light hover:bg-surface-secondary-light active:scale-95 transition-all" onclick="document.documentElement.classList.toggle('dark')" type="button"><span class="material-symbols-outlined text-[20px]">routine</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe bg-background-light"><div class="flex flex-col w-full pb-10">
+<!-- State Selector Switcher -->
+<div class="px-margin pt-space-md pb-space-sm">
+<div class="bg-surface-secondary-light p-1.5 rounded-full flex items-center justify-between shadow-sm">
+<button class="flex-1 py-2 px-3 rounded-full font-button text-button transition-all duration-200 flex items-center justify-center gap-1.5 bg-primary-container text-on-primary shadow-sm" id="tab-failed" onclick="switchPaymentState('failed')" type="button">
+<span class="material-symbols-outlined text-[18px]">error</span>
+<span>Payment Failed</span>
+</button>
+<button class="flex-1 py-2 px-3 rounded-full font-button text-button transition-all duration-200 flex items-center justify-center gap-1.5 text-text-secondary-light hover:text-text-primary-light" id="tab-pending" onclick="switchPaymentState('pending')" type="button">
+<span class="material-symbols-outlined text-[18px]">hourglass_top</span>
+<span>Awaiting Bank</span>
+</button>
+</div>
+</div>
+<!-- STATE 1: PAYMENT FAILED -->
+<section class="flex flex-col px-margin pt-space-xs transition-opacity duration-200" id="view-failed">
+<!-- Hero Status Card -->
+<div class="bg-surface-light rounded-xl p-space-lg shadow-sm flex flex-col items-center text-center relative overflow-hidden">
+<!-- Subtle Ambient Decorative Tint -->
+<div class="absolute -top-10 -right-10 w-36 h-36 rounded-full bg-secondary/5 blur-2xl pointer-events-none"></div>
+<!-- Icon with Warm Crimson Framing -->
+<div class="w-16 h-16 rounded-full bg-error-container/40 flex items-center justify-center mb-space-md text-secondary">
+<div class="w-11 h-11 rounded-full bg-secondary-fixed flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[24px] text-on-secondary-fixed-variant" style="font-variation-settings: 'FILL' 1;">credit_card_off</span>
+</div>
+</div>
+<div class="inline-flex items-center gap-1.5 bg-surface-secondary-light px-3 py-1 rounded-full mb-space-sm">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-secondary tracking-wider uppercase">Slot Held Temporarily</span>
+</div>
+<h2 class="font-screen-heading text-screen-heading text-text-primary-light mb-space-xs">
+        Payment Authorization Unsuccessful
+      </h2>
+<p class="font-body text-body text-text-secondary-light max-w-xs mx-auto mb-space-md">Your bank declined payment for Order <span class="font-medium text-text-primary-light">#PZB-89241</span> (<span class="font-semibold text-text-primary-light">$40.04</span>) • (Code: <code class="font-mono text-xs bg-surface-secondary-light px-1.5 py-0.5 rounded text-secondary">RZP_INSUFFICIENT_LIMIT</code>).</p>
+<!-- Slot Hold Countdown Card -->
+<div class="w-full bg-surface-container-low rounded-xl p-space-md flex items-center justify-between text-left"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-secondary-fixed flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px] text-on-secondary-fixed-variant">local_fire_department</span></div><div><div class="font-product-title text-[15px] text-text-primary-light">Hearth Deck #02 Slot Held</div><div class="font-supporting text-supporting text-text-secondary-light">15-Minute Reservation Hold</div></div></div><div class="text-right"><span class="font-price text-price text-secondary tabular-nums" id="slot-timer">09:43</span><div class="font-label-sm text-[10px] text-text-secondary-light uppercase tracking-wider">Mins Left</div></div></div>
+</div>
+<!-- Quick Alternate Option Pills -->
+<div class="mt-space-md bg-surface-light rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-section-heading text-[15px] text-text-primary-light">Suggested Quick Retry</span>
+<span class="font-label-sm text-label-sm text-success-light bg-success-light/10 px-2 py-0.5 rounded-full">Instant Verification</span>
+</div>
+<div class="flex flex-col gap-2"><label class="flex items-center justify-between p-3 min-h-[52px] rounded-[14px] bg-surface-secondary-light hover:bg-surface-secondary-light/70 cursor-pointer transition-colors border border-transparent has-[:checked]:border-secondary/30"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container text-[22px]">account_balance_wallet</span><div class="text-left"><div class="font-product-title text-[14px] text-text-primary-light">UPI FastPay (Google Pay / PhonePe)</div><div class="font-supporting text-[12px] text-text-secondary-light">99.4% recent authorization rate</div></div></div><input checked="" class="w-4 h-4 accent-secondary cursor-pointer" name="retry-method" type="radio"></label><label class="flex items-center justify-between p-3 min-h-[52px] rounded-[14px] bg-surface-secondary-light hover:bg-surface-secondary-light/70 cursor-pointer transition-colors border border-transparent has-[:checked]:border-secondary/30"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container text-[22px]">credit_card</span><div class="text-left"><div class="font-product-title text-[14px] text-text-primary-light">Alternate Credit / Debit Card</div><div class="font-supporting text-[12px] text-text-secondary-light">Visa, Mastercard, RuPay &amp; Amex</div></div></div><input class="w-4 h-4 accent-secondary cursor-pointer" name="retry-method" type="radio"></label></div>
+</div>
+<!-- Action Buttons -->
+<div class="mt-space-md flex flex-col gap-space-sm"><button class="w-full h-12 bg-secondary text-on-secondary rounded-xl font-button text-button font-bold flex items-center justify-center gap-2 shadow-sm hover:opacity-95 active:scale-[0.99] transition-all" type="button"><span class="material-symbols-outlined text-[20px]">refresh</span><span>Retry Payment ($40.04)</span></button><button class="w-full h-12 bg-surface-secondary-light text-text-primary-light rounded-xl font-button text-button font-bold flex items-center justify-center gap-2 hover:bg-surface-container-highest active:scale-[0.99] transition-all" type="button"><span class="material-symbols-outlined text-[20px]">shopping_cart</span><span>Return to Cart Review</span></button></div>
+<!-- Concierge Support Card -->
+<div class="mt-space-lg text-center p-space-md rounded-xl bg-surface-secondary-light/60">
+<div class="font-supporting text-supporting text-text-secondary-light mb-1">
+        Need assistance with your transaction?
+      </div>
+<div class="flex items-center justify-center gap-3 font-button text-[13px]">
+<a class="text-secondary font-semibold hover:underline flex items-center gap-1" href="#concierge">
+<span class="material-symbols-outlined text-[16px]">support_agent</span>
+          Contact Pizzabi Concierge
+        </a>
+<span class="text-text-secondary-light">•</span>
+<a class="text-text-primary-light font-semibold hover:underline" href="#razorpay">
+          Razorpay Support
+        </a>
+</div>
+</div>
+</section>
+<!-- STATE 2: PAYMENT PENDING / WEBHOOK -->
+<section class="hidden flex flex-col px-margin pt-space-xs transition-opacity duration-200" id="view-pending">
+<!-- Hero Status Card -->
+<div class="bg-surface-light rounded-xl p-space-lg shadow-sm flex flex-col items-center text-center relative overflow-hidden">
+<!-- Ambient Glow in Soft Brass -->
+<div class="absolute -top-12 -left-12 w-40 h-40 rounded-full bg-tertiary-fixed/30 blur-2xl pointer-events-none"></div>
+<!-- Brass Hourglass with Pulse -->
+<div class="relative w-16 h-16 rounded-full bg-surface-container flex items-center justify-center mb-space-md">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed shadow-sm">
+<span class="material-symbols-outlined text-[26px] animate-[spin_8s_linear_infinite]" style="font-variation-settings: 'FILL' 1;">hourglass_top</span>
+</div>
+<span class="absolute top-0 right-0 flex h-4 w-4">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-dark opacity-75"></span>
+<span class="relative inline-flex rounded-full h-4 w-4 bg-accent-dark"></span>
+</span>
+</div>
+<div class="inline-flex items-center gap-1.5 bg-surface-secondary-light px-3 py-1 rounded-full mb-space-sm">
+<span class="material-symbols-outlined text-accent-dark text-[15px]">sync</span>
+<span class="font-label-sm text-label-sm text-text-primary-light tracking-wider uppercase">Awaiting Bank Settlement</span>
+</div>
+<h2 class="font-screen-heading text-screen-heading text-text-primary-light mb-space-xs">
+        Payment Verification In Progress
+      </h2>
+<p class="font-body text-body text-text-secondary-light max-w-sm mx-auto mb-space-md">
+        We have initiated the charge with your bank, but confirmation has not yet reached our kitchen dispatch. <strong class="text-text-primary-light font-medium">Do not pay again.</strong>
+</p>
+<!-- Caution Notice Banner -->
+<div class="w-full bg-surface-container-high rounded-xl p-3 flex items-start gap-3 text-left">
+<span class="material-symbols-outlined text-on-secondary-container text-[20px] shrink-0 mt-0.5">info</span>
+<p class="font-supporting text-supporting text-text-primary-light">
+          If money was debited, it is safeguarded. Your order will automatically confirm as soon as the bank handshake completes (typically 30–90 seconds).
+        </p>
+</div>
+</div>
+<!-- Transaction Dossier Card -->
+<div class="mt-space-md bg-surface-light rounded-xl p-space-md shadow-sm">
+<div class="font-section-heading text-[15px] text-text-primary-light mb-space-sm flex items-center justify-between">
+<span>Payment Trace Dossier</span>
+<span class="font-label-sm text-[11px] text-text-secondary-light">Live Webhook Relay</span>
+</div>
+<div class="space-y-2.5">
+<div class="flex items-center justify-between py-1.5 bg-surface-secondary-light px-3 rounded-lg">
+<span class="font-supporting text-supporting text-text-secondary-light">Payment Reference</span>
+<div class="flex items-center gap-1.5">
+<span class="font-mono text-[13px] font-semibold text-text-primary-light">pay_Nz82K194Lp</span>
+<button class="text-text-secondary-light hover:text-text-primary-light" onclick="navigator.clipboard?.writeText('pay_Nz82K194Lp')" title="Copy ID" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between py-1.5 bg-surface-secondary-light px-3 rounded-lg">
+<span class="font-supporting text-supporting text-text-secondary-light">Switch / Gateway</span>
+<span class="font-product-title text-[13px] text-text-primary-light">HDFC UPI Network</span>
+</div>
+<div class="flex items-center justify-between py-1.5 bg-surface-secondary-light px-3 rounded-lg">
+<span class="font-supporting text-supporting text-text-secondary-light">Baking Queue Hold</span>
+<span class="font-supporting text-supporting font-medium text-success-light flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-success-light"></span> Protected (Slot #4)
+          </span>
+</div>
+</div>
+</div>
+<!-- Interactive Progress Step Visual -->
+<div class="mt-space-md bg-surface-light rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between mb-3">
+<span class="font-product-title text-[14px] text-text-primary-light">Verification Steps</span>
+<span class="font-label-sm text-label-sm text-accent-dark">Step 2 of 3</span>
+</div>
+<div class="flex items-center w-full gap-2">
+<div class="flex-1 h-1.5 rounded-full bg-primary-container"></div>
+<div class="flex-1 h-1.5 rounded-full bg-accent-dark animate-pulse"></div>
+<div class="flex-1 h-1.5 rounded-full bg-surface-secondary-light"></div>
+</div>
+<div class="flex justify-between items-center mt-2 font-supporting text-[11px] text-text-secondary-light">
+<span class="text-primary-container font-medium">Bank Push</span>
+<span class="text-text-primary-light font-medium">Webhook Ack</span>
+<span>Kitchen Ticket</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="mt-space-md flex flex-col gap-space-sm">
+<button class="w-full h-12 bg-primary-container text-on-primary rounded-xl font-button text-button flex items-center justify-center gap-2 shadow-sm hover:bg-primary active:scale-[0.99] transition-all" id="btn-refresh-status" onclick="simulateStatusCheck()" type="button">
+<span class="material-symbols-outlined text-[20px]" id="refresh-icon">sync</span>
+<span id="refresh-label">Check Verification Status ↻</span>
+</button>
+<button class="w-full h-12 bg-surface-secondary-light text-text-primary-light rounded-xl font-button text-button flex items-center justify-center gap-2 hover:bg-surface-container-highest active:scale-[0.99] transition-all" type="button">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span>View My Orders</span>
+</button>
+</div>
+<!-- Reassurance Footer Note -->
+<div class="mt-space-lg text-center px-4">
+<p class="font-supporting text-supporting text-text-secondary-light">
+        Questions about dual debits? <a class="text-primary-container font-semibold underline underline-offset-2" href="#escrow">Read our automated zero-loss refund guarantee</a>.
+      </p>
+</div>
+</section>
+</div>
+<script>
+  function switchPaymentState(state) {
+    const failedView = document.getElementById('view-failed');
+    const pendingView = document.getElementById('view-pending');
+    const tabFailed = document.getElementById('tab-failed');
+    const tabPending = document.getElementById('tab-pending');
+
+    if (state === 'failed') {
+      failedView.classList.remove('hidden');
+      pendingView.classList.add('hidden');
+      
+      tabFailed.className = 'flex-1 py-2 px-3 rounded-full font-button text-button transition-all duration-200 flex items-center justify-center gap-1.5 bg-primary-container text-on-primary shadow-sm';
+      tabPending.className = 'flex-1 py-2 px-3 rounded-full font-button text-button transition-all duration-200 flex items-center justify-center gap-1.5 text-text-secondary-light hover:text-text-primary-light';
+    } else {
+      pendingView.classList.remove('hidden');
+      failedView.classList.add('hidden');
+
+      tabPending.className = 'flex-1 py-2 px-3 rounded-full font-button text-button transition-all duration-200 flex items-center justify-center gap-1.5 bg-primary-container text-on-primary shadow-sm';
+      tabFailed.className = 'flex-1 py-2 px-3 rounded-full font-button text-button transition-all duration-200 flex items-center justify-center gap-1.5 text-text-secondary-light hover:text-text-primary-light';
+    }
+  }
+
+  // Visual simulation for manual refresh click
+  function simulateStatusCheck() {
+    const icon = document.getElementById('refresh-icon');
+    const label = document.getElementById('refresh-label');
+    if (!icon || !label) return;
+
+    icon.classList.add('animate-spin');
+    label.textContent = 'Querying Gateway...';
+
+    setTimeout(() => {
+      icon.classList.remove('animate-spin');
+      label.textContent = 'Still Pending • Updated Just Now';
+      setTimeout(() => {
+        label.textContent = 'Check Verification Status ↻';
+      }, 2500);
+    }, 1100);
+  }
+
+  // Countdown timer simulation for baking slot
+  let secondsRemaining = 585; // 09:45
+  const timerElement = document.getElementById('slot-timer');
+  if (timerElement) {
+    setInterval(() => {
+      if (secondsRemaining > 0) {
+        secondsRemaining--;
+        const mins = String(Math.floor(secondsRemaining / 60)).padStart(2, '0');
+        const secs = String(secondsRemaining % 60).padStart(2, '0');
+        timerElement.textContent = `${mins}:${secs}`;
+      }
+    }, 1000);
+  }
+</script></main>
+
+</body></html>

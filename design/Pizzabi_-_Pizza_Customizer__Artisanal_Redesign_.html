@@ -1,0 +1,420 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_stack" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100%;margin:0;padding:0;min-height:100vh;}body{overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#263A30",
+        "primary-olive": "#263A30",
+        "terracotta": "#C65B3D",
+        "terracotta-hover": "#B34F33",
+        "brass": "#C6A15B",
+        "brass-light": "#F7F0E3",
+        "sage": "#84947B",
+        "sage-light": "#EDF2EB",
+        "background-light": "#F7F3EA",
+        "surface-light": "#FFFFFF",
+        "surface-secondary": "#F0ECE2",
+        "border-light": "#E7E0D4",
+        "text-primary": "#30251F",
+        "text-secondary": "#756D63",
+        "background-dark": "#141B17",
+        "surface-dark": "#1D2721",
+        "surface-elevated-dark": "#253128",
+        "border-dark": "#38443A",
+        "text-primary-dark": "#F4F0E7",
+        "text-secondary-dark": "#B8B5A9",
+        "accent-dark": "#D6B875"
+      },
+      borderRadius: {
+        "DEFAULT": "0.25rem",
+        "lg": "0.5rem",
+        "xl": "0.75rem",
+        "2xl": "1rem",
+        "full": "9999px"
+      },
+      spacing: {
+        "margin": "1rem",
+        "space-xs": "0.25rem",
+        "space-sm": "0.5rem",
+        "space-md": "0.875rem",
+        "space-lg": "1.25rem",
+        "space-xl": "2rem"
+      },
+      fontFamily: {
+        "body": ["Plus Jakarta Sans", "sans-serif"],
+        "display": ["Plus Jakarta Sans", "sans-serif"]
+      }
+    }
+  }
+};</script></head><body class="bg-background-light dark:bg-background-dark text-text-primary dark:text-text-primary-dark font-body antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-border-light/80 dark:border-border-dark pt-safe transition-colors"><div class="h-14 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="Go back" class="w-10 h-10 -ml-1 flex items-center justify-center rounded-full text-text-primary dark:text-text-primary-dark hover:bg-surface-secondary dark:hover:bg-surface-dark transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[22px]">arrow_back</span></button><img alt="Pizzabi Brand Emblem" class="h-7 w-7 object-contain rounded-full" src="https://lh3.googleusercontent.com/aida/ALJJyrDhSCvRV3K8p2zAxrWdJyYZcImODKRtWlMMCzm61CWFpQTg5a3Q_EmKZBNIQrGpxzfSeYrPuFyfLx7eNwjVrBQ8VHf1hddHvk4OzTAhZsazdOfQKtA7oxWk6sojYwrByrNYKaBwDEdrbZj2nXXUptkoAMglrmSvt7WATfZmMpLxd5z9a4dEiN-Hlgw6QdEyBrlrpFv3aQS3T9CjL5aGlHscW3mmK1HZ_rA0nNHpoeud"><h1 class="font-display font-bold text-[17px] tracking-tight text-text-primary dark:text-text-primary-dark truncate">Pizza Customizer</h1></div><div class="flex items-center gap-space-xs"><button aria-label="Toggle theme" class="w-9 h-9 flex items-center justify-center rounded-full text-text-secondary dark:text-text-secondary-dark hover:text-text-primary dark:hover:text-text-primary-dark hover:bg-surface-secondary dark:hover:bg-surface-dark transition-colors" onclick="document.documentElement.classList.toggle('dark')" type="button"><span class="material-symbols-outlined text-[19px]">light_mode</span></button><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1.5 ring-border-light dark:ring-border-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXWGS-nlRAzhRBhZWC8ZW1Yn_1mr56DqH8-OfSKutunNMcJxZ6kRNiP0-oEJuev4C4Lcb3pOlP9kDhzTyIwMly0LymvXmOe-hViThTLhbivJDzpV5JSwjlJF6h8rgDzZ_8CbmOY-cXuqi50NaCktCmGz2v7MdqjVNKqYmQGFxBJRGSzn7nRUVYtxgo1wMjIu-XaVreZgRkgoAWdAxZB7-zIjDQZyRz9lJL_QfRZrs"></div></div></header><main class="flex-1 w-full bg-background-light dark:bg-background-dark pt-14 pb-safe transition-colors"><div class="flex flex-col w-full pb-36">
+<!-- Immersive Product Showcase Container -->
+<div class="relative w-full overflow-hidden bg-surface-secondary/70 dark:bg-surface-dark/60 pt-4 pb-5 flex flex-col items-center border-b border-border-light dark:border-border-dark">
+<!-- Ambient Warm Hearth Glow -->
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 w-64 h-64 bg-brass/10 dark:bg-brass/5 rounded-full blur-3xl pointer-events-none"></div>
+<!-- Top Floating Meta Badges -->
+<div class="w-full px-margin flex items-center justify-between z-10 mb-2">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brass-light dark:bg-surface-elevated-dark border border-brass/30 dark:border-accent-dark/30 text-text-primary dark:text-accent-dark font-semibold text-[11px] tracking-wide shadow-sm">
+<span class="material-symbols-outlined text-[15px] text-brass dark:text-accent-dark" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span>Chef's Choice</span>
+</div>
+<button aria-label="Save to favorites" class="w-9 h-9 rounded-full bg-surface-light/95 dark:bg-surface-elevated-dark border border-border-light dark:border-border-dark shadow-sm flex items-center justify-center text-text-secondary dark:text-text-secondary-dark hover:text-terracotta transition-all active:scale-95" id="favoriteBtn" type="button">
+<span class="material-symbols-outlined text-[19px]" id="favIcon">favorite</span>
+</button>
+</div>
+<!-- Interactive Pizza Visual with 360 Spin Cue -->
+<div class="relative w-72 h-72 sm:w-80 sm:h-80 my-1 flex items-center justify-center group cursor-grab active:cursor-grabbing">
+<div class="absolute inset-1.5 rounded-full shadow-[0_16px_36px_-10px_rgba(48,37,31,0.22)] dark:shadow-[0_20px_44px_-10px_rgba(0,0,0,0.65)] bg-surface-secondary dark:bg-surface-elevated-dark"></div>
+<img alt="Hot Honey Cupped Pepperoni Pizza freshly baked on wooden peel" class="relative z-10 w-full h-full object-cover rounded-full transition-transform duration-500 ease-out select-none transform hover:scale-[1.03]" id="pizzaVisual" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCupLOQo9W0hn93u2_eNy537DPzyyNSYRyb-WLjpbutcIjtguIKKI6uhhuSKFhf4L7tTOgjS7F5m1WWqZYvoL5JcxCkA90DenVJ6f2x1c1HBGnwhDXOz36a4JkMofC-NwMQnAcdMx7gTno6S_xKbzSNN7WLoLW-dkhogdzBbVJb2AbE8wMBw_pJ38FQ_b3VVPIUYvlenkV9-C7hhvTb7gJRm5lcZGXLzTIybfH2YV8">
+<!-- Spin Indicator Micro-affordance -->
+<div class="absolute bottom-1 right-2 z-20 bg-text-primary/85 dark:bg-surface-elevated-dark/95 text-background-light dark:text-text-primary-dark backdrop-blur-md rounded-full px-2.5 py-1 flex items-center gap-1 text-[10px] font-semibold tracking-wider shadow-md pointer-events-none"><span class="material-symbols-outlined text-[13px] animate-spin" style="animation-duration: 6s;">360</span><span>Artisanal View (Drag to rotate)</span></div>
+</div>
+<!-- Quick Prep & Artisanal Badges -->
+<div class="flex items-center gap-2 mt-3 px-margin z-10">
+<span class="px-2.5 py-1 rounded-full bg-sage-light dark:bg-surface-elevated-dark border border-sage/30 text-sage dark:text-sage-light font-semibold text-[11px] flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+        Spicy Kick
+      </span>
+<span class="px-2.5 py-1 rounded-full bg-surface-light dark:bg-surface-elevated-dark border border-border-light dark:border-border-dark text-text-secondary dark:text-text-secondary-dark font-medium text-[11px] flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">timer</span>
+        14–18 mins
+      </span>
+<span class="px-2.5 py-1 rounded-full bg-surface-light dark:bg-surface-elevated-dark border border-border-light dark:border-border-dark text-text-secondary dark:text-text-secondary-dark font-medium text-[11px] flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">local_fire_department</span>
+        780 kcal
+      </span>
+</div>
+</div>
+<!-- Content & Customization Workspace -->
+<div class="px-margin pt-5 space-y-6">
+<!-- Header Block -->
+<div>
+<h1 class="font-display font-bold text-[24px] leading-tight text-text-primary dark:text-text-primary-dark tracking-tight">Hot Honey Cupped Pepperoni</h1>
+<div class="flex items-center gap-2 mt-2">
+<div class="flex items-center gap-1 text-brass dark:text-accent-dark font-bold text-[14px]">
+<span class="material-symbols-outlined text-[17px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>4.95</span>
+</div>
+<span class="text-text-secondary/50 dark:text-text-secondary-dark/50 text-[12px]">•</span>
+<span class="text-text-secondary dark:text-text-secondary-dark text-[13px] underline decoration-border-light dark:decoration-border-dark underline-offset-4">580 verified reviews</span>
+<span class="text-text-secondary/50 dark:text-text-secondary-dark/50 text-[12px]">•</span><span class="font-display font-bold text-[14px] text-terracotta dark:text-terracotta">From $16.00</span></div>
+<p class="mt-2.5 text-text-secondary dark:text-text-secondary-dark text-[14px] leading-relaxed">
+        Wood-fired blistered crust with San Marzano sauce, whole milk buffalo mozzarella, crispy char-cupped pepperoni cups, infused with warm habanero chili honey.
+      </p>
+</div>
+<!-- Section 1: Choose Size -->
+<section class="space-y-3">
+<div class="flex items-baseline justify-between">
+<h2 class="font-display font-bold text-[16px] text-text-primary dark:text-text-primary-dark">1. Choose Size</h2>
+<span class="text-[10px] font-bold text-terracotta uppercase tracking-wider">Required</span>
+</div>
+<div aria-label="Pizza Size Selection" class="grid grid-cols-3 gap-2.5" role="radiogroup">
+<!-- Personal 10" -->
+<label class="size-card cursor-pointer relative flex flex-col items-center justify-between p-3 rounded-xl bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark hover:border-text-secondary/40 transition-all text-center">
+<input class="sr-only peer" name="pizza-size" type="radio" value="16.00">
+<div class="peer-checked:scale-105 transition-transform flex flex-col items-center">
+<span class="w-7 h-7 rounded-full bg-surface-secondary dark:bg-surface-elevated-dark flex items-center justify-center text-text-secondary dark:text-text-secondary-dark mb-1.5 size-indicator"><span class="material-symbols-outlined text-[17px]">radio_button_unchecked</span></span>
+<span class="font-semibold text-[13px] text-text-primary dark:text-text-primary-dark">Personal 10"</span>
+<span class="text-text-secondary dark:text-text-secondary-dark text-[11px] mt-0.5">4 slices</span>
+</div>
+<span class="mt-2 font-display font-bold text-[15px] text-text-primary dark:text-text-primary-dark">$16.00</span>
+<div class="size-border absolute inset-0 rounded-xl pointer-events-none transition-colors"></div>
+</label>
+<!-- Medium 12" (Default Selected) -->
+<label class="size-card cursor-pointer relative flex flex-col items-center justify-between p-3 rounded-xl bg-[#F2F6F3] dark:bg-surface-elevated-dark border-2 border-primary dark:border-sage transition-all text-center">
+<input checked="" class="sr-only peer" name="pizza-size" type="radio" value="19.00">
+<div class="peer-checked:scale-105 transition-transform flex flex-col items-center">
+<span class="w-7 h-7 rounded-full bg-primary text-surface-light flex items-center justify-center mb-1.5 size-indicator"><span class="material-symbols-outlined text-[17px]" style="font-variation-settings: 'FILL' 1;">check</span></span>
+<span class="font-semibold text-[13px] text-text-primary dark:text-text-primary-dark">Medium 12"</span>
+<span class="text-text-secondary dark:text-text-secondary-dark text-[11px] mt-0.5">6 slices</span>
+</div>
+<span class="mt-2 font-display font-bold text-[15px] text-text-primary dark:text-text-primary-dark">$19.00</span>
+<div class="size-border absolute inset-0 rounded-xl pointer-events-none transition-colors"></div>
+</label>
+<!-- Large 14" -->
+<label class="size-card cursor-pointer relative flex flex-col items-center justify-between p-3 rounded-xl bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark hover:border-text-secondary/40 transition-all text-center">
+<input class="sr-only peer" name="pizza-size" type="radio" value="23.50">
+<div class="peer-checked:scale-105 transition-transform flex flex-col items-center">
+<span class="w-7 h-7 rounded-full bg-surface-secondary dark:bg-surface-elevated-dark flex items-center justify-center text-text-secondary dark:text-text-secondary-dark mb-1.5 size-indicator"><span class="material-symbols-outlined text-[17px]">radio_button_unchecked</span></span>
+<span class="font-semibold text-[13px] text-text-primary dark:text-text-primary-dark">Large 14"</span>
+<span class="text-text-secondary dark:text-text-secondary-dark text-[11px] mt-0.5">8 slices</span>
+</div>
+<span class="mt-2 font-display font-bold text-[15px] text-text-primary dark:text-text-primary-dark">$23.50</span>
+<div class="size-border absolute inset-0 rounded-xl pointer-events-none transition-colors"></div>
+</label>
+</div>
+</section>
+<!-- Section 2: Crust Type -->
+<section class="space-y-3">
+<div class="flex items-baseline justify-between">
+<h2 class="font-display font-bold text-[16px] text-text-primary dark:text-text-primary-dark">2. Artisan Crust</h2>
+<span class="text-[10px] font-bold text-terracotta uppercase tracking-wider">Required</span>
+</div>
+<div aria-label="Crust selection" class="space-y-2" role="radiogroup">
+<!-- Neapolitan Leopard (Default Selected) -->
+<label class="crust-card cursor-pointer flex items-center justify-between p-3.5 rounded-xl bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark hover:border-text-secondary/40 transition-all">
+<div class="flex items-center gap-3">
+<input checked="" class="accent-primary dark:accent-sage w-4 h-4 cursor-pointer" name="crust-type" type="radio" value="0.00">
+<div>
+<p class="font-semibold text-[14px] text-text-primary dark:text-text-primary-dark">Classic Neapolitan Leopard</p>
+<p class="text-text-secondary dark:text-text-secondary-dark text-[12px] mt-0.5">Aged 48h sourdough with airy blistered rims</p>
+</div>
+</div>
+<span class="font-medium text-[13px] text-text-secondary dark:text-text-secondary-dark ml-2 shrink-0">Included</span>
+</label>
+<!-- Thin Roman -->
+<label class="crust-card cursor-pointer flex items-center justify-between p-3.5 rounded-xl bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark hover:border-text-secondary/40 transition-all">
+<div class="flex items-center gap-3">
+<input class="accent-primary dark:accent-sage w-4 h-4 cursor-pointer" name="crust-type" type="radio" value="1.00">
+<div>
+<p class="font-semibold text-[14px] text-text-primary dark:text-text-primary-dark">Thin &amp; Crispy Roman</p>
+<p class="text-text-secondary dark:text-text-secondary-dark text-[12px] mt-0.5">Extra olive oil rolled for an audible crunch</p>
+</div>
+</div>
+<span class="font-semibold text-[13px] text-terracotta dark:text-terracotta ml-2 shrink-0">+ $1.00</span>
+</label>
+<!-- Garlic Herb Stuffed Crust -->
+<label class="crust-card cursor-pointer flex items-center justify-between p-3.5 rounded-xl bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark hover:border-text-secondary/40 transition-all">
+<div class="flex items-center gap-3">
+<input class="accent-primary dark:accent-sage w-4 h-4 cursor-pointer" name="crust-type" type="radio" value="2.50">
+<div>
+<p class="font-semibold text-[14px] text-text-primary dark:text-text-primary-dark">Garlic Herb Stuffed Crust</p>
+<p class="text-text-secondary dark:text-text-secondary-dark text-[12px] mt-0.5">Pockets of molten fior di latte &amp; roasted garlic</p>
+</div>
+</div>
+<span class="font-semibold text-[13px] text-terracotta dark:text-terracotta ml-2 shrink-0">+ $2.50</span>
+</label>
+</div>
+</section>
+<!-- Section 3: Extra Toppings -->
+<section class="space-y-3">
+<div class="flex items-baseline justify-between">
+<h2 class="font-display font-bold text-[16px] text-text-primary dark:text-text-primary-dark">3. Add Extra Toppings</h2>
+<span class="text-[11px] font-medium text-text-secondary dark:text-text-secondary-dark">Optional</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+<!-- Extra Hot Honey Drizzle (Default checked: 19.00 + 1.50 = 20.50) -->
+<label class="cursor-pointer topping-item flex items-center justify-between p-3 rounded-xl bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark hover:border-text-secondary/40 transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-primary accent-primary dark:accent-sage cursor-pointer" name="extra-topping" type="checkbox" value="1.50">
+<span class="font-medium text-[13px] text-text-primary dark:text-text-primary-dark truncate">Extra Hot Honey Drizzle</span>
+</div>
+<span class="font-semibold text-[13px] text-terracotta dark:text-terracotta shrink-0 ml-2">+$1.50</span>
+</label>
+<!-- Fresh Burrata Cloud -->
+<label class="cursor-pointer topping-item flex items-center justify-between p-3 rounded-xl bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark hover:border-text-secondary/40 transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<input class="w-4 h-4 rounded text-primary focus:ring-primary accent-primary dark:accent-sage cursor-pointer" name="extra-topping" type="checkbox" value="3.50">
+<span class="font-medium text-[13px] text-text-primary dark:text-text-primary-dark truncate">Fresh Burrata Cloud</span>
+</div>
+<span class="font-semibold text-[13px] text-terracotta dark:text-terracotta shrink-0 ml-2">+$3.50</span>
+</label>
+<!-- Roasted Wild Mushrooms -->
+<label class="cursor-pointer topping-item flex items-center justify-between p-3 rounded-xl bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark hover:border-text-secondary/40 transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<input class="w-4 h-4 rounded text-primary focus:ring-primary accent-primary dark:accent-sage cursor-pointer" name="extra-topping" type="checkbox" value="2.00">
+<span class="font-medium text-[13px] text-text-primary dark:text-text-primary-dark truncate">Roasted Wild Mushrooms</span>
+</div>
+<span class="font-semibold text-[13px] text-terracotta dark:text-terracotta shrink-0 ml-2">+$2.00</span>
+</label>
+<!-- Fresh Sweet Basil -->
+<label class="cursor-pointer topping-item flex items-center justify-between p-3 rounded-xl bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark hover:border-text-secondary/40 transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<input class="w-4 h-4 rounded text-primary focus:ring-primary accent-primary dark:accent-sage cursor-pointer" name="extra-topping" type="checkbox" value="0.00">
+<span class="font-medium text-[13px] text-text-primary dark:text-text-primary-dark truncate">Fresh Sweet Basil</span>
+</div>
+<span class="font-semibold text-[12px] text-sage dark:text-sage-light shrink-0 ml-2">Free</span>
+</label>
+</div>
+</section>
+<!-- Special Cooking Instructions -->
+<section class="space-y-2 pt-1">
+<div class="flex items-center justify-between">
+<label class="font-display font-semibold text-[15px] text-text-primary dark:text-text-primary-dark flex items-center gap-1.5" for="instructions">
+<span class="material-symbols-outlined text-[17px] text-text-secondary dark:text-text-secondary-dark">notes</span>
+          Special Cooking Instructions
+        </label>
+<span class="text-[11px] text-text-secondary/80 dark:text-text-secondary-dark/80">Max 120 chars</span>
+</div>
+<textarea class="w-full p-3.5 rounded-xl bg-surface-secondary/70 dark:bg-surface-dark border border-border-light dark:border-border-dark text-text-primary dark:text-text-primary-dark placeholder:text-text-secondary/60 dark:placeholder:text-text-secondary-dark/60 text-[13px] focus:outline-none focus:ring-1 focus:ring-primary dark:focus:ring-sage focus:border-primary transition-all resize-none" id="instructions" maxlength="120" placeholder="Well done crust, honey on side, cut into square slices..." rows="2"></textarea>
+</section>
+</div>
+<!-- Sticky Bottom Action Bar -->
+<div class="fixed bottom-0 inset-x-0 z-40 bg-surface-light/95 dark:bg-surface-dark/95 backdrop-blur-xl border-t border-border-light dark:border-border-dark px-margin py-3 pb-safe shadow-[0_-4px_20px_rgba(48,37,31,0.06)] dark:shadow-[0_-6px_24px_rgba(0,0,0,0.35)]">
+<div class="max-w-md mx-auto flex items-center gap-3">
+<!-- Quantity Stepper on Warm Neutral Surface -->
+<div class="flex items-center h-12 px-1 rounded-full bg-surface-secondary dark:bg-surface-elevated-dark border border-border-light dark:border-border-dark text-text-primary dark:text-text-primary-dark shrink-0">
+<button aria-label="Decrease quantity" class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-surface-light dark:hover:bg-surface-dark active:scale-95 transition-all text-text-primary dark:text-text-primary-dark" id="btnMinus" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="w-7 text-center font-display font-bold text-[15px] select-none" id="quantityVal">1</span>
+<button aria-label="Increase quantity" class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-surface-light dark:hover:bg-surface-dark active:scale-95 transition-all text-text-primary dark:text-text-primary-dark" id="btnPlus" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+<!-- Terracotta Add to Cart Primary Action -->
+<button class="flex-1 h-12 px-5 rounded-full bg-terracotta hover:bg-terracotta-hover text-surface-light font-display font-bold text-[14px] shadow-sm active:scale-[0.98] transition-all flex items-center justify-between" id="btnAddToCart" type="button">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[19px]">shopping_bag</span>
+<span>Add to Cart</span>
+</div>
+<span class="font-display font-extrabold text-[17px] tracking-tight" id="ctaTotalPrice">$20.50</span>
+</button>
+</div>
+</div>
+<!-- Feedback Toast -->
+<div class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-2 flex items-center gap-2 bg-text-primary dark:bg-surface-elevated-dark text-background-light dark:text-text-primary-dark px-4 py-2.5 rounded-full shadow-lg border border-border-light/20 dark:border-border-dark" id="cartToast">
+<span class="material-symbols-outlined text-[19px] text-sage">check_circle</span>
+<span class="text-[12px] font-semibold">Added deliciousness to cart!</span>
+</div>
+</div>
+<script>
+  (function initPizzaCustomizer() {
+    let quantity = 1;
+    const pizzaImg = document.getElementById('pizzaVisual');
+    const qtyDisplay = document.getElementById('quantityVal');
+    const ctaPrice = document.getElementById('ctaTotalPrice');
+    const btnMinus = document.getElementById('btnMinus');
+    const btnPlus = document.getElementById('btnPlus');
+    const btnAddToCart = document.getElementById('btnAddToCart');
+    const favBtn = document.getElementById('favoriteBtn');
+    const favIcon = document.getElementById('favIcon');
+    const toast = document.getElementById('cartToast');
+
+    // 360 Spin Touch Simulation
+    let startX = 0;
+    let currentRotation = 0;
+    let isDragging = false;
+
+    if (pizzaImg) {
+      pizzaImg.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        startX = e.clientX;
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const delta = e.clientX - startX;
+        currentRotation += delta * 0.4;
+        pizzaImg.style.transform = `rotate(${currentRotation}deg)`;
+        startX = e.clientX;
+      });
+      window.addEventListener('mouseup', () => { isDragging = false; });
+
+      pizzaImg.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+      }, { passive: true });
+      pizzaImg.addEventListener('touchmove', (e) => {
+        const delta = e.touches[0].clientX - startX;
+        currentRotation += delta * 0.5;
+        pizzaImg.style.transform = `rotate(${currentRotation}deg)`;
+        startX = e.touches[0].clientX;
+      }, { passive: true });
+    }
+
+    // Dynamic Size Cards Styling update
+    function updateSizeCards() {
+      document.querySelectorAll('.size-card').forEach(card => {
+        const input = card.querySelector('input[name="pizza-size"]');
+        const indicator = card.querySelector('.size-indicator');
+        if (input && input.checked) {
+          card.classList.add('border-primary', 'dark:border-sage', 'border-2', 'bg-[#F2F6F3]', 'dark:bg-surface-elevated-dark');
+          card.classList.remove('border-border-light', 'dark:border-border-dark', 'bg-surface-light', 'dark:bg-surface-dark');
+          if (indicator) {
+            indicator.className = "w-7 h-7 rounded-full bg-primary text-surface-light flex items-center justify-center mb-1.5 size-indicator";
+            indicator.innerHTML = '<span class="material-symbols-outlined text-[17px]" style="font-variation-settings: \'FILL\' 1;">check</span>';
+          }
+        } else if (input) {
+          card.classList.remove('border-primary', 'dark:border-sage', 'border-2', 'bg-[#F2F6F3]', 'dark:bg-surface-elevated-dark');
+          card.classList.add('border-border-light', 'dark:border-border-dark', 'bg-surface-light', 'dark:bg-surface-dark');
+          if (indicator) {
+            indicator.className = "w-7 h-7 rounded-full bg-surface-secondary dark:bg-surface-elevated-dark flex items-center justify-center text-text-secondary dark:text-text-secondary-dark mb-1.5 size-indicator";
+            indicator.innerHTML = '<span class="material-symbols-outlined text-[17px]">radio_button_unchecked</span>';
+          }
+        }
+      });
+    }
+
+    // Recalculate dynamic totals
+    function calculateTotal() {
+      let base = 0;
+      const sizeInput = document.querySelector('input[name="pizza-size"]:checked');
+      if (sizeInput) base += parseFloat(sizeInput.value);
+
+      const crustInput = document.querySelector('input[name="crust-type"]:checked');
+      if (crustInput) base += parseFloat(crustInput.value);
+
+      const toppingInputs = document.querySelectorAll('input[name="extra-topping"]:checked');
+      toppingInputs.forEach(el => {
+        base += parseFloat(el.value);
+      });
+
+      const total = (base * quantity).toFixed(2);
+      if (ctaPrice) {
+        ctaPrice.textContent = `$${total}`;
+      }
+    }
+
+    // Listeners for Options
+    document.querySelectorAll('input[name="pizza-size"], input[name="crust-type"], input[name="extra-topping"]').forEach(input => {
+      input.addEventListener('change', () => {
+        if (input.name === 'pizza-size') {
+          updateSizeCards();
+          if (pizzaImg) {
+            pizzaImg.classList.add('scale-95');
+            setTimeout(() => pizzaImg.classList.remove('scale-95'), 180);
+          }
+        }
+        calculateTotal();
+      });
+    });
+
+    // Stepper Listeners
+    if (btnMinus) {
+      btnMinus.addEventListener('click', () => {
+        if (quantity > 1) {
+          quantity--;
+          qtyDisplay.textContent = quantity;
+          calculateTotal();
+        }
+      });
+    }
+
+    if (btnPlus) {
+      btnPlus.addEventListener('click', () => {
+        if (quantity < 10) {
+          quantity++;
+          qtyDisplay.textContent = quantity;
+          calculateTotal();
+        }
+      });
+    }
+
+    // Favorite heart toggle
+    let isFaved = false;
+    if (favBtn && favIcon) {
+      favBtn.addEventListener('click', () => {
+        isFaved = !isFaved;
+        favIcon.style.fontVariationSettings = isFaved ? "'FILL' 1" : "'FILL' 0";
+        favBtn.classList.toggle('text-terracotta', isFaved);
+      });
+    }
+
+    // Add to cart animated feedback
+    if (btnAddToCart && toast) {
+      btnAddToCart.addEventListener('click', () => {
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-2');
+        }, 2200);
+      });
+    }
+
+    // Initial setup
+    updateSizeCards();
+    calculateTotal();
+  })();
+</script></main>
+
+</body></html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>@layer base{html,body{width:100%;margin:0;padding:0;min-height:100vh;}body{overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "warm-bg": "#F7F3EA",
+        "warm-bg-dark": "#141B17",
+        "card-surface": "#FFFFFF",
+        "card-surface-dark": "#1D2721",
+        "card-elevated-dark": "#253128",
+        "warm-border": "#E7E0D4",
+        "border-dark": "#38443A",
+        "text-espresso": "#30251F",
+        "text-primary-dark": "#F4F0E7",
+        "text-muted": "#756D63",
+        "text-secondary-dark": "#B8B5A9",
+        "deep-olive": "#263A30",
+        "deep-olive-light": "#EAF0EC",
+        "olive-accent-dark": "#A8B99E",
+        "terracotta": "#C65B3D",
+        "terracotta-hover": "#B04D30",
+        "terracotta-soft": "#FBF0ED",
+        "terracotta-dark": "#D47656",
+        "sage": "#52734F",
+        "sage-soft": "#EDF3EC",
+        "sage-dark": "#91B18A",
+        "accent-amber": "#D6B875"
+      },
+      fontFamily: {
+        sans: ["Plus Jakarta Sans", "sans-serif"]
+      }
+    }
+  }
+};</script></head><body class="bg-warm-bg dark:bg-warm-bg-dark text-text-espresso dark:text-text-primary-dark font-sans flex flex-col min-h-screen antialiased selection:bg-terracotta/20"><header class="fixed top-0 w-full z-50 bg-warm-bg/90 dark:bg-warm-bg-dark/90 backdrop-blur-xl border-b border-warm-border/60 dark:border-border-dark pt-safe"><div class="h-16 px-4 flex items-center justify-between gap-3 max-w-lg mx-auto"><div class="flex items-center gap-3 min-w-0 flex-1"><div class="flex items-center gap-1.5 shrink-0"><div class="w-8 h-8 rounded-xl overflow-hidden shrink-0 shadow-sm"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDhSCvRV3K8p2zAxrWdJyYZcImODKRtWlMMCzm61CWFpQTg5a3Q_EmKZBNIQrGpxzfSeYrPuFyfLx7eNwjVrBQ8VHf1hddHvk4OzTAhZsazdOfQKtA7oxWk6sojYwrByrNYKaBwDEdrbZj2nXXUptkoAMglrmSvt7WATfZmMpLxd5z9a4dEiN-Hlgw6QdEyBrlrpFv3aQS3T9CjL5aGlHscW3mmK1HZ_rA0nNHpoeud" alt="Pizzabi Logo" class="w-full h-full object-cover"></div><span class="font-bold text-[18px] tracking-tight text-deep-olive dark:text-primary-dark font-sans hidden sm:inline">Pizzabi</span></div><button aria-label="Change delivery address" class="flex items-center gap-1.5 bg-card-surface dark:bg-card-surface-dark border border-warm-border dark:border-border-dark px-3 py-1.5 rounded-full text-text-espresso dark:text-text-primary-dark max-w-[190px] shrink truncate hover:border-deep-olive/40 dark:hover:border-olive-accent-dark/40 transition-colors shadow-xs" type="button"><div class="w-8 h-8 rounded-xl overflow-hidden shrink-0 shadow-sm"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDhSCvRV3K8p2zAxrWdJyYZcImODKRtWlMMCzm61CWFpQTg5a3Q_EmKZBNIQrGpxzfSeYrPuFyfLx7eNwjVrBQ8VHf1hddHvk4OzTAhZsazdOfQKtA7oxWk6sojYwrByrNYKaBwDEdrbZj2nXXUptkoAMglrmSvt7WATfZmMpLxd5z9a4dEiN-Hlgw6QdEyBrlrpFv3aQS3T9CjL5aGlHscW3mmK1HZ_rA0nNHpoeud" alt="Pizzabi Logo" class="w-full h-full object-cover"></div><span class="text-xs font-semibold truncate">Home • 742 Evergreen</span><span class="material-symbols-outlined text-text-muted text-[16px] shrink-0">expand_more</span></button></div><div class="flex items-center gap-2 shrink-0"><button aria-label="Toggle theme" class="w-10 h-10 flex items-center justify-center rounded-full text-text-muted dark:text-text-secondary-dark hover:text-text-espresso dark:hover:text-text-primary-dark hover:bg-warm-border/40 dark:hover:bg-card-elevated-dark transition-colors border border-warm-border/50 dark:border-border-dark bg-card-surface/70 dark:bg-card-surface-dark" onclick="document.documentElement.classList.toggle('dark')" type="button"><span class="material-symbols-outlined text-[19px]">light_mode</span></button><a aria-label="Open user profile" class="w-10 h-10 flex items-center justify-center rounded-full shrink-0" data-path="profile" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-deep-olive/20 dark:ring-olive-accent-dark/40" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXWGS-nlRAzhRBhZWC8ZW1Yn_1mr56DqH8-OfSKutunNMcJxZ6kRNiP0-oEJuev4C4Lcb3pOlP9kDhzTyIwMly0LymvXmOe-hViThTLhbivJDzpV5JSwjlJF6h8rgDzZ_8CbmOY-cXuqi50NaCktCmGz2v7MdqjVNKqYmQGFxBJRGSzn7nRUVYtxgo1wMjIu-XaVreZgRkgoAWdAxZB7-zIjDQZyRz9lJL_QfRZrs"></a></div></div></header><main class="flex-1 w-full max-w-lg mx-auto bg-warm-bg dark:bg-warm-bg-dark pt-16 pb-28"><div class="flex flex-col w-full pb-20">
+<!-- Top Cart Header Banner & Ownership Delight Pill -->
+<div class="px-4 pt-4 pb-2 flex items-center justify-between">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-deep-olive-light dark:bg-deep-olive/40 border border-deep-olive/15 dark:border-border-dark flex items-center justify-center text-deep-olive dark:text-olive-accent-dark shrink-0">
+<span class="material-symbols-outlined text-[22px]">shopping_cart</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-bold text-[17px] text-text-espresso dark:text-text-primary-dark tracking-tight truncate">Alex's Artisan Feast</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-deep-olive-light dark:bg-card-elevated-dark text-deep-olive dark:text-olive-accent-dark text-[10px] uppercase font-bold tracking-wider border border-deep-olive/20 dark:border-border-dark">Active</span>
+</div>
+<span class="text-xs text-text-muted dark:text-text-secondary-dark truncate">Cart for Alex Rivera • 3 freshly prepped items</span>
+</div>
+</div>
+<button aria-label="Clear cart" class="text-text-muted hover:text-terracotta dark:hover:text-terracotta-dark p-2 rounded-full transition-colors flex items-center justify-center shrink-0 hover:bg-terracotta-soft/50 dark:hover:bg-card-elevated-dark" type="button">
+<span class="material-symbols-outlined text-[20px]">delete_sweep</span>
+</button>
+</div>
+<!-- Free Delivery Milestone Delight Meter -->
+<div class="mx-4 mt-2 mb-3 p-3.5 rounded-2xl bg-card-surface dark:bg-card-surface-dark border border-warm-border dark:border-border-dark shadow-xs flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 text-deep-olive dark:text-olive-accent-dark">
+<span class="w-6 h-6 rounded-full bg-sage-soft dark:bg-card-elevated-dark text-sage dark:text-sage-dark flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[15px]">moped</span>
+</span>
+<span class="text-xs font-bold tracking-tight">You unlocked FREE wood-fired delivery!</span>
+</div>
+<span class="text-[11px] font-bold bg-sage text-white px-2 py-0.5 rounded-full shadow-xs">$0.00</span>
+</div>
+<div class="w-full bg-warm-bg dark:bg-card-elevated-dark h-2 rounded-full overflow-hidden border border-warm-border/60 dark:border-border-dark/60 p-[1px]">
+<div class="bg-gradient-to-r from-deep-olive via-sage to-sage dark:from-deep-olive dark:to-sage-dark h-full rounded-full w-full transition-all duration-500"></div>
+</div>
+</div>
+<!-- Cart Items List Section -->
+<div class="px-4 flex flex-col gap-3" id="cart-item-container">
+<!-- Item 1: Hot Honey Cupped Pepperoni -->
+<div class="p-3.5 rounded-2xl bg-card-surface dark:bg-card-surface-dark border border-warm-border dark:border-border-dark shadow-xs flex gap-3.5 items-center transition-all duration-300 relative group" id="item-row-1">
+<div class="relative w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-warm-bg border border-warm-border/70 dark:border-border-dark">
+<img alt="Hot Honey Cupped Pepperoni Pizza" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCupLOQo9W0hn93u2_eNy537DPzyyNSYRyb-WLjpbutcIjtguIKKI6uhhuSKFhf4L7tTOgjS7F5m1WWqZYvoL5JcxCkA90DenVJ6f2x1c1HBGnwhDXOz36a4JkMofC-NwMQnAcdMx7gTno6S_xKbzSNN7WLoLW-dkhogdzBbVJb2AbE8wMBw_pJ38FQ_b3VVPIUYvlenkV9-C7hhvTb7gJRm5lcZGXLzTIybfH2YV8">
+<span class="absolute bottom-1 right-1 w-2.5 h-2.5 rounded-full bg-terracotta ring-2 ring-card-surface dark:ring-card-surface-dark" title="Non-vegetarian"></span>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex items-start justify-between gap-1">
+<h2 class="font-bold text-[15px] text-text-espresso dark:text-text-primary-dark truncate leading-snug">Hot Honey Cupped Pepperoni</h2>
+<button aria-label="Remove item" class="text-text-muted hover:text-terracotta dark:hover:text-terracotta-dark transition-colors p-1 -mr-1 rounded-full hover:bg-terracotta-soft/60" onclick="removeItem('item-row-1', 20.50)" type="button">
+<span class="material-symbols-outlined text-[18px]">delete_outline</span>
+</button>
+</div>
+<p class="text-xs text-text-muted dark:text-text-secondary-dark line-clamp-1 mt-0.5">12" Medium, Charred Sourdough Crust, Extra Hot Honey Drizzle</p>
+<div class="flex items-center justify-between mt-2 pt-0.5">
+<span class="text-[17px] font-bold tracking-tight text-text-espresso dark:text-text-primary-dark">$20.50</span>
+<!-- Stepper Pill -->
+<div class="flex items-center bg-warm-bg dark:bg-card-elevated-dark border border-warm-border dark:border-border-dark rounded-full px-1 py-0.5 shadow-2xs">
+<button aria-label="Decrease quantity" class="w-7 h-7 flex items-center justify-center rounded-full text-text-muted dark:text-text-secondary-dark hover:text-text-espresso dark:hover:text-text-primary-dark hover:bg-warm-border/50 dark:hover:bg-border-dark transition-colors" type="button">
+<span class="material-symbols-outlined text-[15px]">remove</span>
+</button>
+<span class="text-xs font-bold w-6 text-center text-text-espresso dark:text-text-primary-dark">1</span>
+<button aria-label="Increase quantity" class="w-7 h-7 flex items-center justify-center rounded-full bg-deep-olive hover:bg-deep-olive/90 text-white shadow-xs transition-colors" type="button">
+<span class="material-symbols-outlined text-[15px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 2: San Marzano Margherita -->
+<div class="p-3.5 rounded-2xl bg-card-surface dark:bg-card-surface-dark border border-warm-border dark:border-border-dark shadow-xs flex gap-3.5 items-center transition-all duration-300 relative group" id="item-row-2">
+<div class="relative w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-warm-bg border border-warm-border/70 dark:border-border-dark">
+<img alt="San Marzano Classic Margherita" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5dH_g7t4_oxQrdV-s6QvDI0oKx7lWLU5xZQvrGSLDjfHSKxGKdh39H3MJvBORE7DxG5au8_7j_BeuSlQEcyTOOaxG2E_1gI6VPFQH5ylrw41EkjGjo0W8l6uOxYjgMcsK1Y1ItLvsOpqAKcUrK9NMdrr9puEk-Qz5Buh_MYWXLqrXCdzFfI8LWBSxbQEvChW5sIxhm4TdIgVxUT15JljIensmr5GnnDaymkYYQ9U">
+<span class="absolute bottom-1 right-1 w-2.5 h-2.5 rounded-full bg-sage ring-2 ring-card-surface dark:ring-card-surface-dark" title="Vegetarian"></span>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex items-start justify-between gap-1">
+<h2 class="font-bold text-[15px] text-text-espresso dark:text-text-primary-dark truncate leading-snug">San Marzano Classic Margherita</h2>
+<button aria-label="Remove item" class="text-text-muted hover:text-terracotta dark:hover:text-terracotta-dark transition-colors p-1 -mr-1 rounded-full hover:bg-terracotta-soft/60" onclick="removeItem('item-row-2', 16.50)" type="button">
+<span class="material-symbols-outlined text-[18px]">delete_outline</span>
+</button>
+</div>
+<p class="text-xs text-text-muted dark:text-text-secondary-dark line-clamp-1 mt-0.5">12" Medium, Fresh Basil, Buffalo Mozzarella</p>
+<div class="flex items-center justify-between mt-2 pt-0.5">
+<span class="text-[17px] font-bold tracking-tight text-text-espresso dark:text-text-primary-dark">$16.50</span>
+<!-- Stepper Pill -->
+<div class="flex items-center bg-warm-bg dark:bg-card-elevated-dark border border-warm-border dark:border-border-dark rounded-full px-1 py-0.5 shadow-2xs">
+<button aria-label="Decrease quantity" class="w-7 h-7 flex items-center justify-center rounded-full text-text-muted dark:text-text-secondary-dark hover:text-text-espresso dark:hover:text-text-primary-dark hover:bg-warm-border/50 dark:hover:bg-border-dark transition-colors" type="button">
+<span class="material-symbols-outlined text-[15px]">remove</span>
+</button>
+<span class="text-xs font-bold w-6 text-center text-text-espresso dark:text-text-primary-dark">1</span>
+<button aria-label="Increase quantity" class="w-7 h-7 flex items-center justify-center rounded-full bg-deep-olive hover:bg-deep-olive/90 text-white shadow-xs transition-colors" type="button">
+<span class="material-symbols-outlined text-[15px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 3: Garlic Herb Dough Knots -->
+<div class="p-3.5 rounded-2xl bg-card-surface dark:bg-card-surface-dark border border-warm-border dark:border-border-dark shadow-xs flex gap-3.5 items-center transition-all duration-300 relative group" id="item-row-3">
+<div class="relative w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-warm-bg border border-warm-border/70 dark:border-border-dark">
+<img alt="Garlic Herb Dough Knots" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxwYk6V60BFvj0fMrIm_GQV2XT-vb_vWbt_UBmwQxOIwO0QtvficgJoSNz8XtCwLouIkf0BVSEqDjkpj9yyl9mLUKfVRnEcuBfxVAdrJsNhmUON577x5M_qdwY7IlaicH0MSTsRUlo5Alzij7YaacxxXBrgXAiKwDewAzLd0Uw2nBHZMoRyn8OgHfmadSxd86_6mmmG9VpDbdqY631wMFdF6zZ5Lebzys228hj5sc">
+<span class="absolute bottom-1 right-1 w-2.5 h-2.5 rounded-full bg-sage ring-2 ring-card-surface dark:ring-card-surface-dark" title="Vegetarian"></span>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex items-start justify-between gap-1">
+<h2 class="font-bold text-[15px] text-text-espresso dark:text-text-primary-dark truncate leading-snug">Garlic Herb Dough Knots</h2>
+<button aria-label="Remove item" class="text-text-muted hover:text-terracotta dark:hover:text-terracotta-dark transition-colors p-1 -mr-1 rounded-full hover:bg-terracotta-soft/60" onclick="removeItem('item-row-3', 8.50)" type="button">
+<span class="material-symbols-outlined text-[18px]">delete_outline</span>
+</button>
+</div>
+<p class="text-xs text-text-muted dark:text-text-secondary-dark line-clamp-1 mt-0.5">6 pcs, Warm Marinara Dip</p>
+<div class="flex items-center justify-between mt-2 pt-0.5">
+<span class="text-[17px] font-bold tracking-tight text-text-espresso dark:text-text-primary-dark">$8.50</span>
+<!-- Stepper Pill -->
+<div class="flex items-center bg-warm-bg dark:bg-card-elevated-dark border border-warm-border dark:border-border-dark rounded-full px-1 py-0.5 shadow-2xs">
+<button aria-label="Decrease quantity" class="w-7 h-7 flex items-center justify-center rounded-full text-text-muted dark:text-text-secondary-dark hover:text-text-espresso dark:hover:text-text-primary-dark hover:bg-warm-border/50 dark:hover:bg-border-dark transition-colors" type="button">
+<span class="material-symbols-outlined text-[15px]">remove</span>
+</button>
+<span class="text-xs font-bold w-6 text-center text-text-espresso dark:text-text-primary-dark">1</span>
+<button aria-label="Increase quantity" class="w-7 h-7 flex items-center justify-center rounded-full bg-deep-olive hover:bg-deep-olive/90 text-white shadow-xs transition-colors" type="button">
+<span class="material-symbols-outlined text-[15px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Chef Special Add-On Strip (Recommended Pairings) -->
+<div class="mt-5 pl-4 flex flex-col gap-2">
+<div class="pr-4 flex items-center justify-between">
+<span class="text-xs font-bold uppercase tracking-wider text-text-muted dark:text-text-secondary-dark">Pairs Wonderfully With</span>
+<span class="text-xs font-semibold text-terracotta dark:text-terracotta-dark flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">local_fire_department</span> Chef Recommends
+</span>
+</div>
+<div class="flex gap-3 overflow-x-auto pr-4 py-1 no-scrollbar">
+<!-- Quick Add 1: San Pellegrino Aranciata -->
+<div class="flex items-center gap-3 p-2.5 rounded-2xl bg-card-surface dark:bg-card-surface-dark border border-warm-border dark:border-border-dark min-w-[220px] shrink-0 shadow-xs">
+<div class="w-12 h-12 rounded-xl bg-warm-bg dark:bg-card-elevated-dark border border-warm-border/60 dark:border-border-dark flex items-center justify-center text-terracotta shrink-0">
+<span class="material-symbols-outlined text-[24px]">glass_cup</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="text-xs font-bold text-text-espresso dark:text-text-primary-dark truncate">Blood Orange Aranciata</span>
+<span class="text-xs font-medium text-text-muted dark:text-text-secondary-dark">+$3.25</span>
+</div>
+<button aria-label="Quick add beverage" class="w-8 h-8 rounded-full bg-warm-bg dark:bg-card-elevated-dark border border-warm-border dark:border-border-dark text-deep-olive dark:text-olive-accent-dark flex items-center justify-center hover:bg-deep-olive hover:text-white dark:hover:bg-deep-olive transition-all shrink-0 shadow-xs" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+<!-- Quick Add 2: Truffle Crema Dip -->
+<div class="flex items-center gap-3 p-2.5 rounded-2xl bg-card-surface dark:bg-card-surface-dark border border-warm-border dark:border-border-dark min-w-[220px] shrink-0 shadow-xs">
+<div class="w-12 h-12 rounded-xl bg-warm-bg dark:bg-card-elevated-dark border border-warm-border/60 dark:border-border-dark flex items-center justify-center text-accent-amber shrink-0">
+<span class="material-symbols-outlined text-[24px]">soup_kitchen</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="text-xs font-bold text-text-espresso dark:text-text-primary-dark truncate">Truffle Crema Dip</span>
+<span class="text-xs font-medium text-text-muted dark:text-text-secondary-dark">+$1.75</span>
+</div>
+<button aria-label="Quick add dip" class="w-8 h-8 rounded-full bg-warm-bg dark:bg-card-elevated-dark border border-warm-border dark:border-border-dark text-deep-olive dark:text-olive-accent-dark flex items-center justify-center hover:bg-deep-olive hover:text-white dark:hover:bg-deep-olive transition-all shrink-0 shadow-xs" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Promo Code Pill Box -->
+<div class="px-4 mt-4">
+<div class="p-3.5 rounded-2xl bg-card-surface dark:bg-card-surface-dark border border-warm-border dark:border-border-dark shadow-xs flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-xl bg-sage-soft dark:bg-card-elevated-dark text-sage dark:text-sage-dark flex items-center justify-center shrink-0 border border-sage/20 dark:border-border-dark">
+<span class="material-symbols-outlined text-[20px]">local_offer</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-xs font-extrabold text-text-espresso dark:text-text-primary-dark tracking-wider font-mono">PIZZABI20</span>
+<span class="material-symbols-outlined text-sage dark:text-sage-dark text-[16px]">check_circle</span>
+</div>
+<span class="text-xs text-sage dark:text-sage-dark font-medium truncate">20% welcome discount applied (-$9.10)</span>
+</div>
+</div>
+<button class="px-3 py-1 rounded-full bg-warm-bg dark:bg-card-elevated-dark border border-warm-border dark:border-border-dark text-text-muted dark:text-text-secondary-dark hover:text-terracotta dark:hover:text-terracotta-dark text-xs font-semibold transition-colors shrink-0" type="button">
+        Remove
+      </button>
+</div>
+</div>
+<!-- Price Breakdown Card -->
+<div class="px-4 mt-4">
+<div class="p-4 rounded-2xl bg-card-surface dark:bg-card-surface-dark border border-warm-border dark:border-border-dark shadow-xs flex flex-col gap-3">
+<div class="flex items-center justify-between pb-1 border-b border-warm-border/60 dark:border-border-dark">
+<span class="text-base font-bold text-text-espresso dark:text-text-primary-dark">Order Summary</span>
+<span class="text-[11px] font-semibold text-text-muted dark:text-text-secondary-dark bg-warm-bg dark:bg-card-elevated-dark border border-warm-border/80 dark:border-border-dark px-2.5 py-0.5 rounded-full">3 Items</span>
+</div>
+<div class="flex items-center justify-between text-sm text-text-muted dark:text-text-secondary-dark">
+<span>Subtotal</span>
+<span class="text-text-espresso dark:text-text-primary-dark font-semibold">$45.50</span>
+</div>
+<div class="flex items-center justify-between text-sm text-sage dark:text-sage-dark font-medium"><span class="flex items-center gap-1.5">Promo Discount (PIZZABI20 - 20%)<span class="px-1.5 py-0.5 bg-sage-soft dark:bg-card-elevated-dark text-sage dark:text-sage-dark border border-sage/20 dark:border-border-dark rounded text-[10px] font-bold tracking-wider">SAVINGS</span></span><span class="font-bold">-$9.10</span></div>
+<div class="flex items-center justify-between text-sm text-text-muted dark:text-text-secondary-dark"><span class="flex items-center gap-1.5">Wood-Fired Thermal Delivery<span class="text-sage dark:text-sage-dark text-[11px] font-semibold bg-sage-soft dark:bg-card-elevated-dark px-1.5 py-0.5 rounded border border-sage/20 dark:border-border-dark">saved $2.49</span></span><div class="flex items-center gap-1.5"><span class="line-through text-text-muted/60 dark:text-text-secondary-dark/60 text-xs">$2.49</span><span class="text-sage dark:text-sage-dark font-bold">Free</span></div></div>
+<div class="flex items-center justify-between text-sm text-text-muted dark:text-text-secondary-dark">
+<span class="flex items-center gap-1">
+          Estimated Tax &amp; Service
+          <span class="material-symbols-outlined text-[14px] text-text-muted/70 dark:text-text-secondary-dark/70">info</span>
+</span>
+<span class="text-text-espresso dark:text-text-primary-dark font-semibold">$3.64</span>
+</div>
+<div class="pt-3.5 mt-1 flex items-center justify-between border-t border-warm-border dark:border-border-dark">
+<div class="flex flex-col">
+<span class="text-base font-bold text-text-espresso dark:text-text-primary-dark">Total Payable</span>
+<span class="text-[11px] text-text-muted dark:text-text-secondary-dark">Inclusive of all local taxes</span>
+</div>
+<span class="text-2xl text-text-espresso dark:text-text-primary-dark font-extrabold tracking-tight" id="cart-total-display">$40.04</span>
+</div>
+</div>
+</div>
+<!-- Kitchen Price Validation Disclaimer Note -->
+<div class="px-4 mt-3 flex items-center justify-center gap-1.5 text-text-muted dark:text-text-secondary-dark">
+<span class="material-symbols-outlined text-[16px] text-sage dark:text-sage-dark">verified_user</span>
+<span class="text-xs">Prices &amp; menu availability verified with Pizzabi kitchen</span>
+</div>
+<!-- Floating Sticky Checkout Action Bar -->
+<div class="fixed bottom-16 left-0 w-full z-40 px-4 py-3 bg-warm-bg/90 dark:bg-warm-bg-dark/90 backdrop-blur-md border-t border-warm-border/50 dark:border-border-dark">
+<div class="max-w-lg mx-auto">
+<button class="w-full h-13 py-3.5 rounded-2xl bg-terracotta hover:bg-terracotta-hover active:scale-[0.99] text-white font-bold text-base flex items-center justify-between px-5 shadow-lg shadow-terracotta/25 transition-all duration-200" type="button"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[20px]">lock</span><span>Proceed to Checkout • $40.04</span></div><span class="material-symbols-outlined text-[19px]">arrow_forward</span></button>
+</div>
+</div>
+</div>
+<script>
+  // Dynamic visual feedback and item removal
+  function removeItem(rowId, itemPrice) {
+    const row = document.getElementById(rowId);
+    if (!row) return;
+    row.style.opacity = '0';
+    row.style.transform = 'translateX(20px)';
+    setTimeout(() => {
+      row.remove();
+      const remainingItems = document.querySelectorAll('#cart-item-container > div');
+      if (remainingItems.length === 0) {
+        document.getElementById('cart-item-container').innerHTML = `
+          <div class="p-8 text-center flex flex-col items-center justify-center gap-3 bg-card-surface dark:bg-card-surface-dark border border-warm-border dark:border-border-dark rounded-2xl shadow-xs">
+            <div class="w-14 h-14 rounded-full bg-deep-olive-light dark:bg-card-elevated-dark flex items-center justify-center text-deep-olive dark:text-olive-accent-dark">
+              <span class="material-symbols-outlined text-[32px]">local_pizza</span>
+            </div>
+            <span class="text-base text-text-espresso dark:text-text-primary-dark font-bold">Your cart feels lonely</span>
+            <p class="text-xs text-text-muted dark:text-text-secondary-dark max-w-xs">Explore our artisanal wood-fired pies and pairings ready to bake for you!</p>
+          </div>
+        `;
+      }
+    }, 250);
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-card-surface/95 dark:bg-card-surface-dark/95 backdrop-blur-xl border-t border-warm-border dark:border-border-dark"><div class="h-16 flex items-center justify-around px-2 max-w-lg mx-auto"><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-0.5 text-text-muted dark:text-text-secondary-dark hover:text-text-espresso dark:hover:text-text-primary-dark transition-colors" data-path="home" href="#"><div class="px-3.5 py-1 rounded-full flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[22px]">local_pizza</span></div><span class="text-[11px] font-medium">Home</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-0.5 text-text-muted dark:text-text-secondary-dark hover:text-text-espresso dark:hover:text-text-primary-dark transition-colors" data-path="categories" href="#"><div class="px-3.5 py-1 rounded-full flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[22px]">grid_view</span></div><span class="text-[11px] font-medium">Categories</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-0.5 text-deep-olive dark:text-olive-accent-dark font-semibold transition-colors" data-path="cart" href="#"><div class="relative px-3.5 py-1 rounded-full bg-deep-olive-light dark:bg-card-elevated-dark flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[22px]">shopping_bag</span><span class="absolute -top-0.5 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-terracotta text-white text-[10px] leading-none flex items-center justify-center font-bold shadow-xs">3</span></div><span class="text-[11px] font-bold">Cart</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-0.5 text-text-muted dark:text-text-secondary-dark hover:text-text-espresso dark:hover:text-text-primary-dark transition-colors" data-path="orders" href="#"><div class="px-3.5 py-1 rounded-full flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[22px]">receipt_long</span></div><span class="text-[11px] font-medium">Orders</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-0.5 text-text-muted dark:text-text-secondary-dark hover:text-text-espresso dark:hover:text-text-primary-dark transition-colors" data-path="profile" href="#"><div class="px-3.5 py-1 rounded-full flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[22px]">person</span></div><span class="text-[11px] font-medium">Profile</span></a></div></nav>
+
+</body></html>

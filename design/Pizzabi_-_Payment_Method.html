@@ -1,0 +1,315 @@
+<!-- Pizzabi - Payment Method -->
+<!DOCTYPE html><html class="h-full" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_stack" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base { html, body { width: 100%; margin: 0; padding: 0; } body { overscroll-behavior-y: none; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } } ::-webkit-scrollbar { display: none; } * { -ms-overflow-style: none; scrollbar-width: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-error": "#ffffff", "text-primary-light": "#30251F", "primary-cta-dark": "#D47656", "surface-dim": "#e3d8cc", "on-primary-container": "#8ea497", "on-secondary-fixed-variant": "#81290f", "on-error-container": "#93000a", "success-light": "#52734F", "on-primary-fixed-variant": "#374b41", "error-container": "#ffdad6", "on-tertiary-fixed": "#271900", "text-primary-dark": "#F4F0E7", "on-tertiary-fixed-variant": "#5d4202", "tertiary-fixed": "#ffdea5", "background-light": "#F7F3EA", "on-secondary": "#ffffff", "surface-container-low": "#fdf2e5", "background": "#fff8f3", "on-tertiary-container": "#be9954", "primary-fixed-dim": "#b5ccbe", "surface-tint": "#4e6358", "on-surface": "#201b13", "accent-dark": "#D6B875", "outline-variant": "#c2c8c3", "inverse-surface": "#352f27", "surface-container-highest": "#ece1d4", "surface-container": "#f8ece0", "primary-fixed": "#d1e8d9", "background-dark": "#141B17", "secondary-fixed": "#ffdbd1", "error": "#ba1a1a", "on-tertiary": "#ffffff", "primary-brand-dark": "#A8B99E", "on-primary": "#ffffff", "border-light": "#E7E0D4", "secondary-fixed-dim": "#ffb5a0", "surface-elevated-dark": "#2B382E", "secondary": "#a13f24", "surface-container-lowest": "#ffffff", "surface-light": "#FFFFFF", "surface-bright": "#fff8f3", "tertiary-fixed-dim": "#e9c178", "border-dark": "#38443A", "on-secondary-container": "#741f06", "surface": "#fff8f3", "text-secondary-dark": "#B8B5A9", "primary-container": "#263a30", "surface-dark": "#1D2721", "tertiary-container": "#483200", "outline": "#737874", "text-secondary-light": "#756D63", "on-surface-variant": "#424844", "tertiary": "#2d1e00", "surface-variant": "#ece1d4", "surface-secondary-dark": "#253128", "inverse-primary": "#b5ccbe", "secondary-container": "#ff8665", "on-primary-fixed": "#0b1f16", "on-background": "#201b13", "inverse-on-surface": "#faefe2", "surface-secondary-light": "#F0ECE2", "surface-container-high": "#f2e6da", "success-dark": "#91B18A", "on-secondary-fixed": "#3b0900", "primary": "#11241b" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xs": "0.25rem", "gutter": "1rem", "margin-desktop": "2.5rem", "space-md": "0.875rem", "space-lg": "1.25rem", "gutter-desktop": "1.5rem", "margin-tablet": "1.5rem", "margin": "1rem", "space-sm": "0.5rem", "space-xl": "2rem" }, fontFamily: { "section-heading": ["Plus Jakarta Sans"], "button": ["Plus Jakarta Sans"], "supporting": ["Plus Jakarta Sans"], "screen-heading": ["Plus Jakarta Sans"], "display": ["Plus Jakarta Sans"], "price": ["Plus Jakarta Sans"], "body": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "product-title": ["Plus Jakarta Sans"] }, fontSize: { "section-heading": ["19px", { lineHeight: "24px", fontWeight: "600" }], "button": ["15px", { lineHeight: "20px", fontWeight: "600" }], "supporting": ["13px", { lineHeight: "18px", fontWeight: "400" }], "screen-heading": ["24px", { lineHeight: "30px", letterSpacing: "-0.01em", fontWeight: "700" }], "display": ["30px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "700" }], "price": ["22px", { lineHeight: "26px", letterSpacing: "-0.01em", fontWeight: "700" }], "body": ["14px", { lineHeight: "20px", fontWeight: "400" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "600" }], "product-title": ["17px", { lineHeight: "22px", fontWeight: "600" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background-light text-text-primary-light min-h-screen flex flex-col antialiased selection:bg-secondary/20"><header class="fixed top-0 w-full z-50 pt-safe bg-background-light/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(48,37,31,0.04)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Go back" class="w-11 h-11 flex items-center justify-center rounded-full text-text-primary-light hover:bg-surface-secondary-light active:scale-95 transition-all" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[22px]">arrow_back</span></button><h1 class="font-screen-heading text-screen-heading tracking-tight text-text-primary-light truncate">Payment Method</h1></div><div class="flex items-center gap-space-sm"><button aria-label="Toggle appearance theme" class="w-11 h-11 flex items-center justify-center rounded-full text-text-primary-light hover:bg-surface-secondary-light active:scale-95 transition-all" onclick="document.documentElement.classList.toggle('dark')" type="button"><span class="material-symbols-outlined text-[20px]">routine</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe bg-background-light"><div class="flex flex-col w-full pb-32">
+<!-- Top Delight Notice: Mediterranean Guarantee -->
+<div class="px-margin pt-space-md pb-space-xs">
+<div class="flex items-center justify-between bg-surface-container-low px-space-md py-space-xs rounded-full shadow-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-success-light text-[18px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-sm text-label-sm text-text-primary-light uppercase tracking-wider">Kitchen Order #PZB-89241</span>
+</div>
+<div class="flex items-center gap-space-xs text-text-secondary-light font-supporting text-supporting">
+<span class="material-symbols-outlined text-[15px]">timer</span>
+<span>25–35 min</span>
+</div>
+</div>
+</div>
+<!-- 1. Order Summary Hero Card -->
+<section class="px-margin pt-space-xs">
+<div class="bg-surface-light rounded-xl shadow-md overflow-hidden transition-all duration-300">
+<!-- Deep Olive Header Banner -->
+<div class="bg-primary-container text-on-primary p-space-md flex items-center justify-between relative overflow-hidden">
+<div class="relative z-10">
+<p class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider mb-0.5">Amount Due</p>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-display text-display font-bold text-on-primary">$40.04</span>
+<span class="font-supporting text-supporting text-on-primary-container opacity-90">(incl. taxes &amp; delivery)</span>
+</div>
+</div>
+<div class="relative z-10 w-12 h-12 rounded-full bg-surface-secondary-dark flex items-center justify-center shadow-inner">
+<span class="material-symbols-outlined text-primary-brand-dark text-[26px]">receipt_long</span>
+</div>
+<!-- Decorative Ambient Rings -->
+<div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-primary/20 pointer-events-none"></div>
+</div>
+<!-- Hero Card Details -->
+<div class="p-space-md space-y-space-sm bg-surface-light">
+<div class="flex items-center justify-between text-text-primary-light">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-text-secondary-light text-[20px]">person_outline</span>
+<div><p class="font-product-title text-product-title text-text-primary-light leading-tight">3 artisanal items for Alex Rivera</p><p class="font-supporting text-supporting text-text-secondary-light">Hot Honey Cupped Pepperoni, San Marzano Margherita, Garlic Herb Dough Knots</p></div>
+</div>
+</div>
+<div class="bg-surface-secondary-light rounded-lg p-space-sm flex items-center gap-space-sm text-text-primary-light">
+<span class="material-symbols-outlined text-secondary text-[20px]">local_fire_department</span>
+<p class="font-body text-body text-text-primary-light">
+<span class="font-semibold text-secondary">Direct Kitchen Dispatch</span> • Est. 25–35 mins
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. Razorpay Official Verification Badge -->
+<section class="px-margin pt-space-md">
+<div class="bg-surface-secondary-light rounded-xl p-space-sm flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-8 h-8 rounded-lg bg-surface-light flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-primary-container text-[20px]">security</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-sm text-label-sm text-text-primary-light font-semibold uppercase tracking-wider truncate">Razorpay Verified Gateway</p>
+<p class="font-supporting text-supporting text-text-secondary-light truncate">256-bit SSL Encrypted &amp; Insured Session</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-success-light text-[22px] shrink-0" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</section>
+<!-- 3. Supported Payment Options -->
+<div class="px-margin pt-space-lg space-y-space-lg">
+<!-- Section A: UPI / Instant Pay (Recommended) -->
+<section class="space-y-space-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-section-heading text-section-heading text-text-primary-light flex items-center gap-space-xs">
+<span>UPI / Instant Pay</span>
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant px-space-xs py-0.5 rounded-full font-label-sm text-label-sm tracking-wide uppercase">Fastest</span>
+</h2>
+<span class="font-supporting text-supporting text-success-light font-semibold">Zero Surcharges</span>
+</div>
+<!-- Quick UPI Apps Mosaic -->
+<div class="grid grid-cols-3 gap-space-sm">
+<!-- Google Pay Option -->
+<button class="payment-method-card bg-surface-light p-space-sm rounded-xl flex flex-col items-center justify-center gap-space-xs shadow-sm active:scale-95 transition-all text-center" onclick="selectPayment('upi-gpay', this)" type="button">
+<div class="w-10 h-10 rounded-full bg-surface-secondary-light flex items-center justify-center">
+<span class="material-symbols-outlined text-text-primary-light text-[22px]">account_balance_wallet</span>
+</div>
+<span class="font-button text-button text-text-primary-light text-[13px]">Google Pay</span>
+</button>
+<!-- PhonePe Option -->
+<button class="payment-method-card bg-surface-light p-space-sm rounded-xl flex flex-col items-center justify-center gap-space-xs shadow-sm active:scale-95 transition-all text-center" onclick="selectPayment('upi-phonepe', this)" type="button">
+<div class="w-10 h-10 rounded-full bg-surface-secondary-light flex items-center justify-center">
+<span class="material-symbols-outlined text-text-primary-light text-[22px]">payments</span>
+</div>
+<span class="font-button text-button text-text-primary-light text-[13px]">PhonePe</span>
+</button>
+<!-- Paytm Option -->
+<button class="payment-method-card bg-surface-light p-space-sm rounded-xl flex flex-col items-center justify-center gap-space-xs shadow-sm active:scale-95 transition-all text-center" onclick="selectPayment('upi-paytm', this)" type="button">
+<div class="w-10 h-10 rounded-full bg-surface-secondary-light flex items-center justify-center">
+<span class="material-symbols-outlined text-text-primary-light text-[22px]">contactless</span>
+</div>
+<span class="font-button text-button text-text-primary-light text-[13px]">Paytm UPI</span>
+</button>
+</div>
+<!-- Saved Custom UPI ID Selected by default -->
+<div class="payment-method-card bg-surface-light p-space-md rounded-xl shadow-sm cursor-pointer transition-all active:scale-[0.99] flex items-center justify-between" id="card-upi-saved" onclick="selectPayment('upi-saved', this)">
+<div class="flex items-center gap-space-md">
+<div class="w-5 h-5 rounded-full bg-primary-container flex items-center justify-center text-on-primary selection-pip">
+<span class="w-2 h-2 rounded-full bg-surface-light"></span>
+</div>
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-product-title text-product-title text-text-primary-light">alex@okaxis</span>
+<span class="material-symbols-outlined text-success-light text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<p class="font-supporting text-supporting text-text-secondary-light">Axis Bank Instant Node • Ready</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary-light text-[20px]">bolt</span>
+</div>
+</section>
+<!-- Section B: Credit & Debit Cards (Saved in Razorpay Vault) -->
+<section class="space-y-space-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-section-heading text-section-heading text-text-primary-light">Cards in Razorpay Vault</h2>
+<span class="font-supporting text-supporting text-text-secondary-light flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock</span> PCI-DSS
+        </span>
+</div>
+<!-- Saved Card Card -->
+<div class="payment-method-card bg-surface-light p-space-md rounded-xl shadow-sm transition-all space-y-space-md cursor-pointer" id="card-saved-visa" onclick="selectPayment('card-saved', this)">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-5 h-5 rounded-full bg-surface-secondary-light flex items-center justify-center text-text-primary-light selection-pip">
+<span class="w-2 h-2 rounded-full bg-transparent"></span>
+</div>
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-product-title text-product-title text-text-primary-light">HDFC Bank Visa</span>
+<span class="bg-surface-secondary-light px-2 py-0.5 rounded-full font-label-sm text-label-sm text-text-secondary-light">•• 4829</span>
+</div>
+<p class="font-supporting text-supporting text-text-secondary-light">Expires 08/27 • Alex Rivera</p>
+</div>
+</div>
+<div class="w-10 h-7 rounded bg-surface-container-high flex items-center justify-center font-bold text-[12px] text-text-primary-light tracking-widest uppercase">
+            VISA
+          </div>
+</div>
+<!-- CVV Input Box (Nested inside selected card) -->
+<div class="pt-space-xs flex items-center gap-space-md">
+<div class="flex-1 bg-surface-secondary-light rounded-lg px-space-md py-2 flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="font-supporting text-supporting text-text-secondary-light">CVV</span>
+<input class="w-14 bg-transparent font-product-title text-product-title text-text-primary-light focus:outline-none tracking-widest" id="cvv-input" maxlength="4" placeholder="•••" type="password">
+</div>
+<button class="text-text-secondary-light hover:text-text-primary-light" onclick="event.stopPropagation(); toggleCvv()" type="button">
+<span class="material-symbols-outlined text-[18px]" id="cvv-eye-icon">visibility_off</span>
+</button>
+</div>
+<span class="font-supporting text-supporting text-text-secondary-light shrink-0">3 digits behind card</span>
+</div>
+</div>
+<!-- Add New Card Button -->
+<button class="w-full py-space-sm px-space-md rounded-xl bg-surface-secondary-light text-text-primary-light font-button text-button flex items-center justify-center gap-space-xs hover:bg-surface-container transition-all active:scale-[0.99]" type="button">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>+ Add New Debit / Credit Card</span>
+</button>
+</section>
+<!-- Section C: Net Banking -->
+<section class="space-y-space-sm">
+<h2 class="font-section-heading text-section-heading text-text-primary-light">Net Banking</h2>
+<!-- Bank Badges Grid -->
+<div class="grid grid-cols-4 gap-space-xs">
+<button class="payment-method-card bg-surface-light p-space-sm rounded-lg flex flex-col items-center justify-center gap-1 shadow-sm active:scale-95 transition-all" onclick="selectPayment('net-hdfc', this)" type="button">
+<span class="material-symbols-outlined text-primary-container text-[20px]">account_balance</span>
+<span class="font-button text-button text-[12px] text-text-primary-light truncate w-full text-center">HDFC</span>
+</button>
+<button class="payment-method-card bg-surface-light p-space-sm rounded-lg flex flex-col items-center justify-center gap-1 shadow-sm active:scale-95 transition-all" onclick="selectPayment('net-icici', this)" type="button">
+<span class="material-symbols-outlined text-primary-container text-[20px]">account_balance</span>
+<span class="font-button text-button text-[12px] text-text-primary-light truncate w-full text-center">ICICI</span>
+</button>
+<button class="payment-method-card bg-surface-light p-space-sm rounded-lg flex flex-col items-center justify-center gap-1 shadow-sm active:scale-95 transition-all" onclick="selectPayment('net-sbi', this)" type="button">
+<span class="material-symbols-outlined text-primary-container text-[20px]">account_balance</span>
+<span class="font-button text-button text-[12px] text-text-primary-light truncate w-full text-center">SBI</span>
+</button>
+<button class="payment-method-card bg-surface-light p-space-sm rounded-lg flex flex-col items-center justify-center gap-1 shadow-sm active:scale-95 transition-all" onclick="selectPayment('net-axis', this)" type="button">
+<span class="material-symbols-outlined text-primary-container text-[20px]">account_balance</span>
+<span class="font-button text-button text-[12px] text-text-primary-light truncate w-full text-center">Axis</span>
+</button>
+</div>
+<!-- View All 50+ Banks Dropdown Button -->
+<button class="w-full bg-surface-light p-space-sm px-space-md rounded-xl flex items-center justify-between shadow-sm active:scale-[0.99] transition-all" type="button">
+<span class="font-body text-body text-text-primary-light">View All 50+ Supported Banks</span>
+<span class="material-symbols-outlined text-text-secondary-light text-[20px]">expand_more</span>
+</button>
+</section>
+<!-- Section D: Pay on Delivery (Contactless) -->
+<section class="space-y-space-sm">
+<h2 class="font-section-heading text-section-heading text-text-primary-light">Doorstep Settlement</h2>
+<div class="payment-method-card bg-surface-light p-space-md rounded-xl shadow-sm cursor-pointer transition-all space-y-space-xs" id="card-cod" onclick="selectPayment('cod', this)">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-5 h-5 rounded-full bg-surface-secondary-light flex items-center justify-center text-text-primary-light selection-pip">
+<span class="w-2 h-2 rounded-full bg-transparent"></span>
+</div>
+<div>
+<p class="font-product-title text-product-title text-text-primary-light">Pay on Delivery (Contactless)</p>
+<p class="font-supporting text-supporting text-text-secondary-light">Cash or instant QR scan at doorstep</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary text-[22px]">qr_code_scanner</span>
+</div>
+<p class="font-supporting text-supporting text-text-secondary-light pl-9">Courier carries an encrypted UPI QR code upon thermal box handover.</p>
+</div>
+</section>
+<!-- 4. Security & Assurance Note with Pizzabi 100% Crispy Crust Guarantee -->
+<section class="bg-surface-secondary-light rounded-xl p-space-md space-y-space-xs shadow-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-success-light/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-success-light text-[20px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<p class="font-section-heading text-section-heading text-[16px] text-text-primary-light">Crispy Crust Guarantee</p>
+</div>
+<p class="font-body text-body text-text-secondary-light leading-relaxed">
+        Your transaction is processed over a certified PCI-DSS compliant Razorpay channel. If your artisanal pizza arrives lukewarm or under-crisped, our kitchen issues an immediate instant refund to your source payment method.
+      </p>
+</section>
+</div>
+<!-- 5. Sticky Bottom Bar with Terracotta Pill Button -->
+<div class="fixed bottom-0 left-0 right-0 z-40 bg-surface-light/95 backdrop-blur-md px-margin py-space-md shadow-[0_-8px_24px_-4px_rgba(48,37,31,0.08)] flex items-center justify-between gap-space-md">
+<div class="shrink-0">
+<span class="font-supporting text-supporting text-text-secondary-light uppercase tracking-wider block">Payable Total</span>
+<span class="font-price text-price text-text-primary-light">$40.04</span>
+</div>
+<button class="flex-1 bg-secondary text-on-secondary font-button text-button py-3.5 px-space-lg rounded-full flex items-center justify-center gap-space-xs shadow-md active:scale-95 transition-all" id="pay-button" onclick="handlePayAction()" type="button">
+<span id="pay-btn-label">Pay $40.04 Securely</span>
+<span class="material-symbols-outlined text-[18px]">lock</span>
+</button>
+</div>
+</div>
+<script>
+  let activePaymentId = 'upi-saved';
+
+  function selectPayment(id, elem) {
+    activePaymentId = id;
+    
+    // Reset all selection cards
+    document.querySelectorAll('.payment-method-card').forEach(card => {
+      const pip = card.querySelector('.selection-pip');
+      if (pip) {
+        pip.classList.remove('bg-primary-container');
+        pip.classList.add('bg-surface-secondary-light');
+        const innerDot = pip.querySelector('span');
+        if (innerDot) {
+          innerDot.classList.remove('bg-surface-light');
+          innerDot.classList.add('bg-transparent');
+        }
+      }
+      card.classList.remove('bg-surface-container-low');
+    });
+
+    // Mark current selected
+    if (elem) {
+      elem.classList.add('bg-surface-container-low');
+      const pip = elem.querySelector('.selection-pip');
+      if (pip) {
+        pip.classList.remove('bg-surface-secondary-light');
+        pip.classList.add('bg-primary-container');
+        const innerDot = pip.querySelector('span');
+        if (innerDot) {
+          innerDot.classList.remove('bg-transparent');
+          innerDot.classList.add('bg-surface-light');
+        }
+      }
+    }
+
+    // Update bottom CTA text if COD
+    const btnLabel = document.getElementById('pay-btn-label');
+    if (id === 'cod') {
+      btnLabel.textContent = 'Confirm Order ($40.04 on Delivery)';
+    } else {
+      btnLabel.textContent = 'Pay $40.04 Securely';
+    }
+  }
+
+  function toggleCvv() {
+    const input = document.getElementById('cvv-input');
+    const eye = document.getElementById('cvv-eye-icon');
+    if (input.type === 'password') {
+      input.type = 'text';
+      eye.textContent = 'visibility';
+    } else {
+      input.type = 'password';
+      eye.textContent = 'visibility_off';
+    }
+  }
+
+  function handlePayAction() {
+    const btn = document.getElementById('pay-button');
+    const originalContent = btn.innerHTML;
+    
+    btn.disabled = true;
+    btn.innerHTML = `<span class="material-symbols-outlined animate-spin text-[20px]">progress_activity</span><span>Authorizing Razorpay...</span>`;
+    
+    setTimeout(() => {
+      btn.innerHTML = `<span class="material-symbols-outlined text-[20px]">check_circle</span><span>Payment Authenticated!</span>`;
+      btn.classList.remove('bg-secondary');
+      btn.classList.add('bg-success-light');
+    }, 1400);
+  }
+</script></main>
+
+</body></html>

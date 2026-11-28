@@ -1,0 +1,1 @@
+build this and add the images in assets folder and create a new md file for progress of the app there are other screens also so read the document first then start the work You can hotlink images from the html

@@ -1,0 +1,6 @@
+{
+  "name": "Pizzabi",
+  "description": "Artisanal wood-fired Neapolitan pizza ordering, customizer, cart, and live oven-to-door tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

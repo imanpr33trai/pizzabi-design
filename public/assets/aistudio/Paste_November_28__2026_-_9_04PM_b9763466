@@ -1,0 +1,1945 @@
+<!-- Pizzabi - Delivery Details -->
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { width: 100%; margin: 0; padding: 0; } body { overscroll-behavior-y: none; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } } ::-webkit-scrollbar { display: none; } * { -ms-overflow-style: none; scrollbar-width: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-error": "#ffffff", "text-primary-light": "#30251F", "primary-cta-dark": "#D47656", "surface-dim": "#e3d8cc", "on-primary-container": "#8ea497", "on-secondary-fixed-variant": "#81290f", "on-error-container": "#93000a", "success-light": "#52734F", "on-primary-fixed-variant": "#374b41", "error-container": "#ffdad6", "on-tertiary-fixed": "#271900", "text-primary-dark": "#F4F0E7", "on-tertiary-fixed-variant": "#5d4202", "tertiary-fixed": "#ffdea5", "background-light": "#F7F3EA", "on-secondary": "#ffffff", "surface-container-low": "#fdf2e5", "background": "#fff8f3", "on-tertiary-container": "#be9954", "primary-fixed-dim": "#b5ccbe", "surface-tint": "#4e6358", "on-surface": "#201b13", "accent-dark": "#D6B875", "outline-variant": "#c2c8c3", "inverse-surface": "#352f27", "surface-container-highest": "#ece1d4", "surface-container": "#f8ece0", "primary-fixed": "#d1e8d9", "background-dark": "#141B17", "secondary-fixed": "#ffdbd1", "error": "#ba1a1a", "on-tertiary": "#ffffff", "primary-brand-dark": "#A8B99E", "on-primary": "#ffffff", "border-light": "#E7E0D4", "secondary-fixed-dim": "#ffb5a0", "surface-elevated-dark": "#2B382E", "secondary": "#a13f24", "surface-container-lowest": "#ffffff", "surface-light": "#FFFFFF", "surface-bright": "#fff8f3", "tertiary-fixed-dim": "#e9c178", "border-dark": "#38443A", "on-secondary-container": "#741f06", "surface": "#fff8f3", "text-secondary-dark": "#B8B5A9", "primary-container": "#263a30", "surface-dark": "#1D2721", "tertiary-container": "#483200", "outline": "#737874", "text-secondary-light": "#756D63", "on-surface-variant": "#424844", "tertiary": "#2d1e00", "surface-variant": "#ece1d4", "surface-secondary-dark": "#253128", "inverse-primary": "#b5ccbe", "secondary-container": "#ff8665", "on-primary-fixed": "#0b1f16", "on-background": "#201b13", "inverse-on-surface": "#faefe2", "surface-secondary-light": "#F0ECE2", "surface-container-high": "#f2e6da", "success-dark": "#91B18A", "on-secondary-fixed": "#3b0900", "primary": "#11241b" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xs": "0.25rem", "gutter": "1rem", "margin-desktop": "2.5rem", "space-md": "0.875rem", "space-lg": "1.25rem", "gutter-desktop": "1.5rem", "margin-tablet": "1.5rem", "margin": "1rem", "space-sm": "0.5rem", "space-xl": "2rem" }, fontFamily: { "section-heading": ["Plus Jakarta Sans"], "button": ["Plus Jakarta Sans"], "supporting": ["Plus Jakarta Sans"], "screen-heading": ["Plus Jakarta Sans"], "display": ["Plus Jakarta Sans"], "price": ["Plus Jakarta Sans"], "body": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "product-title": ["Plus Jakarta Sans"] }, fontSize: { "section-heading": ["19px", { lineHeight: "24px", fontWeight: "600" }], "button": ["15px", { lineHeight: "20px", fontWeight: "600" }], "supporting": ["13px", { lineHeight: "18px", fontWeight: "400" }], "screen-heading": ["24px", { lineHeight: "30px", letterSpacing: "-0.01em", fontWeight: "700" }], "display": ["30px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "700" }], "price": ["22px", { lineHeight: "26px", letterSpacing: "-0.01em", fontWeight: "700" }], "body": ["14px", { lineHeight: "20px", fontWeight: "400" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "600" }], "product-title": ["17px", { lineHeight: "22px", fontWeight: "600" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background-light text-text-primary-light min-h-screen flex flex-col antialiased selection:bg-secondary/20"><header class="fixed top-0 w-full z-50 pt-safe bg-background-light/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(48,37,31,0.04)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Go back" class="w-11 h-11 flex items-center justify-center rounded-full text-text-primary-light hover:bg-surface-secondary-light active:scale-95 transition-all" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[22px]">arrow_back</span></button><h1 class="font-screen-heading text-screen-heading tracking-tight text-text-primary-light truncate">Delivery Details</h1></div><div class="flex items-center gap-space-sm"><button aria-label="Toggle appearance theme" class="w-11 h-11 flex items-center justify-center rounded-full text-text-primary-light hover:bg-surface-secondary-light active:scale-95 transition-all" onclick="document.documentElement.classList.toggle('dark')" type="button"><span class="material-symbols-outlined text-[20px]">routine</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe bg-background-light"><div class="flex flex-col w-full pb-28">
+<!-- Content Area -->
+<div class="px-margin flex flex-col gap-space-lg pt-space-md">
+<!-- 1. Artisanal Map & Hearth Availability Card -->
+<div class="bg-surface-light rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="relative w-full h-36 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center" data-location="Elmwood Market, Springfield, OR" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDSb7BB4guVWtWtg_or9tAmPjz6ehRPEz5wx4jc7E73ML3lKwf2ktoSPMIdNR_se2bReOAbIXhbg20KwOALTJDBk5JOK_Ixe2BBVH8QD8Vyqzap-4VTxejLfzHZaU9mLbmGslWY1DPH5K2uEsLi2pZOROXkGfkcCfE69xz0Z57IXDu-fgDP9cG26DZmD26iOPSyjMrOGUnhQBPoQsQGK1VPXRN-eNiJiLy9yX5-PuA')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-light via-surface-light/40 to-transparent"></div>
+<!-- Live Hearth Badge Over Map -->
+<div class="absolute top-3 left-3 bg-surface-light/95 backdrop-blur-md px-3 py-1.5 rounded-full shadow-sm flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-success-light animate-pulse"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-primary-light">Hearth Stream Live</span>
+</div>
+<div class="absolute top-3 right-3 bg-surface-secondary-light/90 backdrop-blur-md px-2.5 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-[15px]">local_shipping</span>
+<span class="font-supporting text-supporting font-semibold text-text-primary-light">3.2 mi</span>
+</div>
+</div>
+<div class="p-space-lg -mt-3 relative z-10 flex flex-col gap-space-md">
+<div class="flex items-start justify-between gap-space-sm">
+<div>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-secondary-light text-success-light mb-1.5">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+<span class="font-label-sm text-label-sm tracking-wide">Available for Express Dispatch</span>
+</div>
+<h2 class="font-section-heading text-section-heading text-text-primary-light leading-snug">
+              Oven #04: Elmwood Market Hearth
+            </h2>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="bg-surface-secondary-light/70 p-3 rounded-lg flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[19px]">avg_time</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-text-secondary-light uppercase tracking-wider">Est. Window</p>
+<p class="font-button text-button text-text-primary-light">22–30 mins</p>
+</div>
+</div>
+<div class="bg-surface-secondary-light/70 p-3 rounded-lg flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[19px]">local_fire_department</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-text-secondary-light uppercase tracking-wider">Thermal Lock</p>
+<p class="font-button text-button text-text-primary-light">850°F Integrity</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 2. Add New Address Card Button -->
+<button class="w-full bg-surface-light hover:bg-surface-secondary-light/50 transition-colors p-space-md rounded-xl shadow-sm flex items-center justify-between text-left group" type="button">
+<div class="flex items-center gap-space-md">
+<div class="w-11 h-11 rounded-full bg-primary-container text-on-primary flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[22px]">add_location_alt</span>
+</div>
+<div>
+<h3 class="font-product-title text-product-title text-text-primary-light">Add New Delivery Address</h3>
+<p class="font-supporting text-supporting text-text-secondary-light">Pin precise drop-off coordinates or floor details</p>
+</div>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-secondary-light flex items-center justify-center text-text-secondary-light group-hover:text-text-primary-light">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</div>
+</button>
+<!-- 3. Saved Addresses Section -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between px-1">
+<h3 class="font-section-heading text-section-heading text-text-primary-light">Saved Locations</h3>
+<span class="font-supporting text-supporting text-text-secondary-light">3 destinations</span>
+</div>
+<!-- Address 1 (Selected & Default) -->
+<div class="relative bg-surface-light rounded-xl p-space-lg shadow-sm transition-all cursor-pointer" id="address-card-1">
+<div class="absolute -inset-[2px] rounded-[14px] bg-primary-container -z-10 pointer-events-none opacity-90"></div>
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-2">
+<span class="w-5 h-5 rounded-full bg-primary-container text-on-primary flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-surface-light"></span>
+</span>
+<span class="font-button text-button text-text-primary-light tracking-wide">HOME</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">done</span> Default
+            </span>
+</div>
+<div class="flex items-center gap-1 text-text-secondary-light">
+<button aria-label="Edit address" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-secondary-light transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Remove address" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-secondary-light transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">delete_outline</span>
+</button>
+</div>
+</div>
+<div class="mt-2.5 pl-7">
+<p class="font-body text-body font-semibold text-text-primary-light">Alex Rivera <span class="font-supporting text-supporting text-text-secondary-light font-normal">• +1 (555) 019-2834</span></p>
+<p class="font-body text-body text-text-primary-light mt-0.5 leading-snug">742 Evergreen Terr, Apt 4B, Springfield, OR 97477</p>
+<div class="mt-3 p-2.5 rounded-lg bg-surface-secondary-light/80 flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-[17px] mt-0.5 shrink-0">notes</span>
+<p class="font-supporting text-supporting text-text-secondary-light">Leave at front door. Intercom code: <span class="font-semibold text-text-primary-light">#4902</span></p>
+</div>
+</div>
+</div>
+<!-- Address 2 (Work / Studio) -->
+<div class="relative bg-surface-light rounded-xl p-space-lg shadow-sm transition-all cursor-pointer" id="address-card-2">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-2">
+<span class="w-5 h-5 rounded-full bg-surface-secondary-light flex items-center justify-center"></span>
+<span class="font-button text-button text-text-primary-light tracking-wide">WORK / STUDIO</span>
+</div>
+<div class="flex items-center gap-1 text-text-secondary-light">
+<button aria-label="Edit address" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-secondary-light transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+</div>
+<div class="mt-2.5 pl-7">
+<p class="font-body text-body font-semibold text-text-primary-light">Alex Rivera <span class="font-supporting text-supporting text-text-secondary-light font-normal">• +1 (555) 019-2834</span></p>
+<p class="font-body text-body text-text-primary-light mt-0.5 leading-snug">1200 Artisan Way, Suite 300, Springfield, OR 97477</p>
+<div class="mt-2.5 p-2.5 rounded-lg bg-surface-secondary-light/50 flex items-start gap-2">
+<span class="material-symbols-outlined text-text-secondary-light text-[17px] mt-0.5 shrink-0">apartment</span>
+<p class="font-supporting text-supporting text-text-secondary-light">Front desk reception on 3rd floor</p>
+</div>
+</div>
+</div>
+<!-- Address 3 (Parents) -->
+<div class="relative bg-surface-light rounded-xl p-space-lg shadow-sm transition-all cursor-pointer" id="address-card-3">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-2">
+<span class="w-5 h-5 rounded-full bg-surface-secondary-light flex items-center justify-center"></span>
+<span class="font-button text-button text-text-primary-light tracking-wide">PARENTS</span>
+</div>
+<div class="flex items-center gap-1 text-text-secondary-light">
+<button aria-label="Edit address" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-secondary-light transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+</div>
+<div class="mt-2.5 pl-7">
+<p class="font-body text-body font-semibold text-text-primary-light">Marta &amp; Carlo Rivera <span class="font-supporting text-supporting text-text-secondary-light font-normal">• +1 (555) 843-1992</span></p>
+<p class="font-body text-body text-text-primary-light mt-0.5 leading-snug">88 Olive Grove Lane, Springfield, OR 97477</p>
+</div>
+</div>
+</div>
+<!-- 4. Drop-off Preferences Selector -->
+<div class="flex flex-col gap-space-sm">
+<h3 class="font-section-heading text-section-heading text-text-primary-light px-1">Drop-off Preference</h3>
+<div class="grid grid-cols-3 gap-space-sm" id="preference-group">
+<!-- Option 1: Leave at Door (Selected) -->
+<button class="dropoff-option flex flex-col items-center justify-between p-3 rounded-xl bg-surface-light shadow-sm text-center relative transition-all active:scale-95" type="button">
+<div class="absolute -inset-[2px] rounded-[14px] bg-primary-container -z-10 pointer-events-none"></div>
+<div class="w-10 h-10 rounded-full bg-surface-secondary-light flex items-center justify-center text-primary-container mb-2">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">meeting_room</span>
+</div>
+<span class="font-button text-button text-text-primary-light text-xs leading-tight">Leave at Door</span>
+<div class="mt-2 inline-flex items-center gap-1 text-success-light">
+<span class="material-symbols-outlined text-[14px]">check</span>
+<span class="font-label-sm text-label-sm">Active</span>
+</div>
+</button>
+<!-- Option 2: Hand It to Me -->
+<button class="dropoff-option flex flex-col items-center justify-between p-3 rounded-xl bg-surface-light shadow-sm text-center relative transition-all active:scale-95 opacity-80 hover:opacity-100" type="button">
+<div class="w-10 h-10 rounded-full bg-surface-secondary-light flex items-center justify-center text-text-secondary-light mb-2">
+<span class="material-symbols-outlined text-[20px]">handshake</span>
+</div>
+<span class="font-button text-button text-text-primary-light text-xs leading-tight">Hand It to Me</span>
+<div class="mt-2 h-3.5"></div>
+</button>
+<!-- Option 3: Call on Arrival -->
+<button class="dropoff-option flex flex-col items-center justify-between p-3 rounded-xl bg-surface-light shadow-sm text-center relative transition-all active:scale-95 opacity-80 hover:opacity-100" type="button">
+<div class="w-10 h-10 rounded-full bg-surface-secondary-light flex items-center justify-center text-text-secondary-light mb-2">
+<span class="material-symbols-outlined text-[20px]">phone_in_talk</span>
+</div>
+<span class="font-button text-button text-text-primary-light text-xs leading-tight">Call on Arrival</span>
+<div class="mt-2 h-3.5"></div>
+</button>
+</div>
+</div>
+<!-- 5. Thermal Vault Reassurance Card -->
+<div class="bg-surface-secondary-light/90 rounded-xl p-space-md shadow-sm flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[26px]">lock_clock</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-product-title text-product-title text-text-primary-light">Pizzabi Thermal Vault</span>
+<span class="material-symbols-outlined text-secondary text-[16px]">verified</span>
+</div>
+<p class="font-supporting text-supporting text-text-secondary-light mt-0.5 leading-snug">
+          Transported in custom insulated stone-deck containers to preserve 850°F blistered crust crispness.
+        </p>
+</div>
+</div>
+</div>
+<!-- 6. Sticky Bottom Action Bar -->
+<div class="fixed bottom-0 left-0 right-0 z-40 bg-surface-light/95 backdrop-blur-xl shadow-[0_-8px_24px_-4px_rgba(48,37,31,0.08)] pb-safe pt-3 px-margin">
+<div class="flex flex-col gap-2 pb-3">
+<div class="flex items-center justify-between px-1 text-text-secondary-light font-supporting text-supporting">
+<div class="flex items-center gap-1.5 truncate">
+<span class="material-symbols-outlined text-success-light text-[17px]">fmd_good</span>
+<span class="truncate font-medium text-text-primary-light">742 Evergreen Terr, Apt 4B</span>
+</div>
+<span class="shrink-0 font-semibold text-text-primary-light bg-surface-secondary-light px-2 py-0.5 rounded-full">Est 25m</span>
+</div>
+<button class="w-full bg-secondary hover:bg-on-secondary-container text-on-secondary py-3.5 px-6 rounded-full font-button text-button shadow-md active:scale-[0.98] transition-all flex items-center justify-center gap-2 group" type="button">
+<span>Deliver to This Address</span>
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+  // Dynamic preference selector micro-interaction
+  const options = document.querySelectorAll('.dropoff-option');
+  options.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      options.forEach(opt => {
+        opt.classList.add('opacity-80');
+        opt.classList.remove('opacity-100');
+        const halo = opt.querySelector('.bg-primary-container');
+        if (halo) halo.remove();
+        const indicator = opt.querySelector('.text-success-light');
+        if (indicator) {
+          indicator.outerHTML = '<div class="mt-2 h-3.5"></div>';
+        }
+        const iconDiv = opt.querySelector('.w-10');
+        iconDiv.className = 'w-10 h-10 rounded-full bg-surface-secondary-light flex items-center justify-center text-text-secondary-light mb-2';
+      });
+
+      btn.classList.remove('opacity-80');
+      btn.classList.add('opacity-100');
+
+      const haloDiv = document.createElement('div');
+      haloDiv.className = 'absolute -inset-[2px] rounded-[14px] bg-primary-container -z-10 pointer-events-none';
+      btn.appendChild(haloDiv);
+
+      const spacer = btn.querySelector('.h-3\\.5');
+      if (spacer) {
+        spacer.outerHTML = '<div class="mt-2 inline-flex items-center gap-1 text-success-light"><span class="material-symbols-outlined text-[14px]">check</span><span class="font-label-sm text-label-sm">Active</span></div>';
+      }
+
+      const iconDiv = btn.querySelector('.w-10');
+      iconDiv.className = 'w-10 h-10 rounded-full bg-surface-secondary-light flex items-center justify-center text-primary-container mb-2';
+    });
+  });
+</script></main></body></html>
+
+<!-- Pizzabi - Add Delivery Address -->
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { width: 100%; margin: 0; padding: 0; } body { overscroll-behavior-y: none; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } } ::-webkit-scrollbar { display: none; } * { -ms-overflow-style: none; scrollbar-width: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-error": "#ffffff", "text-primary-light": "#30251F", "primary-cta-dark": "#D47656", "surface-dim": "#e3d8cc", "on-primary-container": "#8ea497", "on-secondary-fixed-variant": "#81290f", "on-error-container": "#93000a", "success-light": "#52734F", "on-primary-fixed-variant": "#374b41", "error-container": "#ffdad6", "on-tertiary-fixed": "#271900", "text-primary-dark": "#F4F0E7", "on-tertiary-fixed-variant": "#5d4202", "tertiary-fixed": "#ffdea5", "background-light": "#F7F3EA", "on-secondary": "#ffffff", "surface-container-low": "#fdf2e5", "background": "#fff8f3", "on-tertiary-container": "#be9954", "primary-fixed-dim": "#b5ccbe", "surface-tint": "#4e6358", "on-surface": "#201b13", "accent-dark": "#D6B875", "outline-variant": "#c2c8c3", "inverse-surface": "#352f27", "surface-container-highest": "#ece1d4", "surface-container": "#f8ece0", "primary-fixed": "#d1e8d9", "background-dark": "#141B17", "secondary-fixed": "#ffdbd1", "error": "#ba1a1a", "on-tertiary": "#ffffff", "primary-brand-dark": "#A8B99E", "on-primary": "#ffffff", "border-light": "#E7E0D4", "secondary-fixed-dim": "#ffb5a0", "surface-elevated-dark": "#2B382E", "secondary": "#a13f24", "surface-container-lowest": "#ffffff", "surface-light": "#FFFFFF", "surface-bright": "#fff8f3", "tertiary-fixed-dim": "#e9c178", "border-dark": "#38443A", "on-secondary-container": "#741f06", "surface": "#fff8f3", "text-secondary-dark": "#B8B5A9", "primary-container": "#263a30", "surface-dark": "#1D2721", "tertiary-container": "#483200", "outline": "#737874", "text-secondary-light": "#756D63", "on-surface-variant": "#424844", "tertiary": "#2d1e00", "surface-variant": "#ece1d4", "surface-secondary-dark": "#253128", "inverse-primary": "#b5ccbe", "secondary-container": "#ff8665", "on-primary-fixed": "#0b1f16", "on-background": "#201b13", "inverse-on-surface": "#faefe2", "surface-secondary-light": "#F0ECE2", "surface-container-high": "#f2e6da", "success-dark": "#91B18A", "on-secondary-fixed": "#3b0900", "primary": "#11241b" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xs": "0.25rem", "gutter": "1rem", "margin-desktop": "2.5rem", "space-md": "0.875rem", "space-lg": "1.25rem", "gutter-desktop": "1.5rem", "margin-tablet": "1.5rem", "margin": "1rem", "space-sm": "0.5rem", "space-xl": "2rem" }, fontFamily: { "section-heading": ["Plus Jakarta Sans"], "button": ["Plus Jakarta Sans"], "supporting": ["Plus Jakarta Sans"], "screen-heading": ["Plus Jakarta Sans"], "display": ["Plus Jakarta Sans"], "price": ["Plus Jakarta Sans"], "body": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "product-title": ["Plus Jakarta Sans"] }, fontSize: { "section-heading": ["19px", { lineHeight: "24px", fontWeight: "600" }], "button": ["15px", { lineHeight: "20px", fontWeight: "600" }], "supporting": ["13px", { lineHeight: "18px", fontWeight: "400" }], "screen-heading": ["24px", { lineHeight: "30px", letterSpacing: "-0.01em", fontWeight: "700" }], "display": ["30px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "700" }], "price": ["22px", { lineHeight: "26px", letterSpacing: "-0.01em", fontWeight: "700" }], "body": ["14px", { lineHeight: "20px", fontWeight: "400" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "600" }], "product-title": ["17px", { lineHeight: "22px", fontWeight: "600" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background-light text-text-primary-light min-h-screen flex flex-col antialiased selection:bg-secondary/20"><header class="fixed top-0 w-full z-50 pt-safe bg-background-light/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(48,37,31,0.04)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Go back" class="w-11 h-11 flex items-center justify-center rounded-full text-text-primary-light hover:bg-surface-secondary-light active:scale-95 transition-all" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[22px]">arrow_back</span></button><h1 class="font-screen-heading text-screen-heading tracking-tight text-text-primary-light truncate">Add Delivery Address</h1></div><div class="flex items-center gap-space-sm"><button aria-label="Toggle appearance theme" class="w-11 h-11 flex items-center justify-center rounded-full text-text-primary-light hover:bg-surface-secondary-light active:scale-95 transition-all" onclick="document.documentElement.classList.toggle('dark')" type="button"><span class="material-symbols-outlined text-[20px]">routine</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe bg-background-light"><div class="flex flex-col w-full px-margin pb-10 space-y-space-lg">
+<div class="relative w-full rounded-xl overflow-hidden bg-surface-container shadow-sm">
+<div class="w-full h-56 bg-cover bg-center" data-location="Springfield, OR" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDSb7BB4guVWtWtg_or9tAmPjz6ehRPEz5wx4jc7E73ML3lKwf2ktoSPMIdNR_se2bReOAbIXhbg20KwOALTJDBk5JOK_Ixe2BBVH8QD8Vyqzap-4VTxejLfzHZaU9mLbmGslWY1DPH5K2uEsLi2pZOROXkGfkcCfE69xz0Z57IXDu-fgDP9cG26DZmD26iOPSyjMrOGUnhQBPoQsQGK1VPXRN-eNiJiLy9yX5-PuA')"></div>
+<div class="absolute inset-0 bg-primary/10 pointer-events-none flex items-center justify-center">
+<div class="relative flex items-center justify-center">
+<div class="absolute w-28 h-28 rounded-full bg-success-light/20 animate-ping"></div>
+<div class="w-20 h-20 rounded-full bg-success-light/30 flex items-center justify-center shadow-inner">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-md">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute top-space-sm left-space-sm right-space-sm flex items-center justify-between pointer-events-none">
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-light/95 text-text-primary-light shadow-sm text-label-sm font-label-sm">
+<span class="w-2 h-2 rounded-full bg-success-light"></span>
+        Pizzabi Dispatch Radius (Zone 1)
+      </span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high/90 text-text-secondary-light font-label-sm text-label-sm shadow-sm backdrop-blur-sm">
+        ~22 min prep &amp; drop
+      </span>
+</div>
+<div class="absolute bottom-space-sm inset-x-space-sm flex items-center gap-space-sm">
+<button class="flex-1 py-2 px-3 rounded-full bg-surface-light/95 hover:bg-surface-light text-primary flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-all text-button font-button" type="button">
+<span class="material-symbols-outlined text-[18px]">my_location</span>
+<span>Detect Location</span>
+</button>
+<button class="flex-1 py-2 px-3 rounded-full bg-primary text-on-primary flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-all text-button font-button" type="button">
+<span class="material-symbols-outlined text-[18px]">push_pin</span>
+<span>Confirm Pin</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-light rounded-xl p-space-lg shadow-sm space-y-space-md">
+<div class="flex items-center justify-between pb-1">
+<h2 class="text-section-heading font-section-heading text-text-primary-light">Contact Details</h2>
+<span class="text-label-sm font-label-sm text-text-secondary-light tracking-wider uppercase">Courier Alert</span>
+</div>
+<div class="space-y-space-sm">
+<label class="block text-supporting font-supporting text-text-secondary-light">Recipient Full Name</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-text-secondary-light text-[20px]">person</span>
+<input class="w-full bg-surface-container-low rounded-lg pl-10 pr-3 py-3 text-body font-body text-text-primary-light outline-none focus:bg-surface-light focus:shadow-[0_0_0_2px_#263a30]" placeholder="Your name" type="text" value="Alex Rivera"/>
+</div>
+</div>
+<div class="space-y-space-sm">
+<label class="block text-supporting font-supporting text-text-secondary-light">Phone Number</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-text-secondary-light text-[20px]">call</span>
+<input class="w-full bg-surface-container-low rounded-lg pl-10 pr-3 py-3 text-body font-body text-text-primary-light outline-none focus:bg-surface-light focus:shadow-[0_0_0_2px_#263a30]" placeholder="Contact phone" type="tel" value="+1 (555) 019-2834"/>
+</div>
+</div>
+</div>
+<div class="bg-surface-light rounded-xl p-space-lg shadow-sm space-y-space-md">
+<div class="flex items-center justify-between pb-1">
+<h2 class="text-section-heading font-section-heading text-text-primary-light">Address Particulars</h2>
+<span class="text-label-sm font-label-sm text-success-light font-bold">In Range</span>
+</div>
+<div class="space-y-space-sm">
+<label class="block text-supporting font-supporting text-text-secondary-light">House / Flat / Apartment No.</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-text-secondary-light text-[20px]">domain</span>
+<input class="w-full bg-surface-container-low rounded-lg pl-10 pr-3 py-3 text-body font-body text-text-primary-light outline-none focus:bg-surface-light focus:shadow-[0_0_0_2px_#263a30]" type="text" value="Apt 4B, Floor 4"/>
+</div>
+</div>
+<div class="space-y-space-sm">
+<label class="block text-supporting font-supporting text-text-secondary-light">Street Address</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-text-secondary-light text-[20px]">signpost</span>
+<input class="w-full bg-surface-container-low rounded-lg pl-10 pr-3 py-3 text-body font-body text-text-primary-light outline-none focus:bg-surface-light focus:shadow-[0_0_0_2px_#263a30]" type="text" value="742 Evergreen Terr"/>
+</div>
+</div>
+<div class="space-y-space-sm">
+<label class="block text-supporting font-supporting text-text-secondary-light">Locality / Area / Neighborhood</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-text-secondary-light text-[20px]">map</span>
+<input class="w-full bg-surface-container-low rounded-lg pl-10 pr-3 py-3 text-body font-body text-text-primary-light outline-none focus:bg-surface-light focus:shadow-[0_0_0_2px_#263a30]" type="text" value="Springfield Heights"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="space-y-space-sm">
+<label class="block text-supporting font-supporting text-text-secondary-light">City &amp; State</label>
+<input class="w-full bg-surface-container-low rounded-lg px-3 py-3 text-body font-body text-text-primary-light outline-none focus:bg-surface-light focus:shadow-[0_0_0_2px_#263a30]" type="text" value="Springfield, OR"/>
+</div>
+<div class="space-y-space-sm">
+<label class="block text-supporting font-supporting text-text-secondary-light">Postal Code</label>
+<input class="w-full bg-surface-container-low rounded-lg px-3 py-3 text-body font-body text-text-primary-light outline-none focus:bg-surface-light focus:shadow-[0_0_0_2px_#263a30]" type="text" value="97477"/>
+</div>
+</div>
+<div class="space-y-space-sm">
+<label class="block text-supporting font-supporting text-text-secondary-light">Delivery &amp; Gate Instructions</label>
+<div class="relative">
+<textarea class="w-full bg-surface-container-low rounded-lg p-3 text-body font-body text-text-primary-light outline-none resize-none focus:bg-surface-light focus:shadow-[0_0_0_2px_#263a30]" rows="2">Call box #4902 at main entrance gate. Elevator available.</textarea>
+</div>
+</div>
+</div>
+<div class="bg-surface-light rounded-xl p-space-lg shadow-sm space-y-space-md">
+<div>
+<h3 class="text-section-heading font-section-heading text-text-primary-light">Address Tag</h3>
+<p class="text-supporting font-supporting text-text-secondary-light">Tag this location for rapid one-touch checkout.</p>
+</div>
+<div class="flex items-center gap-space-sm" id="tag-group">
+<button class="tag-btn flex-1 py-2.5 px-4 rounded-full bg-primary text-on-primary text-button font-button flex items-center justify-center gap-1.5 transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">home</span>
+<span>Home</span>
+</button>
+<button class="tag-btn flex-1 py-2.5 px-4 rounded-full bg-surface-secondary-light text-text-primary-light text-button font-button flex items-center justify-center gap-1.5 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">business_center</span>
+<span>Work</span>
+</button>
+<button class="tag-btn flex-1 py-2.5 px-4 rounded-full bg-surface-secondary-light text-text-primary-light text-button font-button flex items-center justify-center gap-1.5 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">assistant_navigation</span>
+<span>Other</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-light rounded-xl p-space-lg shadow-sm flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">star</span>
+</div>
+<div>
+<h4 class="text-product-title font-product-title text-text-primary-light">Set as Default Address</h4>
+<p class="text-supporting font-supporting text-text-secondary-light">Use automatically on checkout</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer select-none">
+<input checked="" class="sr-only peer" id="default-toggle" type="checkbox"/>
+<div class="w-12 h-7 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-light after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<div class="sticky bottom-4 z-20 pt-space-xs">
+<button class="w-full py-4 px-6 rounded-full bg-secondary hover:bg-secondary-container active:scale-[0.98] transition-all text-on-secondary shadow-lg flex items-center justify-between text-button font-button" type="button">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span>Save Address &amp; Continue</span>
+</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<script>
+  (function () {
+    const buttons = document.querySelectorAll('#tag-group .tag-btn');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => {
+          b.className = 'tag-btn flex-1 py-2.5 px-4 rounded-full bg-surface-secondary-light text-text-primary-light text-button font-button flex items-center justify-center gap-1.5 transition-all';
+        });
+        btn.className = 'tag-btn flex-1 py-2.5 px-4 rounded-full bg-primary text-on-primary text-button font-button flex items-center justify-center gap-1.5 transition-all shadow-sm';
+      });
+    });
+  })();
+</script></main></body></html>
+
+<!-- Pizzabi - Payment Processing -->
+<!DOCTYPE html><html class="h-full" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_blank" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base { html, body { width: 100%; margin: 0; padding: 0; } body { overscroll-behavior-y: none; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } } ::-webkit-scrollbar { display: none; } * { -ms-overflow-style: none; scrollbar-width: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-error": "#ffffff", "text-primary-light": "#30251F", "primary-cta-dark": "#D47656", "surface-dim": "#e3d8cc", "on-primary-container": "#8ea497", "on-secondary-fixed-variant": "#81290f", "on-error-container": "#93000a", "success-light": "#52734F", "on-primary-fixed-variant": "#374b41", "error-container": "#ffdad6", "on-tertiary-fixed": "#271900", "text-primary-dark": "#F4F0E7", "on-tertiary-fixed-variant": "#5d4202", "tertiary-fixed": "#ffdea5", "background-light": "#F7F3EA", "on-secondary": "#ffffff", "surface-container-low": "#fdf2e5", "background": "#fff8f3", "on-tertiary-container": "#be9954", "primary-fixed-dim": "#b5ccbe", "surface-tint": "#4e6358", "on-surface": "#201b13", "accent-dark": "#D6B875", "outline-variant": "#c2c8c3", "inverse-surface": "#352f27", "surface-container-highest": "#ece1d4", "surface-container": "#f8ece0", "primary-fixed": "#d1e8d9", "background-dark": "#141B17", "secondary-fixed": "#ffdbd1", "error": "#ba1a1a", "on-tertiary": "#ffffff", "primary-brand-dark": "#A8B99E", "on-primary": "#ffffff", "border-light": "#E7E0D4", "secondary-fixed-dim": "#ffb5a0", "surface-elevated-dark": "#2B382E", "secondary": "#a13f24", "surface-container-lowest": "#ffffff", "surface-light": "#FFFFFF", "surface-bright": "#fff8f3", "tertiary-fixed-dim": "#e9c178", "border-dark": "#38443A", "on-secondary-container": "#741f06", "surface": "#fff8f3", "text-secondary-dark": "#B8B5A9", "primary-container": "#263a30", "surface-dark": "#1D2721", "tertiary-container": "#483200", "outline": "#737874", "text-secondary-light": "#756D63", "on-surface-variant": "#424844", "tertiary": "#2d1e00", "surface-variant": "#ece1d4", "surface-secondary-dark": "#253128", "inverse-primary": "#b5ccbe", "secondary-container": "#ff8665", "on-primary-fixed": "#0b1f16", "on-background": "#201b13", "inverse-on-surface": "faefe2", "surface-secondary-light": "#F0ECE2", "surface-container-high": "#f2e6da", "success-dark": "#91B18A", "on-secondary-fixed": "#3b0900", "primary": "#11241b" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xs": "0.25rem", "gutter": "1rem", "margin-desktop": "2.5rem", "space-md": "0.875rem", "space-lg": "1.25rem", "gutter-desktop": "1.5rem", "margin-tablet": "1.5rem", "margin": "1rem", "space-sm": "0.5rem", "space-xl": "2rem" }, fontFamily: { "section-heading": ["Plus Jakarta Sans"], "button": ["Plus Jakarta Sans"], "supporting": ["Plus Jakarta Sans"], "screen-heading": ["Plus Jakarta Sans"], "display": ["Plus Jakarta Sans"], "price": ["Plus Jakarta Sans"], "body": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "product-title": ["Plus Jakarta Sans"] }, fontSize: { "section-heading": ["19px", { lineHeight: "24px", fontWeight: "600" }], "button": ["15px", { lineHeight: "20px", fontWeight: "600" }], "supporting": ["13px", { lineHeight: "18px", fontWeight: "400" }], "screen-heading": ["24px", { lineHeight: "30px", letterSpacing: "-0.01em", fontWeight: "700" }], "display": ["30px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "700" }], "price": ["22px", { lineHeight: "26px", letterSpacing: "-0.01em", fontWeight: "700" }], "body": ["14px", { lineHeight: "20px", fontWeight: "400" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "600" }], "product-title": ["17px", { lineHeight: "22px", fontWeight: "600" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background-light text-text-primary-light min-h-screen flex flex-col antialiased selection:bg-secondary/20"><main class="flex-1 flex flex-col relative w-full pt-safe pb-safe bg-background-light"><div class="flex flex-col w-full items-center justify-center px-margin py-space-xl">
+<!-- Processing Card -->
+<div class="w-full max-w-md bg-surface-container-lowest rounded-[20px] shadow-[0_12px_36px_-6px_rgba(48,37,31,0.12)] p-6 sm:p-8 flex flex-col items-center text-center relative overflow-hidden">
+<!-- Warm Ambient Radial Glow -->
+<div class="absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-64 bg-accent-dark/15 rounded-full blur-3xl pointer-events-none"></div>
+<!-- Pulsating Ring & Flame Icon Assembly -->
+<div class="relative w-28 h-28 flex items-center justify-center mt-2 mb-6">
+<!-- Pulsing Outer Ring -->
+<div class="absolute inset-0 rounded-full bg-accent-dark/20 animate-ping opacity-60"></div>
+<!-- Progress Track & Animated Ring -->
+<svg class="w-full h-full -rotate-90 transform" viewBox="0 0 100 100">
+<!-- Track Circle -->
+<circle cx="50" cy="50" fill="none" r="42" stroke="#F0ECE2" stroke-width="5"></circle>
+<!-- Animated Segment -->
+<circle class="transition-all duration-700 ease-out" cx="50" cy="50" fill="none" id="progress-circle" r="42" stroke="#263A30" stroke-dasharray="264" stroke-dashoffset="60" stroke-linecap="round" stroke-width="5.5"></circle>
+<!-- Soft Brass Counter Highlight -->
+<circle cx="50" cy="50" fill="none" opacity="0.9" r="42" stroke="#D6B875" stroke-dasharray="264" stroke-dashoffset="245" stroke-linecap="round" stroke-width="5.5"></circle>
+</svg>
+<!-- Center Glow Badge with Wood-Fired Flame -->
+<div class="relative z-10 w-16 h-16 rounded-full bg-surface-secondary-light flex items-center justify-center shadow-[inset_0_2px_4px_rgba(48,37,31,0.06)]">
+<span class="material-symbols-outlined text-secondary text-3xl animate-pulse" style="font-variation-settings: 'FILL' 1;">
+          local_fire_department
+        </span>
+</div>
+</div>
+<!-- Live Step Badge -->
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-secondary-light mb-3">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-ping"></span>
+<span class="font-label-sm text-label-sm text-text-secondary-light uppercase tracking-wider">Gateway Handshake</span>
+</div>
+<!-- Status Heading -->
+<h1 class="font-screen-heading text-screen-heading text-text-primary-light mb-1.5">
+      Securing Payment Authorization...
+    </h1>
+<!-- Amount -->
+<div class="font-display text-[28px] leading-[34px] font-bold text-text-primary-light tracking-tight mt-1 mb-2">
+      $40.04
+    </div>
+<!-- Order Reference Pill -->
+<div class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-container text-text-secondary-light font-supporting text-supporting mb-5"><span class="material-symbols-outlined text-base text-primary-container shrink-0">receipt_long</span><span class="font-medium text-text-primary-light">Order #PZB-89241</span><span>•</span><span>Kitchen Station #02 (Hearth Deck #02 • 850°F Synchronous Bake)</span></div>
+<!-- Explanatory Message -->
+<p class="font-body text-body text-text-secondary-light leading-relaxed max-w-xs mb-6">We are communicating with your bank via Razorpay Secure Gateway. Reserving your 850°F oven baking slot for 1x Hot Honey Cupped Pepperoni, 1x San Marzano Margherita, and 1x Garlic Knots...</p>
+<!-- Anti-Duplicate Safeguard Warning Callout -->
+<div class="w-full bg-surface-container-low rounded-xl p-3.5 mb-6 text-left flex items-start gap-3 shadow-sm">
+<span class="material-symbols-outlined text-accent-dark text-xl shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;">
+        warning
+      </span>
+<p class="font-supporting text-supporting text-text-primary-light leading-snug">
+<span class="font-semibold text-text-primary-light">Please do not close this window</span>, press the back button, or refresh while transaction is processing.
+      </p>
+</div>
+<!-- Micro-Step Timeline Indicators -->
+<div class="w-full grid grid-cols-3 gap-3 p-3 bg-surface-container-low rounded-[14px] mb-3"><div class="flex flex-col items-center gap-1.5"><div class="w-full h-1.5 rounded-full bg-primary-container"></div><span class="font-label-sm text-[10px] uppercase font-semibold text-primary-container tracking-wider">Encrypted</span></div><div class="flex flex-col items-center gap-1.5"><div class="w-full h-1.5 rounded-full bg-primary-container animate-pulse"></div><span class="font-label-sm text-[10px] uppercase font-semibold text-primary-container tracking-wider">Authorizing</span></div><div class="flex flex-col items-center gap-1.5"><div class="w-full h-1.5 rounded-full bg-surface-container-highest"></div><span class="font-label-sm text-[10px] uppercase text-text-secondary-light tracking-wider">Dispatch</span></div></div>
+<!-- Security Certification Footer -->
+<div class="w-full pt-4 bg-surface-container-lowest flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center font-label-sm text-label-sm text-text-secondary-light">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-success-light text-sm" style="font-variation-settings: 'FILL' 1;">
+          lock
+        </span>
+<span>256-Bit SSL Encrypted</span>
+</div>
+<span>•</span>
+<span>PCI-DSS Level 1 Certified</span>
+<span>•</span>
+<span class="font-semibold text-text-primary-light">Razorpay Network</span>
+</div>
+</div>
+<!-- Warm Culinary Ambience Micro-Prompt -->
+<div class="mt-6 flex items-center gap-2 text-text-secondary-light opacity-80">
+<span class="material-symbols-outlined text-sm text-secondary animate-bounce">
+      timer
+    </span>
+<span class="font-supporting text-supporting" id="live-timer-text">Finalizing pizza oven ticket...</span>
+</div>
+</div>
+<script>
+  (function() {
+    let timeLeft = 6;
+    const timerElement = document.getElementById('live-timer-text');
+    const circle = document.getElementById('progress-circle');
+    
+    if (timerElement && circle) {
+      const interval = setInterval(() => {
+        timeLeft -= 1;
+        if (timeLeft > 0) {
+          timerElement.textContent = `Estimated time remaining: ${timeLeft} seconds`;
+          const offset = 190 - ((6 - timeLeft) * 22);
+          circle.setAttribute('stroke-dashoffset', offset.toString());
+        } else {
+          timerElement.textContent = 'Finalizing pizza oven ticket...';
+          circle.setAttribute('stroke-dashoffset', '60');
+          clearInterval(interval);
+        }
+      }, 1000);
+    }
+  })();
+</script></main>
+
+</body></html>
+
+<!-- Pizzabi - Oven Slot Expired -->
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { width: 100%; margin: 0; padding: 0; } body { overscroll-behavior-y: none; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } } ::-webkit-scrollbar { display: none; } * { -ms-overflow-style: none; scrollbar-width: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-error": "#ffffff", "text-primary-light": "#30251F", "primary-cta-dark": "#D47656", "surface-dim": "#e3d8cc", "on-primary-container": "#8ea497", "on-secondary-fixed-variant": "#81290f", "on-error-container": "#93000a", "success-light": "#52734F", "on-primary-fixed-variant": "#374b41", "error-container": "#ffdad6", "on-tertiary-fixed": "#271900", "text-primary-dark": "#F4F0E7", "on-tertiary-fixed-variant": "#5d4202", "tertiary-fixed": "#ffdea5", "background-light": "#F7F3EA", "on-secondary": "#ffffff", "surface-container-low": "#fdf2e5", "background": "#fff8f3", "on-tertiary-container": "#be9954", "primary-fixed-dim": "#b5ccbe", "surface-tint": "#4e6358", "on-surface": "#201b13", "accent-dark": "#D6B875", "outline-variant": "#c2c8c3", "inverse-surface": "#352f27", "surface-container-highest": "#ece1d4", "surface-container": "#f8ece0", "primary-fixed": "#d1e8d9", "background-dark": "#141B17", "secondary-fixed": "#ffdbd1", "error": "#ba1a1a", "on-tertiary": "#ffffff", "primary-brand-dark": "#A8B99E", "on-primary": "#ffffff", "border-light": "#E7E0D4", "secondary-fixed-dim": "#ffb5a0", "surface-elevated-dark": "#2B382E", "secondary": "#a13f24", "surface-container-lowest": "#ffffff", "surface-light": "#FFFFFF", "surface-bright": "#fff8f3", "tertiary-fixed-dim": "#e9c178", "border-dark": "#38443A", "on-secondary-container": "#741f06", "surface": "#fff8f3", "text-secondary-dark": "#B8B5A9", "primary-container": "#263a30", "surface-dark": "#1D2721", "tertiary-container": "#483200", "outline": "#737874", "text-secondary-light": "#756D63", "on-surface-variant": "#424844", "tertiary": "#2d1e00", "surface-variant": "#ece1d4", "surface-secondary-dark": "#253128", "inverse-primary": "#b5ccbe", "secondary-container": "#ff8665", "on-primary-fixed": "#0b1f16", "on-background": "#201b13", "inverse-on-surface": "#faefe2", "surface-secondary-light": "#F0ECE2", "surface-container-high": "#f2e6da", "success-dark": "#91B18A", "on-secondary-fixed": "#3b0900", "primary": "#11241b" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xs": "0.25rem", "gutter": "1rem", "margin-desktop": "2.5rem", "space-md": "0.875rem", "space-lg": "1.25rem", "gutter-desktop": "1.5rem", "margin-tablet": "1.5rem", "margin": "1rem", "space-sm": "0.5rem", "space-xl": "2rem" }, fontFamily: { "section-heading": ["Plus Jakarta Sans"], "button": ["Plus Jakarta Sans"], "supporting": ["Plus Jakarta Sans"], "screen-heading": ["Plus Jakarta Sans"], "display": ["Plus Jakarta Sans"], "price": ["Plus Jakarta Sans"], "body": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "product-title": ["Plus Jakarta Sans"] }, fontSize: { "section-heading": ["19px", { lineHeight: "24px", fontWeight: "600" }], "button": ["15px", { lineHeight: "20px", fontWeight: "600" }], "supporting": ["13px", { lineHeight: "18px", fontWeight: "400" }], "screen-heading": ["24px", { lineHeight: "30px", letterSpacing: "-0.01em", fontWeight: "700" }], "display": ["30px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "700" }], "price": ["22px", { lineHeight: "26px", letterSpacing: "-0.01em", fontWeight: "700" }], "body": ["14px", { lineHeight: "20px", fontWeight: "400" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "600" }], "product-title": ["17px", { lineHeight: "22px", fontWeight: "600" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background-light text-text-primary-light min-h-screen flex flex-col antialiased selection:bg-secondary/20"><header class="fixed top-0 w-full z-50 pt-safe bg-background-light/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(48,37,31,0.04)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Go back" class="w-11 h-11 flex items-center justify-center rounded-full text-text-primary-light hover:bg-surface-secondary-light active:scale-95 transition-all" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[22px]">arrow_back</span></button><h1 class="font-screen-heading text-screen-heading tracking-tight text-text-primary-light truncate">Oven Slot Expired</h1></div><div class="flex items-center gap-space-sm"><button aria-label="Toggle appearance theme" class="w-11 h-11 flex items-center justify-center rounded-full text-text-primary-light hover:bg-surface-secondary-light active:scale-95 transition-all" onclick="document.documentElement.classList.toggle('dark')" type="button"><span class="material-symbols-outlined text-[20px]">routine</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe bg-background-light"><div class="flex flex-col w-full pb-10">
+<div class="px-margin pt-space-md flex flex-col items-center text-center">
+<!-- Tactile Visual Emblem: Wood-Fired Brick Oven -->
+<div class="relative w-36 h-36 mb-space-lg flex items-center justify-center">
+<div class="absolute inset-0 rounded-full bg-surface-container opacity-70 animate-pulse"></div>
+<div class="relative w-32 h-32 rounded-full bg-surface-container-high flex items-center justify-center shadow-sm overflow-hidden">
+<svg class="w-24 h-24" fill="none" viewbox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+<!-- Oven Dome Architecture -->
+<path d="M20 90C20 48 38 24 60 24C82 24 100 48 100 90H20Z" fill="#263A30"></path>
+<path d="M28 88C28 54 42 34 60 34C78 34 92 54 92 88H28Z" fill="#1D2721"></path>
+<!-- Inner Hearth & Glowing Embers -->
+<path d="M34 88C34 62 45 48 60 48C75 48 86 62 86 88H34Z" fill="#a13f24"></path>
+<ellipse cx="60" cy="85" fill="#ff8665" rx="20" ry="6"></ellipse>
+<circle cx="54" cy="82" fill="#ffdea5" opacity="0.9" r="3"></circle>
+<circle cx="66" cy="81" fill="#ffdea5" opacity="0.8" r="2.5"></circle>
+<circle cx="60" cy="78" fill="#FFFFFF" opacity="0.9" r="2"></circle>
+<!-- Oak Hearth Base -->
+<rect fill="#30251F" height="10" rx="3" width="92" x="14" y="88"></rect>
+<!-- Angled Dough Peel resting -->
+<g transform="rotate(-28 60 60)">
+<path d="M57 15H63V62H57V15Z" fill="#D6B875"></path>
+<path d="M51 60C51 57 69 57 69 60L72 82C72 86 68 88 60 88C52 88 48 86 48 82L51 60Z" fill="#e3d8cc"></path>
+</g>
+<!-- Soft Drifting Sparkles / Heat Smoke -->
+<path d="M46 22C44 18 46 14 48 11" stroke="#ff8665" stroke-dasharray="1 3" stroke-linecap="round" stroke-width="2"></path>
+<path d="M60 18C59 13 62 10 60 6" stroke="#ffdea5" stroke-linecap="round" stroke-width="2"></path>
+<path d="M72 23C74 19 72 15 70 12" stroke="#ff8665" stroke-dasharray="1 3" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+<!-- Dynamic Timer Expired Badge -->
+<div class="absolute bottom-1 right-1 w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-[18px]">timer_off</span>
+</div>
+</div>
+</div>
+<!-- Explanatory Typography Group -->
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-secondary mb-space-sm">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Slot Timer Expired</span>
+</div>
+<h2 class="font-display text-display text-text-primary-light mb-space-sm">
+      Oven Spot Released
+    </h2>
+<p class="font-body text-body text-text-secondary-light max-w-sm leading-relaxed mb-space-lg">
+      Your reserved baking slot has timed out. At Pizzabi, we reserve dedicated deck space in our 850°F oak ovens for 15 minutes to guarantee synchronous baking. Because your session expired, your slot was released to the next order in queue.
+    </p>
+<!-- Primary Action: Re-ignite Order -->
+<button class="w-full max-w-sm h-13 py-3.5 px-6 rounded-full bg-secondary-container text-on-secondary-fixed font-button text-button shadow-md active:scale-[0.98] transition-all flex items-center justify-center gap-2 mb-space-xl" type="button">
+<span>Explore Wood-Fired Menu</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+<!-- Reassurance & Craft Quality Banner -->
+<div class="px-margin mb-space-xl">
+<div class="w-full bg-surface-container-low rounded-xl p-space-md flex items-center gap-space-sm shadow-sm">
+<div class="w-9 h-9 rounded-full bg-primary-container text-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<div class="min-w-0">
+<p class="font-product-title text-[13px] text-text-primary-light font-semibold leading-tight">
+          Always Baked Fresh
+        </p>
+<p class="font-supporting text-supporting text-text-secondary-light leading-snug">
+          100% Wild Sourdough Fermentation Guarantee
+        </p>
+</div>
+</div>
+</div>
+<!-- Recommended Fresh Bakes Section -->
+<div class="px-margin flex flex-col">
+<div class="flex items-center justify-between mb-space-md">
+<div>
+<h3 class="font-section-heading text-section-heading text-text-primary-light">
+          Popular Right Now
+        </h3>
+<p class="font-supporting text-supporting text-text-secondary-light">
+          Next rack batch fires in ~8 minutes
+        </p>
+</div>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary uppercase tracking-wider bg-surface-container px-2.5 py-1 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-ping"></span>
+        Live Deck
+      </span>
+</div>
+<!-- Product Cards Stack -->
+<div class="flex flex-col gap-space-md">
+<!-- Item 1: Hot Honey Cupped Pepperoni -->
+<div class="w-full bg-surface-light rounded-xl p-space-md shadow-sm flex gap-space-md items-center">
+<div class="w-24 h-24 rounded-lg bg-surface-container overflow-hidden shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="Artisanal wood-fired pizza with crispy charred cupped pepperoni pools of chili oil drizzled with amber wildflower honey on rustic sourdough crust, warm olive and terracotta Mediterranean table light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0ERpuH0TInSotHXKir6xCnwa2iIhDomC4707pYd6GBB2zAHhcT8UGRRXDs-VwG059i9BbBSxrYJv1mpEfTtVdDGd4GCQr9rnijeGI-OvoqoXdQISQpZTI1xd8CEGQUw_fZjmAoh1Z0TmsFYO9OordKtYJbtwF0-StsBPKYoIETD_79RGLeSCEYuHNYxmKN7MwoD98gp4ci-yM38PcZhn1MtOKYbHCxpHXVG56JTo"/>
+<div class="absolute top-1 left-1 bg-primary-container/80 backdrop-blur-sm text-on-primary font-label-sm text-[10px] px-1.5 py-0.5 rounded">
+            HOT
+          </div>
+</div>
+<div class="flex-1 min-w-0 flex flex-col justify-between h-full py-0.5">
+<div>
+<div class="flex items-start justify-between gap-1">
+<h4 class="font-product-title text-product-title text-text-primary-light truncate">
+                Hot Honey Pepperoni
+              </h4>
+</div>
+<p class="font-body text-[12px] text-text-secondary-light line-clamp-2 mt-0.5">
+              Handmade dough, charred edge, wildflower chili honey
+            </p>
+</div>
+<div class="flex items-center justify-between mt-2">
+<span class="font-price text-[18px] text-text-primary-light font-bold">
+              $20.50
+            </span>
+<button class="h-8 px-3 rounded-full bg-primary-container text-on-primary font-button text-[12px] flex items-center gap-1 active:scale-95 transition-all" onclick="handleAdd(this)" type="button">
+<span class="material-symbols-outlined text-[14px]">add</span>
+<span>Add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 2: San Marzano Classic Margherita -->
+<div class="w-full bg-surface-light rounded-xl p-space-md shadow-sm flex gap-space-md items-center">
+<div class="w-24 h-24 rounded-lg bg-surface-container overflow-hidden shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="Neapolitan style Margherita pizza with blistered sourdough cornicione fresh melted fior di latte mozzarella crushed red San Marzano tomatoes and vivid green basil leaf, organic artisan styling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7uBzfKs9FjpVaMzoX2dZkWz1a8AuL-ZVvfogzntU3nC5MsFuuW2EJjC3fLczmFWRgboDNbQ0lQghyIKs1gU4gcadJm-8QUUuQ3QujkdhniSlFKNr5fdifmWCKCVz5ptXcCATDSG8ZYV6AN4ydd8wDycLuXJYpmgFxq9OYiMiqY1EHCjDobKFKv-JIm3Gz7RUeFTM-D3-AuyUChRfPw6NEJ33srKNwM-8Bk3q-_Wo"/>
+<div class="absolute top-1 left-1 bg-surface-container-high/90 backdrop-blur-sm text-text-primary-light font-label-sm text-[10px] px-1.5 py-0.5 rounded">
+            CLASSIC
+          </div>
+</div>
+<div class="flex-1 min-w-0 flex flex-col justify-between h-full py-0.5">
+<div>
+<h4 class="font-product-title text-product-title text-text-primary-light truncate">
+              San Marzano Margherita
+            </h4>
+<p class="font-body text-[12px] text-text-secondary-light line-clamp-2 mt-0.5">
+              Crushed San Marzano, fior di latte, fresh basil
+            </p>
+</div>
+<div class="flex items-center justify-between mt-2">
+<span class="font-price text-[18px] text-text-primary-light font-bold">
+              $18.00
+            </span>
+<button class="h-8 px-3 rounded-full bg-primary-container text-on-primary font-button text-[12px] flex items-center gap-1 active:scale-95 transition-all" onclick="handleAdd(this)" type="button">
+<span class="material-symbols-outlined text-[14px]">add</span>
+<span>Add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 3: Truffle Garlic Dough Knots -->
+<div class="w-full bg-surface-light rounded-xl p-space-md shadow-sm flex gap-space-md items-center">
+<div class="w-24 h-24 rounded-lg bg-surface-container overflow-hidden shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="Golden baked sourdough garlic knots tossed in herb parsley and glistening truffle butter served beside a terracotta bowl of whipped ricotta cheese, warm ambient kitchen glow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtl21OpU2aHldNrb1lzdKlSCaEEgzKUgL9j-Y0b-88cSqBBmBNkfAz3N54t17ah5a30Zkd0G431ecDlhATPDsPVF-EbWgVvq4bLw67Q28td6rhyFrWSooiVK0vIeH7FnKup13pEcvuKTVIzNkbCpK95S3VXFyfDCTMT_Ekzy86AYWVb8xNAZpNL20YWdq0AOL7NHEAJMm-R3tIfysrJIyVRtdEcDsdQrNjVGWAuJc"/>
+</div>
+<div class="flex-1 min-w-0 flex flex-col justify-between h-full py-0.5">
+<div>
+<h4 class="font-product-title text-product-title text-text-primary-light truncate">
+              Truffle Garlic Knots
+            </h4>
+<p class="font-body text-[12px] text-text-secondary-light line-clamp-2 mt-0.5">
+              Whipped ricotta, roasted garlic butter, parsley
+            </p>
+</div>
+<div class="flex items-center justify-between mt-2">
+<span class="font-price text-[18px] text-text-primary-light font-bold">
+              $9.50
+            </span>
+<button class="h-8 px-3 rounded-full bg-primary-container text-on-primary font-button text-[12px] flex items-center gap-1 active:scale-95 transition-all" onclick="handleAdd(this)" type="button">
+<span class="material-symbols-outlined text-[14px]">add</span>
+<span>Add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Micro-interaction feedback toast -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-primary text-on-primary px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 transform translate-y-3 z-50" id="deck-toast">
+<span class="material-symbols-outlined text-[18px] text-tertiary-fixed">local_fire_department</span>
+<span class="font-supporting text-supporting text-on-primary">New oven slot held for 15m!</span>
+</div>
+<script>
+    function handleAdd(btn) {
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<span class="material-symbols-outlined text-[14px] text-tertiary-fixed">check</span><span>Added</span>';
+      btn.classList.add('bg-primary');
+      
+      const toast = document.getElementById('deck-toast');
+      if (toast) {
+        toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+        }, 2600);
+      }
+
+      setTimeout(() => {
+        btn.innerHTML = originalText;
+        btn.classList.remove('bg-primary');
+      }, 3000);
+    }
+  </script>
+</div></main></body></html>
+
+<!-- Pizzabi - Payment Method -->
+<!DOCTYPE html><html class="h-full" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_stack" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base { html, body { width: 100%; margin: 0; padding: 0; } body { overscroll-behavior-y: none; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } } ::-webkit-scrollbar { display: none; } * { -ms-overflow-style: none; scrollbar-width: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-error": "#ffffff", "text-primary-light": "#30251F", "primary-cta-dark": "#D47656", "surface-dim": "#e3d8cc", "on-primary-container": "#8ea497", "on-secondary-fixed-variant": "#81290f", "on-error-container": "#93000a", "success-light": "#52734F", "on-primary-fixed-variant": "#374b41", "error-container": "#ffdad6", "on-tertiary-fixed": "#271900", "text-primary-dark": "#F4F0E7", "on-tertiary-fixed-variant": "#5d4202", "tertiary-fixed": "#ffdea5", "background-light": "#F7F3EA", "on-secondary": "#ffffff", "surface-container-low": "#fdf2e5", "background": "#fff8f3", "on-tertiary-container": "#be9954", "primary-fixed-dim": "#b5ccbe", "surface-tint": "#4e6358", "on-surface": "#201b13", "accent-dark": "#D6B875", "outline-variant": "#c2c8c3", "inverse-surface": "#352f27", "surface-container-highest": "#ece1d4", "surface-container": "#f8ece0", "primary-fixed": "#d1e8d9", "background-dark": "#141B17", "secondary-fixed": "#ffdbd1", "error": "#ba1a1a", "on-tertiary": "#ffffff", "primary-brand-dark": "#A8B99E", "on-primary": "#ffffff", "border-light": "#E7E0D4", "secondary-fixed-dim": "#ffb5a0", "surface-elevated-dark": "#2B382E", "secondary": "#a13f24", "surface-container-lowest": "#ffffff", "surface-light": "#FFFFFF", "surface-bright": "#fff8f3", "tertiary-fixed-dim": "#e9c178", "border-dark": "#38443A", "on-secondary-container": "#741f06", "surface": "#fff8f3", "text-secondary-dark": "#B8B5A9", "primary-container": "#263a30", "surface-dark": "#1D2721", "tertiary-container": "#483200", "outline": "#737874", "text-secondary-light": "#756D63", "on-surface-variant": "#424844", "tertiary": "#2d1e00", "surface-variant": "#ece1d4", "surface-secondary-dark": "#253128", "inverse-primary": "#b5ccbe", "secondary-container": "#ff8665", "on-primary-fixed": "#0b1f16", "on-background": "#201b13", "inverse-on-surface": "#faefe2", "surface-secondary-light": "#F0ECE2", "surface-container-high": "#f2e6da", "success-dark": "#91B18A", "on-secondary-fixed": "#3b0900", "primary": "#11241b" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xs": "0.25rem", "gutter": "1rem", "margin-desktop": "2.5rem", "space-md": "0.875rem", "space-lg": "1.25rem", "gutter-desktop": "1.5rem", "margin-tablet": "1.5rem", "margin": "1rem", "space-sm": "0.5rem", "space-xl": "2rem" }, fontFamily: { "section-heading": ["Plus Jakarta Sans"], "button": ["Plus Jakarta Sans"], "supporting": ["Plus Jakarta Sans"], "screen-heading": ["Plus Jakarta Sans"], "display": ["Plus Jakarta Sans"], "price": ["Plus Jakarta Sans"], "body": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "product-title": ["Plus Jakarta Sans"] }, fontSize: { "section-heading": ["19px", { lineHeight: "24px", fontWeight: "600" }], "button": ["15px", { lineHeight: "20px", fontWeight: "600" }], "supporting": ["13px", { lineHeight: "18px", fontWeight: "400" }], "screen-heading": ["24px", { lineHeight: "30px", letterSpacing: "-0.01em", fontWeight: "700" }], "display": ["30px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "700" }], "price": ["22px", { lineHeight: "26px", letterSpacing: "-0.01em", fontWeight: "700" }], "body": ["14px", { lineHeight: "20px", fontWeight: "400" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "600" }], "product-title": ["17px", { lineHeight: "22px", fontWeight: "600" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background-light text-text-primary-light min-h-screen flex flex-col antialiased selection:bg-secondary/20"><header class="fixed top-0 w-full z-50 pt-safe bg-background-light/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(48,37,31,0.04)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Go back" class="w-11 h-11 flex items-center justify-center rounded-full text-text-primary-light hover:bg-surface-secondary-light active:scale-95 transition-all" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[22px]">arrow_back</span></button><h1 class="font-screen-heading text-screen-heading tracking-tight text-text-primary-light truncate">Payment Method</h1></div><div class="flex items-center gap-space-sm"><button aria-label="Toggle appearance theme" class="w-11 h-11 flex items-center justify-center rounded-full text-text-primary-light hover:bg-surface-secondary-light active:scale-95 transition-all" onclick="document.documentElement.classList.toggle('dark')" type="button"><span class="material-symbols-outlined text-[20px]">routine</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe bg-background-light"><div class="flex flex-col w-full pb-32">
+<!-- Top Delight Notice: Mediterranean Guarantee -->
+<div class="px-margin pt-space-md pb-space-xs">
+<div class="flex items-center justify-between bg-surface-container-low px-space-md py-space-xs rounded-full shadow-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-success-light text-[18px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-sm text-label-sm text-text-primary-light uppercase tracking-wider">Kitchen Order #PZB-89241</span>
+</div>
+<div class="flex items-center gap-space-xs text-text-secondary-light font-supporting text-supporting">
+<span class="material-symbols-outlined text-[15px]">timer</span>
+<span>25–35 min</span>
+</div>
+</div>
+</div>
+<!-- 1. Order Summary Hero Card -->
+<section class="px-margin pt-space-xs">
+<div class="bg-surface-light rounded-xl shadow-md overflow-hidden transition-all duration-300">
+<!-- Deep Olive Header Banner -->
+<div class="bg-primary-container text-on-primary p-space-md flex items-center justify-between relative overflow-hidden">
+<div class="relative z-10">
+<p class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider mb-0.5">Amount Due</p>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-display text-display font-bold text-on-primary">$40.04</span>
+<span class="font-supporting text-supporting text-on-primary-container opacity-90">(incl. taxes &amp; delivery)</span>
+</div>
+</div>
+<div class="relative z-10 w-12 h-12 rounded-full bg-surface-secondary-dark flex items-center justify-center shadow-inner">
+<span class="material-symbols-outlined text-primary-brand-dark text-[26px]">receipt_long</span>
+</div>
+<!-- Decorative Ambient Rings -->
+<div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-primary/20 pointer-events-none"></div>
+</div>
+<!-- Hero Card Details -->
+<div class="p-space-md space-y-space-sm bg-surface-light">
+<div class="flex items-center justify-between text-text-primary-light">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-text-secondary-light text-[20px]">person_outline</span>
+<div><p class="font-product-title text-product-title text-text-primary-light leading-tight">3 artisanal items for Alex Rivera</p><p class="font-supporting text-supporting text-text-secondary-light">Hot Honey Cupped Pepperoni, San Marzano Margherita, Garlic Herb Dough Knots</p></div>
+</div>
+</div>
+<div class="bg-surface-secondary-light rounded-lg p-space-sm flex items-center gap-space-sm text-text-primary-light">
+<span class="material-symbols-outlined text-secondary text-[20px]">local_fire_department</span>
+<p class="font-body text-body text-text-primary-light">
+<span class="font-semibold text-secondary">Direct Kitchen Dispatch</span> • Est. 25–35 mins
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. Razorpay Official Verification Badge -->
+<section class="px-margin pt-space-md">
+<div class="bg-surface-secondary-light rounded-xl p-space-sm flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-8 h-8 rounded-lg bg-surface-light flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-primary-container text-[20px]">security</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-sm text-label-sm text-text-primary-light font-semibold uppercase tracking-wider truncate">Razorpay Verified Gateway</p>
+<p class="font-supporting text-supporting text-text-secondary-light truncate">256-bit SSL Encrypted &amp; Insured Session</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-success-light text-[22px] shrink-0" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</section>
+<!-- 3. Supported Payment Options -->
+<div class="px-margin pt-space-lg space-y-space-lg">
+<!-- Section A: UPI / Instant Pay (Recommended) -->
+<section class="space-y-space-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-section-heading text-section-heading text-text-primary-light flex items-center gap-space-xs">
+<span>UPI / Instant Pay</span>
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant px-space-xs py-0.5 rounded-full font-label-sm text-label-sm tracking-wide uppercase">Fastest</span>
+</h2>
+<span class="font-supporting text-supporting text-success-light font-semibold">Zero Surcharges</span>
+</div>
+<!-- Quick UPI Apps Mosaic -->
+<div class="grid grid-cols-3 gap-space-sm">
+<!-- Google Pay Option -->
+<button class="payment-method-card bg-surface-light p-space-sm rounded-xl flex flex-col items-center justify-center gap-space-xs shadow-sm active:scale-95 transition-all text-center" onclick="selectPayment('upi-gpay', this)" type="button">
+<div class="w-10 h-10 rounded-full bg-surface-secondary-light flex items-center justify-center">
+<span class="material-symbols-outlined text-text-primary-light text-[22px]">account_balance_wallet</span>
+</div>
+<span class="font-button text-button text-text-primary-light text-[13px]">Google Pay</span>
+</button>
+<!-- PhonePe Option -->
+<button class="payment-method-card bg-surface-light p-space-sm rounded-xl flex flex-col items-center justify-center gap-space-xs shadow-sm active:scale-95 transition-all text-center" onclick="selectPayment('upi-phonepe', this)" type="button">
+<div class="w-10 h-10 rounded-full bg-surface-secondary-light flex items-center justify-center">
+<span class="material-symbols-outlined text-text-primary-light text-[22px]">payments</span>
+</div>
+<span class="font-button text-button text-text-primary-light text-[13px]">PhonePe</span>
+</button>
+<!-- Paytm Option -->
+<button class="payment-method-card bg-surface-light p-space-sm rounded-xl flex flex-col items-center justify-center gap-space-xs shadow-sm active:scale-95 transition-all text-center" onclick="selectPayment('upi-paytm', this)" type="button">
+<div class="w-10 h-10 rounded-full bg-surface-secondary-light flex items-center justify-center">
+<span class="material-symbols-outlined text-text-primary-light text-[22px]">contactless</span>
+</div>
+<span class="font-button text-button text-text-primary-light text-[13px]">Paytm UPI</span>
+</button>
+</div>
+<!-- Saved Custom UPI ID Selected by default -->
+<div class="payment-method-card bg-surface-light p-space-md rounded-xl shadow-sm cursor-pointer transition-all active:scale-[0.99] flex items-center justify-between" id="card-upi-saved" onclick="selectPayment('upi-saved', this)">
+<div class="flex items-center gap-space-md">
+<div class="w-5 h-5 rounded-full bg-primary-container flex items-center justify-center text-on-primary selection-pip">
+<span class="w-2 h-2 rounded-full bg-surface-light"></span>
+</div>
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-product-title text-product-title text-text-primary-light">alex@okaxis</span>
+<span class="material-symbols-outlined text-success-light text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<p class="font-supporting text-supporting text-text-secondary-light">Axis Bank Instant Node • Ready</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary-light text-[20px]">bolt</span>
+</div>
+</section>
+<!-- Section B: Credit & Debit Cards (Saved in Razorpay Vault) -->
+<section class="space-y-space-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-section-heading text-section-heading text-text-primary-light">Cards in Razorpay Vault</h2>
+<span class="font-supporting text-supporting text-text-secondary-light flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock</span> PCI-DSS
+        </span>
+</div>
+<!-- Saved Card Card -->
+<div class="payment-method-card bg-surface-light p-space-md rounded-xl shadow-sm transition-all space-y-space-md cursor-pointer" id="card-saved-visa" onclick="selectPayment('card-saved', this)">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-5 h-5 rounded-full bg-surface-secondary-light flex items-center justify-center text-text-primary-light selection-pip">
+<span class="w-2 h-2 rounded-full bg-transparent"></span>
+</div>
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-product-title text-product-title text-text-primary-light">HDFC Bank Visa</span>
+<span class="bg-surface-secondary-light px-2 py-0.5 rounded-full font-label-sm text-label-sm text-text-secondary-light">•• 4829</span>
+</div>
+<p class="font-supporting text-supporting text-text-secondary-light">Expires 08/27 • Alex Rivera</p>
+</div>
+</div>
+<div class="w-10 h-7 rounded bg-surface-container-high flex items-center justify-center font-bold text-[12px] text-text-primary-light tracking-widest uppercase">
+            VISA
+          </div>
+</div>
+<!-- CVV Input Box (Nested inside selected card) -->
+<div class="pt-space-xs flex items-center gap-space-md">
+<div class="flex-1 bg-surface-secondary-light rounded-lg px-space-md py-2 flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="font-supporting text-supporting text-text-secondary-light">CVV</span>
+<input class="w-14 bg-transparent font-product-title text-product-title text-text-primary-light focus:outline-none tracking-widest" id="cvv-input" maxlength="4" placeholder="•••" type="password">
+</div>
+<button class="text-text-secondary-light hover:text-text-primary-light" onclick="event.stopPropagation(); toggleCvv()" type="button">
+<span class="material-symbols-outlined text-[18px]" id="cvv-eye-icon">visibility_off</span>
+</button>
+</div>
+<span class="font-supporting text-supporting text-text-secondary-light shrink-0">3 digits behind card</span>
+</div>
+</div>
+<!-- Add New Card Button -->
+<button class="w-full py-space-sm px-space-md rounded-xl bg-surface-secondary-light text-text-primary-light font-button text-button flex items-center justify-center gap-space-xs hover:bg-surface-container transition-all active:scale-[0.99]" type="button">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>+ Add New Debit / Credit Card</span>
+</button>
+</section>
+<!-- Section C: Net Banking -->
+<section class="space-y-space-sm">
+<h2 class="font-section-heading text-section-heading text-text-primary-light">Net Banking</h2>
+<!-- Bank Badges Grid -->
+<div class="grid grid-cols-4 gap-space-xs">
+<button class="payment-method-card bg-surface-light p-space-sm rounded-lg flex flex-col items-center justify-center gap-1 shadow-sm active:scale-95 transition-all" onclick="selectPayment('net-hdfc', this)" type="button">
+<span class="material-symbols-outlined text-primary-container text-[20px]">account_balance</span>
+<span class="font-button text-button text-[12px] text-text-primary-light truncate w-full text-center">HDFC</span>
+</button>
+<button class="payment-method-card bg-surface-light p-space-sm rounded-lg flex flex-col items-center justify-center gap-1 shadow-sm active:scale-95 transition-all" onclick="selectPayment('net-icici', this)" type="button">
+<span class="material-symbols-outlined text-primary-container text-[20px]">account_balance</span>
+<span class="font-button text-button text-[12px] text-text-primary-light truncate w-full text-center">ICICI</span>
+</button>
+<button class="payment-method-card bg-surface-light p-space-sm rounded-lg flex flex-col items-center justify-center gap-1 shadow-sm active:scale-95 transition-all" onclick="selectPayment('net-sbi', this)" type="button">
+<span class="material-symbols-outlined text-primary-container text-[20px]">account_balance</span>
+<span class="font-button text-button text-[12px] text-text-primary-light truncate w-full text-center">SBI</span>
+</button>
+<button class="payment-method-card bg-surface-light p-space-sm rounded-lg flex flex-col items-center justify-center gap-1 shadow-sm active:scale-95 transition-all" onclick="selectPayment('net-axis', this)" type="button">
+<span class="material-symbols-outlined text-primary-container text-[20px]">account_balance</span>
+<span class="font-button text-button text-[12px] text-text-primary-light truncate w-full text-center">Axis</span>
+</button>
+</div>
+<!-- View All 50+ Banks Dropdown Button -->
+<button class="w-full bg-surface-light p-space-sm px-space-md rounded-xl flex items-center justify-between shadow-sm active:scale-[0.99] transition-all" type="button">
+<span class="font-body text-body text-text-primary-light">View All 50+ Supported Banks</span>
+<span class="material-symbols-outlined text-text-secondary-light text-[20px]">expand_more</span>
+</button>
+</section>
+<!-- Section D: Pay on Delivery (Contactless) -->
+<section class="space-y-space-sm">
+<h2 class="font-section-heading text-section-heading text-text-primary-light">Doorstep Settlement</h2>
+<div class="payment-method-card bg-surface-light p-space-md rounded-xl shadow-sm cursor-pointer transition-all space-y-space-xs" id="card-cod" onclick="selectPayment('cod', this)">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-5 h-5 rounded-full bg-surface-secondary-light flex items-center justify-center text-text-primary-light selection-pip">
+<span class="w-2 h-2 rounded-full bg-transparent"></span>
+</div>
+<div>
+<p class="font-product-title text-product-title text-text-primary-light">Pay on Delivery (Contactless)</p>
+<p class="font-supporting text-supporting text-text-secondary-light">Cash or instant QR scan at doorstep</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary text-[22px]">qr_code_scanner</span>
+</div>
+<p class="font-supporting text-supporting text-text-secondary-light pl-9">Courier carries an encrypted UPI QR code upon thermal box handover.</p>
+</div>
+</section>
+<!-- 4. Security & Assurance Note with Pizzabi 100% Crispy Crust Guarantee -->
+<section class="bg-surface-secondary-light rounded-xl p-space-md space-y-space-xs shadow-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-success-light/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-success-light text-[20px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<p class="font-section-heading text-section-heading text-[16px] text-text-primary-light">Crispy Crust Guarantee</p>
+</div>
+<p class="font-body text-body text-text-secondary-light leading-relaxed">
+        Your transaction is processed over a certified PCI-DSS compliant Razorpay channel. If your artisanal pizza arrives lukewarm or under-crisped, our kitchen issues an immediate instant refund to your source payment method.
+      </p>
+</section>
+</div>
+<!-- 5. Sticky Bottom Bar with Terracotta Pill Button -->
+<div class="fixed bottom-0 left-0 right-0 z-40 bg-surface-light/95 backdrop-blur-md px-margin py-space-md shadow-[0_-8px_24px_-4px_rgba(48,37,31,0.08)] flex items-center justify-between gap-space-md">
+<div class="shrink-0">
+<span class="font-supporting text-supporting text-text-secondary-light uppercase tracking-wider block">Payable Total</span>
+<span class="font-price text-price text-text-primary-light">$40.04</span>
+</div>
+<button class="flex-1 bg-secondary text-on-secondary font-button text-button py-3.5 px-space-lg rounded-full flex items-center justify-center gap-space-xs shadow-md active:scale-95 transition-all" id="pay-button" onclick="handlePayAction()" type="button">
+<span id="pay-btn-label">Pay $40.04 Securely</span>
+<span class="material-symbols-outlined text-[18px]">lock</span>
+</button>
+</div>
+</div>
+<script>
+  let activePaymentId = 'upi-saved';
+
+  function selectPayment(id, elem) {
+    activePaymentId = id;
+    
+    // Reset all selection cards
+    document.querySelectorAll('.payment-method-card').forEach(card => {
+      const pip = card.querySelector('.selection-pip');
+      if (pip) {
+        pip.classList.remove('bg-primary-container');
+        pip.classList.add('bg-surface-secondary-light');
+        const innerDot = pip.querySelector('span');
+        if (innerDot) {
+          innerDot.classList.remove('bg-surface-light');
+          innerDot.classList.add('bg-transparent');
+        }
+      }
+      card.classList.remove('bg-surface-container-low');
+    });
+
+    // Mark current selected
+    if (elem) {
+      elem.classList.add('bg-surface-container-low');
+      const pip = elem.querySelector('.selection-pip');
+      if (pip) {
+        pip.classList.remove('bg-surface-secondary-light');
+        pip.classList.add('bg-primary-container');
+        const innerDot = pip.querySelector('span');
+        if (innerDot) {
+          innerDot.classList.remove('bg-transparent');
+          innerDot.classList.add('bg-surface-light');
+        }
+      }
+    }
+
+    // Update bottom CTA text if COD
+    const btnLabel = document.getElementById('pay-btn-label');
+    if (id === 'cod') {
+      btnLabel.textContent = 'Confirm Order ($40.04 on Delivery)';
+    } else {
+      btnLabel.textContent = 'Pay $40.04 Securely';
+    }
+  }
+
+  function toggleCvv() {
+    const input = document.getElementById('cvv-input');
+    const eye = document.getElementById('cvv-eye-icon');
+    if (input.type === 'password') {
+      input.type = 'text';
+      eye.textContent = 'visibility';
+    } else {
+      input.type = 'password';
+      eye.textContent = 'visibility_off';
+    }
+  }
+
+  function handlePayAction() {
+    const btn = document.getElementById('pay-button');
+    const originalContent = btn.innerHTML;
+    
+    btn.disabled = true;
+    btn.innerHTML = `<span class="material-symbols-outlined animate-spin text-[20px]">progress_activity</span><span>Authorizing Razorpay...</span>`;
+    
+    setTimeout(() => {
+      btn.innerHTML = `<span class="material-symbols-outlined text-[20px]">check_circle</span><span>Payment Authenticated!</span>`;
+      btn.classList.remove('bg-secondary');
+      btn.classList.add('bg-success-light');
+    }, 1400);
+  }
+</script></main>
+
+</body></html>
+
+<!-- Pizzabi - Payment Success -->
+<!DOCTYPE html><html class="h-full" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_blank" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base { html, body { width: 100%; margin: 0; padding: 0; } body { overscroll-behavior-y: none; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } } ::-webkit-scrollbar { display: none; } * { -ms-overflow-style: none; scrollbar-width: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-error": "#ffffff", "text-primary-light": "#30251F", "primary-cta-dark": "#D47656", "surface-dim": "#e3d8cc", "on-primary-container": "#8ea497", "on-secondary-fixed-variant": "#81290f", "on-error-container": "#93000a", "success-light": "#52734F", "on-primary-fixed-variant": "#374b41", "error-container": "#ffdad6", "on-tertiary-fixed": "#271900", "text-primary-dark": "#F4F0E7", "on-tertiary-fixed-variant": "#5d4202", "tertiary-fixed": "#ffdea5", "background-light": "#F7F3EA", "on-secondary": "#ffffff", "surface-container-low": "#fdf2e5", "background": "#fff8f3", "on-tertiary-container": "#be9954", "primary-fixed-dim": "#b5ccbe", "surface-tint": "#4e6358", "on-surface": "#201b13", "accent-dark": "#D6B875", "outline-variant": "#c2c8c3", "inverse-surface": "#352f27", "surface-container-highest": "#ece1d4", "surface-container": "#f8ece0", "primary-fixed": "#d1e8d9", "background-dark": "#141B17", "secondary-fixed": "#ffdbd1", "error": "#ba1a1a", "on-tertiary": "#ffffff", "primary-brand-dark": "#A8B99E", "on-primary": "#ffffff", "border-light": "#E7E0D4", "secondary-fixed-dim": "#ffb5a0", "surface-elevated-dark": "#2B382E", "secondary": "#a13f24", "surface-container-lowest": "#ffffff", "surface-light": "#FFFFFF", "surface-bright": "#fff8f3", "tertiary-fixed-dim": "#e9c178", "border-dark": "#38443A", "on-secondary-container": "#741f06", "surface": "#fff8f3", "text-secondary-dark": "#B8B5A9", "primary-container": "#263a30", "surface-dark": "#1D2721", "tertiary-container": "#483200", "outline": "#737874", "text-secondary-light": "#756D63", "on-surface-variant": "#424844", "tertiary": "#2d1e00", "surface-variant": "#ece1d4", "surface-secondary-dark": "#253128", "inverse-primary": "#b5ccbe", "secondary-container": "#ff8665", "on-primary-fixed": "#0b1f16", "on-background": "#201b13", "inverse-on-surface": "faefe2", "surface-secondary-light": "#F0ECE2", "surface-container-high": "#f2e6da", "success-dark": "#91B18A", "on-secondary-fixed": "#3b0900", "primary": "#11241b" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xs": "0.25rem", "gutter": "1rem", "margin-desktop": "2.5rem", "space-md": "0.875rem", "space-lg": "1.25rem", "gutter-desktop": "1.5rem", "margin-tablet": "1.5rem", "margin": "1rem", "space-sm": "0.5rem", "space-xl": "2rem" }, fontFamily: { "section-heading": ["Plus Jakarta Sans"], "button": ["Plus Jakarta Sans"], "supporting": ["Plus Jakarta Sans"], "screen-heading": ["Plus Jakarta Sans"], "display": ["Plus Jakarta Sans"], "price": ["Plus Jakarta Sans"], "body": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "product-title": ["Plus Jakarta Sans"] }, fontSize: { "section-heading": ["19px", { lineHeight: "24px", fontWeight: "600" }], "button": ["15px", { lineHeight: "20px", fontWeight: "600" }], "supporting": ["13px", { lineHeight: "18px", fontWeight: "400" }], "screen-heading": ["24px", { lineHeight: "30px", letterSpacing: "-0.01em", fontWeight: "700" }], "display": ["30px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "700" }], "price": ["22px", { lineHeight: "26px", letterSpacing: "-0.01em", fontWeight: "700" }], "body": ["14px", { lineHeight: "20px", fontWeight: "400" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "600" }], "product-title": ["17px", { lineHeight: "22px", fontWeight: "600" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background-light text-text-primary-light min-h-screen flex flex-col antialiased selection:bg-secondary/20"><main class="flex-1 flex flex-col relative w-full pt-safe pb-safe bg-background-light"><div class="flex flex-col w-full px-margin pb-space-xl">
+<!-- Celebratory Success Seal & Atmospheric Radiance -->
+<div class="relative flex flex-col items-center justify-center pt-space-md pb-space-lg text-center overflow-hidden">
+<!-- Pulsing ambient glow rings behind the seal -->
+<div class="absolute -top-6 w-56 h-56 rounded-full bg-success-light/10 blur-2xl pointer-events-none"></div>
+<div class="absolute -top-2 w-40 h-40 rounded-full bg-accent-dark/15 blur-xl pointer-events-none"></div>
+<div class="relative flex items-center justify-center w-24 h-24 mb-space-md">
+<!-- Radiating concentric rings -->
+<div class="absolute inset-0 rounded-full bg-success-light/15 animate-ping opacity-75 duration-1000"></div>
+<div class="absolute -inset-2 rounded-full bg-surface-secondary-light"></div>
+<div class="absolute inset-0 rounded-full bg-primary-container shadow-md flex items-center justify-center"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDhSCvRV3K8p2zAxrWdJyYZcImODKRtWlMMCzm61CWFpQTg5a3Q_EmKZBNIQrGpxzfSeYrPuFyfLx7eNwjVrBQ8VHf1hddHvk4OzTAhZsazdOfQKtA7oxWk6sojYwrByrNYKaBwDEdrbZj2nXXUptkoAMglrmSvt7WATfZmMpLxd5z9a4dEiN-Hlgw6QdEyBrlrpFv3aQS3T9CjL5aGlHscW3mmK1HZ_rA0nNHpoeud" alt="Pizzabi Artisanal Brand Mark" class="w-16 h-16 object-contain rounded-full"><span class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-success-light text-on-primary flex items-center justify-center shadow-md"><span class="material-symbols-outlined text-[16px]">check</span></span></div>
+</div>
+<!-- Typography Header -->
+<div class="inline-flex items-center gap-1.5 px-space-md py-1 rounded-full bg-surface-secondary-light text-success-light mb-space-xs shadow-sm">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Payment Confirmed &amp; Secured</span>
+</div>
+<h1 class="font-screen-heading text-screen-heading text-text-primary-light mt-1">
+      Feast in Motion!
+    </h1>
+<p class="font-body text-body text-text-secondary-light max-w-xs mt-1.5 leading-relaxed">
+      Your artisanal feast is queued and our pizzaiolo is firing up <span class="font-semibold text-text-primary-light">Oven #02</span>.
+    </p>
+</div>
+<!-- Interactive Confetti Delight Generator Trigger (micro-interaction) -->
+<div class="relative pointer-events-none select-none" id="confetti-container"></div>
+<!-- Quick Kitchen Live Preview Card -->
+<div class="relative bg-surface-secondary-light rounded-xl p-space-md mb-space-md overflow-hidden shadow-sm">
+<div class="flex items-center justify-between mb-space-xs">
+<div class="flex items-center gap-2">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary"></span>
+</span>
+<span class="font-supporting text-supporting font-semibold uppercase tracking-wider text-secondary">
+          Kitchen Live Status
+        </span>
+</div>
+<span class="font-supporting text-supporting font-bold text-text-secondary-light bg-surface-light px-2.5 py-0.5 rounded-full">
+        Step 1 of 4
+      </span>
+</div>
+<div class="flex items-start gap-3 mt-2">
+<div class="w-10 h-10 rounded-lg bg-surface-light flex items-center justify-center text-primary-cta-dark shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[24px]">outdoor_grill</span>
+</div>
+<div class="min-w-0 flex-1">
+<h3 class="font-product-title text-product-title text-text-primary-light truncate">
+          Dough Stretched &amp; Topped
+        </h3>
+<p class="font-supporting text-supporting text-text-secondary-light mt-0.5">
+          Assigned to <span class="font-semibold text-text-primary-light">Elmwood Hearth #02</span> <span class="text-secondary font-bold">(850°F)</span>
+</p>
+</div>
+</div>
+<!-- Micro Step Progress Indicator -->
+<div class="grid grid-cols-4 gap-1.5 mt-space-md">
+<div class="h-1.5 rounded-full bg-secondary"></div>
+<div class="h-1.5 rounded-full bg-outline-variant/40"></div>
+<div class="h-1.5 rounded-full bg-outline-variant/40"></div>
+<div class="h-1.5 rounded-full bg-outline-variant/40"></div>
+</div>
+</div>
+<!-- Transaction Receipt Bento Box -->
+<div class="bg-surface-light rounded-xl p-space-md shadow-sm mb-space-md space-y-space-md">
+<!-- Reference & Amount Row -->
+<div class="flex items-center justify-between pb-space-sm border-b border-border-light/60">
+<div>
+<p class="font-supporting text-supporting text-text-secondary-light">Order Reference</p>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="font-section-heading text-section-heading text-text-primary-light">#PZB-89241</span>
+<button class="material-symbols-outlined text-text-secondary-light hover:text-text-primary-light text-[18px] transition-colors p-1" id="copy-ref-btn" onclick="navigator.clipboard.writeText('#PZB-89241'); this.innerText='done'; setTimeout(()=&gt;this.innerText='content_copy', 1500);" title="Copy Reference">content_copy</button>
+</div>
+</div>
+<div class="text-right">
+<p class="font-supporting text-supporting text-text-secondary-light">Amount Paid</p>
+<p class="font-price text-price text-text-primary-light mt-0.5">$40.04</p>
+</div>
+</div>
+<!-- Payment Gateway & Verification Pill -->
+<div class="flex items-center justify-between bg-surface-secondary-light/70 rounded-lg p-2.5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-success-light text-[20px]" style="font-variation-settings: 'FILL' 1;">format_image_left</span>
+<div class="flex flex-col">
+<span class="font-supporting text-supporting font-semibold text-text-primary-light">Razorpay UPI</span>
+<span class="font-label-sm text-label-sm text-text-secondary-light font-mono">pay_Nz82K194Lp</span>
+</div>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-light/15 text-success-light font-label-sm text-label-sm font-semibold">
+        Verified
+      </span>
+</div>
+<!-- ETA and Delivery Address Details -->
+<div class="grid grid-cols-1 gap-space-sm">
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-secondary-light flex items-center justify-center text-primary-cta-dark shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-sm text-label-sm text-text-secondary-light uppercase tracking-wider">Estimated Delivery</p>
+<p class="font-product-title text-product-title text-text-primary-light font-semibold">7:45 PM – 7:55 PM</p><p class="font-supporting text-supporting text-success-light font-medium mt-0.5">Estimated Arrival • 12 min hearth bake + 15 min thermal transit</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-secondary-light flex items-center justify-center text-primary-container shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-sm text-label-sm text-text-secondary-light uppercase tracking-wider">Delivery Destination</p>
+<p class="font-body text-body text-text-primary-light font-semibold truncate">Alex Rivera</p>
+<p class="font-supporting text-supporting text-text-secondary-light truncate">742 Evergreen Terr, Apt 4B</p>
+</div>
+</div>
+</div>
+<!-- Order Summary Mini-List (Artisanal Items) -->
+<div class="pt-space-xs">
+<p class="font-label-sm text-label-sm uppercase tracking-wider text-text-secondary-light mb-space-xs">
+        Bake Basket (3 Items)
+      </p>
+<div class="space-y-2"><div class="flex items-center justify-between text-body"><div class="flex items-center gap-2 min-w-0"><span class="w-6 h-6 rounded bg-surface-secondary-light font-button text-button flex items-center justify-center text-text-primary-light text-[12px] shrink-0">1x</span><span class="font-body text-body text-text-primary-light font-medium truncate">Hot Honey Cupped Pepperoni</span></div><span class="font-body text-body text-text-secondary-light font-medium shrink-0">$20.50</span></div><div class="flex items-center justify-between text-body"><div class="flex items-center gap-2 min-w-0"><span class="w-6 h-6 rounded bg-surface-secondary-light font-button text-button flex items-center justify-center text-text-primary-light text-[12px] shrink-0">1x</span><span class="font-body text-body text-text-primary-light font-medium truncate">San Marzano Classic Margherita</span></div><span class="font-body text-body text-text-secondary-light font-medium shrink-0">$16.50</span></div><div class="flex items-center justify-between text-body"><div class="flex items-center gap-2 min-w-0"><span class="w-6 h-6 rounded bg-surface-secondary-light font-button text-button flex items-center justify-center text-text-primary-light text-[12px] shrink-0">1x</span><span class="font-body text-body text-text-primary-light font-medium truncate">Garlic Herb Dough Knots</span></div><span class="font-body text-body text-text-secondary-light font-medium shrink-0">$8.50</span></div></div>
+</div>
+</div>
+<!-- Warm Woodfired Craft Teaser Card -->
+<div class="relative bg-surface-light rounded-xl overflow-hidden shadow-sm mb-space-lg flex items-center p-3 gap-3">
+<div class="w-16 h-16 rounded-lg overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Close up view of an authentic Neapolitan artisan pizza bubbling inside a wood-fired stone oven with warm glowing embers and charred crust, Mediterranean culinary photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDn4fLsvwZbXS3Wk2UcZp0W4nf7qn3__sbstzheUYIpF2LYVsnqeZFgSrtriIjx21nzD94Z9SwLpslhZmIl6foYJW_eplavvYWz3lsOsQLWehneYlZallX_Ey3nKCr7cyYkwNQ_jxToMItDUB2nTPKEe6ipLo7qbw6aPtGINfxISyJ42upzT4EwQ9pqm2pPmjOGgK8TfvAcJ_BmeZoErikxnPE3-LyFks1gPTFVk8M">
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center gap-1 text-accent-dark">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider">Hearth Guarantee</span>
+</div>
+<p class="font-supporting text-supporting text-text-secondary-light line-clamp-2 mt-0.5">
+        Handcrafted using 48-hour fermented sourdough and baked with organic white oak.
+      </p>
+</div>
+</div>
+<!-- Action CTAs -->
+<div class="flex flex-col gap-space-sm">
+<!-- Primary CTA: Track Live Order -->
+<a class="w-full flex items-center justify-center gap-2 py-3.5 px-space-lg rounded-full bg-secondary hover:bg-on-secondary-container text-on-secondary font-button text-button shadow-md transition-all active:scale-[0.98] h-14" href="#">
+<span>Track Live Order</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</a>
+<!-- Secondary CTA: Tax Invoice & Receipt -->
+<button class="w-full flex items-center justify-center gap-2 py-3 px-space-lg rounded-full bg-transparent hover:bg-surface-secondary-light text-primary-container font-button text-button transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+<span>Download Tax Invoice &amp; Receipt</span>
+</button>
+<!-- Subtle Tertiary Link -->
+<div class="text-center pt-space-xs">
+<a class="font-supporting text-supporting text-text-secondary-light hover:text-text-primary-light transition-colors underline decoration-border-light underline-offset-4" href="#">
+        Return to Home Menu
+      </a>
+</div>
+</div>
+</div>
+<script>
+  // Playful confetti delight on mount
+  (function burstConfetti() {
+    const container = document.getElementById('confetti-container');
+    if (!container) return;
+    const colors = ['#C65B3D', '#52734F', '#D6B875', '#263A30'];
+    for (let i = 0; i < 28; i++) {
+      const piece = document.createElement('div');
+      const size = Math.floor(Math.random() * 6) + 4;
+      const left = Math.random() * 100;
+      const animDelay = Math.random() * 0.4;
+      const animDuration = 1.2 + Math.random() * 1.0;
+      const color = colors[Math.floor(Math.random() * colors.length)];
+
+      piece.style.cssText = `
+        position: absolute;
+        top: -120px;
+        left: ${left}%;
+        width: ${size}px;
+        height: ${size * 1.4}px;
+        background-color: ${color};
+        opacity: 0.85;
+        border-radius: 2px;
+        transform: rotate(${Math.random() * 360}deg);
+        transition: transform ${animDuration}s cubic-bezier(.25,.8,.25,1), opacity ${animDuration}s ease;
+      `;
+      container.appendChild(piece);
+
+      setTimeout(() => {
+        piece.style.transform = `translateY(${140 + Math.random() * 80}px) rotate(${Math.random() * 720}deg)`;
+        piece.style.opacity = '0';
+      }, animDelay * 1000 + 50);
+
+      setTimeout(() => {
+        piece.remove();
+      }, (animDuration + animDelay + 0.2) * 1000);
+    }
+  })();
+</script></main>
+
+</body></html>
+
+<!-- Pizzabi - Cart Review -->
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { width: 100%; margin: 0; padding: 0; } body { overscroll-behavior-y: none; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } } ::-webkit-scrollbar { display: none; } * { -ms-overflow-style: none; scrollbar-width: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-error": "#ffffff", "text-primary-light": "#30251F", "primary-cta-dark": "#D47656", "surface-dim": "#e3d8cc", "on-primary-container": "#8ea497", "on-secondary-fixed-variant": "#81290f", "on-error-container": "#93000a", "success-light": "#52734F", "on-primary-fixed-variant": "#374b41", "error-container": "#ffdad6", "on-tertiary-fixed": "#271900", "text-primary-dark": "#F4F0E7", "on-tertiary-fixed-variant": "#5d4202", "tertiary-fixed": "#ffdea5", "background-light": "#F7F3EA", "on-secondary": "#ffffff", "surface-container-low": "#fdf2e5", "background": "#fff8f3", "on-tertiary-container": "#be9954", "primary-fixed-dim": "#b5ccbe", "surface-tint": "#4e6358", "on-surface": "#201b13", "accent-dark": "#D6B875", "outline-variant": "#c2c8c3", "inverse-surface": "#352f27", "surface-container-highest": "#ece1d4", "surface-container": "#f8ece0", "primary-fixed": "#d1e8d9", "background-dark": "#141B17", "secondary-fixed": "#ffdbd1", "error": "#ba1a1a", "on-tertiary": "#ffffff", "primary-brand-dark": "#A8B99E", "on-primary": "#ffffff", "border-light": "#E7E0D4", "secondary-fixed-dim": "#ffb5a0", "surface-elevated-dark": "#2B382E", "secondary": "#a13f24", "surface-container-lowest": "#ffffff", "surface-light": "#FFFFFF", "surface-bright": "#fff8f3", "tertiary-fixed-dim": "#e9c178", "border-dark": "#38443A", "on-secondary-container": "#741f06", "surface": "#fff8f3", "text-secondary-dark": "#B8B5A9", "primary-container": "#263a30", "surface-dark": "#1D2721", "tertiary-container": "#483200", "outline": "#737874", "text-secondary-light": "#756D63", "on-surface-variant": "#424844", "tertiary": "#2d1e00", "surface-variant": "#ece1d4", "surface-secondary-dark": "#253128", "inverse-primary": "#b5ccbe", "secondary-container": "#ff8665", "on-primary-fixed": "#0b1f16", "on-background": "#201b13", "inverse-on-surface": "#faefe2", "surface-secondary-light": "#F0ECE2", "surface-container-high": "#f2e6da", "success-dark": "#91B18A", "on-secondary-fixed": "#3b0900", "primary": "#11241b" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xs": "0.25rem", "gutter": "1rem", "margin-desktop": "2.5rem", "space-md": "0.875rem", "space-lg": "1.25rem", "gutter-desktop": "1.5rem", "margin-tablet": "1.5rem", "margin": "1rem", "space-sm": "0.5rem", "space-xl": "2rem" }, fontFamily: { "section-heading": ["Plus Jakarta Sans"], "button": ["Plus Jakarta Sans"], "supporting": ["Plus Jakarta Sans"], "screen-heading": ["Plus Jakarta Sans"], "display": ["Plus Jakarta Sans"], "price": ["Plus Jakarta Sans"], "body": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "product-title": ["Plus Jakarta Sans"] }, fontSize: { "section-heading": ["19px", { lineHeight: "24px", fontWeight: "600" }], "button": ["15px", { lineHeight: "20px", fontWeight: "600" }], "supporting": ["13px", { lineHeight: "18px", fontWeight: "400" }], "screen-heading": ["24px", { lineHeight: "30px", letterSpacing: "-0.01em", fontWeight: "700" }], "display": ["30px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "700" }], "price": ["22px", { lineHeight: "26px", letterSpacing: "-0.01em", fontWeight: "700" }], "body": ["14px", { lineHeight: "20px", fontWeight: "400" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "600" }], "product-title": ["17px", { lineHeight: "22px", fontWeight: "600" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background-light text-text-primary-light min-h-screen flex flex-col antialiased selection:bg-secondary/20"><header class="fixed top-0 w-full z-50 pt-safe bg-background-light/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(48,37,31,0.04)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Go back" class="w-11 h-11 flex items-center justify-center rounded-full text-text-primary-light hover:bg-surface-secondary-light active:scale-95 transition-all" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[22px]">arrow_back</span></button><h1 class="font-screen-heading text-screen-heading tracking-tight text-text-primary-light truncate">Cart Review</h1></div><div class="flex items-center gap-space-sm"><button aria-label="Toggle appearance theme" class="w-11 h-11 flex items-center justify-center rounded-full text-text-primary-light hover:bg-surface-secondary-light active:scale-95 transition-all" onclick="document.documentElement.classList.toggle('dark')" type="button"><span class="material-symbols-outlined text-[20px]">routine</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe bg-background-light"><div class="flex flex-col w-full pb-28">
+<!-- Checkout Steps Indicator -->
+<section class="px-margin pt-space-md pb-space-sm">
+<div class="bg-surface-secondary-light rounded-xl p-space-sm shadow-sm flex items-center justify-between">
+<!-- Step 1: Cart -->
+<div class="flex items-center gap-1.5 opacity-90">
+<span class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</span>
+<span class="font-button text-supporting text-primary-container tracking-wider uppercase font-semibold">1 Cart</span>
+</div>
+<div class="h-[2px] w-6 bg-border-light rounded-full"></div>
+<!-- Step 2: Overview (Active) -->
+<div class="flex items-center gap-1.5 relative py-0.5">
+<span class="w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center text-supporting font-button">2</span>
+<span class="font-button text-supporting text-secondary tracking-wider uppercase font-bold">Overview</span>
+<div class="absolute -bottom-1 left-0 right-0 h-[2.5px] bg-secondary rounded-full"></div>
+</div>
+<div class="h-[2px] w-6 bg-border-light rounded-full"></div>
+<!-- Step 3: Payment -->
+<div class="flex items-center gap-1.5 opacity-50">
+<span class="w-6 h-6 rounded-full bg-surface-dim text-text-secondary-light flex items-center justify-center text-supporting font-button">3</span>
+<span class="font-button text-supporting text-text-secondary-light tracking-wider uppercase">Payment</span>
+</div>
+</div>
+</section>
+<!-- Delivery Destination Card -->
+<section class="px-margin mt-space-sm">
+<div class="bg-surface-light rounded-xl p-space-md shadow-sm relative overflow-hidden">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center shrink-0 text-primary-container">
+<span class="material-symbols-outlined text-[22px]">two_wheeler</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<h2 class="font-product-title text-product-title text-text-primary-light">Delivering to Home</h2>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed px-2 py-0.5 rounded-full font-label-sm text-label-sm">25–35 min</span>
+</div>
+<p class="font-body text-body text-text-secondary-light mt-0.5 truncate">Alex Rivera • 742 Evergreen Terr, Apt 4B</p>
+</div>
+</div>
+<button class="shrink-0 font-button text-supporting text-secondary hover:text-on-secondary-container transition-colors py-1" type="button">
+          Change Address
+        </button>
+</div>
+<div class="mt-space-sm pt-space-sm bg-surface-secondary-light/70 rounded-lg p-2.5 flex items-start gap-2">
+<span class="material-symbols-outlined text-text-secondary-light text-[18px] shrink-0 mt-0.5">doorbell</span>
+<p class="font-supporting text-supporting text-text-secondary-light italic">
+          “Leave at front door. Baby sleeping.”
+        </p>
+</div>
+</div>
+</section>
+<!-- Order Items Section -->
+<section class="px-margin mt-space-md">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-2">
+<h3 class="font-section-heading text-section-heading text-primary-container">Order Basket</h3>
+<span class="bg-surface-secondary-light text-primary-container font-label-sm text-label-sm px-2 py-0.5 rounded-full">3 Items</span>
+</div>
+<button class="font-button text-supporting text-secondary" type="button">Add more</button>
+</div>
+<div class="space-y-space-sm">
+<!-- Item 1 -->
+<div class="bg-surface-light rounded-xl p-space-md shadow-sm flex gap-space-md items-center">
+<img class="w-20 h-20 rounded-lg object-cover shrink-0 bg-surface-container" data-alt="Artisanal hot honey cupped pepperoni wood fired pizza on rustic wooden peel, bubbly blistered crust, glossy honey drizzle, fresh fior di latte cheese and basil, warm dramatic culinary ambient lighting, top-down angled close-up" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxS_abRovRWGFAkQ5C5V4v9kk0SkbCDxkX8qmhWC4qRUdvVn2k6S5QBDEJcP3A6cZF6TxRpeH-sgIUZwU2kexbzIs24OunmUc2P2nM6fXZc6lnv4RFOTg9soDDSOTm2sgxaQtH9Y-uMZJnusRfl7ziSjEIuL4nmYMZkoSEaLdPhob84JHSjH0AFVDjAQk2aoHXbhbsrfBjHw9_jP9sCnTVkwQoTMw80conTo0d9Lk"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-1">
+<h4 class="font-product-title text-product-title text-text-primary-light truncate">Hot Honey Pepperoni</h4>
+<span class="font-price text-product-title text-text-primary-light shrink-0">$20.50</span>
+</div>
+<p class="font-supporting text-supporting text-text-secondary-light mt-0.5 line-clamp-1">12" Medium, Charred Sourdough Crust, Fior di latte</p>
+<div class="flex items-center justify-between mt-2">
+<div class="flex items-center bg-surface-secondary-light rounded-full px-2 py-0.5">
+<button aria-label="Decrease quantity" class="w-5 h-5 flex items-center justify-center text-text-secondary-light active:scale-90" type="button">
+<span class="material-symbols-outlined text-[14px]">remove</span>
+</button>
+<span class="font-button text-supporting text-text-primary-light px-2">1</span>
+<button aria-label="Increase quantity" class="w-5 h-5 flex items-center justify-center text-text-secondary-light active:scale-90" type="button">
+<span class="material-symbols-outlined text-[14px]">add</span>
+</button>
+</div>
+<button class="font-button text-supporting text-secondary flex items-center gap-0.5 hover:underline" type="button">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+              Customize
+            </button>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="bg-surface-light rounded-xl p-space-md shadow-sm flex gap-space-md items-center">
+<img class="w-20 h-20 rounded-lg object-cover shrink-0 bg-surface-container" data-alt="Authentic Neapolitan Margherita pizza with San Marzano tomato sauce, molten buffalo mozzarella pools, charred sourdough bubbles, fresh green basil leaves, rustic warm ivory and terracotta aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBb_b9WC7RFwlDfR_vIy95QVfkFmGkRSybUo1vdyLU6W2c62K-1wppiDPS4vDVmAGZXSG9nh9I17Q4SEvJSH7WsGMXXffcqYR5Be5NhoG1NrVq7l8Jy_6lHtk1v3L_THl6zujiCd9QQDoWfbLIjEiZUIqjxSLVRrJyeT1yL-ijaqZ6qWtL5O0qSKQa1SnpaDG49V4XLOAV331oW2Lo3sGfWjslRVG3aYrDN1wJF-mw"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-1">
+<h4 class="font-product-title text-product-title text-text-primary-light truncate">Classic Margherita</h4>
+<span class="font-price text-product-title text-text-primary-light shrink-0">$16.50</span>
+</div>
+<p class="font-supporting text-supporting text-text-secondary-light mt-0.5 line-clamp-1">12" Medium, Buffalo Mozzarella, Fresh Basil</p>
+<div class="flex items-center justify-between mt-2">
+<div class="flex items-center bg-surface-secondary-light rounded-full px-2 py-0.5">
+<button aria-label="Decrease quantity" class="w-5 h-5 flex items-center justify-center text-text-secondary-light active:scale-90" type="button">
+<span class="material-symbols-outlined text-[14px]">remove</span>
+</button>
+<span class="font-button text-supporting text-text-primary-light px-2">1</span>
+<button aria-label="Increase quantity" class="w-5 h-5 flex items-center justify-center text-text-secondary-light active:scale-90" type="button">
+<span class="material-symbols-outlined text-[14px]">add</span>
+</button>
+</div>
+<button class="font-button text-supporting text-secondary flex items-center gap-0.5 hover:underline" type="button">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+              Customize
+            </button>
+</div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="bg-surface-light rounded-xl p-space-md shadow-sm flex gap-space-md items-center">
+<img class="w-20 h-20 rounded-lg object-cover shrink-0 bg-surface-container" data-alt="Golden brown garlic herb dough knots tied in warm bundles garnished with chopped parsley, roasted garlic butter glaze, small ceramic dipping bowl of rich red marinara sauce beside them, artisanal rustic presentation" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUD9UFHx5ZXGBdM_MNwujVDQhCqaQ5_9dIQjfLZoZ0tlDJs_0uPqqlcrjC6lpRSq78Cl0yWFzSuEyugstu1VCEQVNyfk-wMVeAdfoux7bjK90GWHBUNeDneE-Svg_Ee83F_UctA1MKaW5m7_EYIPYt6BTAid7dGS7MC9nG3N822yNeitE8Ew0c4Z1u4FBVNpW3ZD7VRvdr8qzJeyZemVMVzxesF3_E8RMxy0cTdiY"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-1">
+<h4 class="font-product-title text-product-title text-text-primary-light truncate">Garlic Herb Dough Knots</h4>
+<span class="font-price text-product-title text-text-primary-light shrink-0">$8.50</span>
+</div>
+<p class="font-supporting text-supporting text-text-secondary-light mt-0.5 line-clamp-1">6 pcs, Warm Marinara Dip, Extra Garlic</p>
+<div class="flex items-center justify-between mt-2">
+<div class="flex items-center bg-surface-secondary-light rounded-full px-2 py-0.5">
+<button aria-label="Decrease quantity" class="w-5 h-5 flex items-center justify-center text-text-secondary-light active:scale-90" type="button">
+<span class="material-symbols-outlined text-[14px]">remove</span>
+</button>
+<span class="font-button text-supporting text-text-primary-light px-2">1</span>
+<button aria-label="Increase quantity" class="w-5 h-5 flex items-center justify-center text-text-secondary-light active:scale-90" type="button">
+<span class="material-symbols-outlined text-[14px]">add</span>
+</button>
+</div>
+<button class="font-button text-supporting text-secondary flex items-center gap-0.5 hover:underline" type="button">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+              Customize
+            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Chef's Note Card -->
+<section class="px-margin mt-space-sm">
+<div class="bg-surface-light rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-full bg-surface-secondary-light flex items-center justify-center shrink-0 text-primary-container">
+<span class="material-symbols-outlined text-[20px]">restaurant</span>
+</div>
+<div class="min-w-0">
+<span class="font-label-sm text-label-sm text-text-secondary-light uppercase tracking-wider block">Chef's Instructions</span>
+<p class="font-body text-body text-text-primary-light italic truncate">“Well done crust on pepperoni, eco cutlery requested”</p>
+</div>
+</div>
+<button aria-label="Edit instructions" class="w-8 h-8 rounded-full flex items-center justify-center text-text-secondary-light hover:bg-surface-secondary-light transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+</section>
+<!-- Promo Code Card -->
+<section class="px-margin mt-space-sm">
+<div class="bg-primary-fixed/30 rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-full bg-success-light text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">local_offer</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-button text-supporting font-bold text-success-light tracking-wide">PIZZABI20 Applied</span>
+<span class="bg-success-light/10 text-success-light font-label-sm text-label-sm px-1.5 py-0.2 rounded">-20%</span>
+</div>
+<p class="font-supporting text-supporting text-text-secondary-light">You saved $9.10 on artisanal pies</p>
+</div>
+</div>
+<button class="font-button text-supporting text-error hover:opacity-80 transition-opacity px-2 py-1" type="button">
+        Remove
+      </button>
+</div>
+</section>
+<!-- Bill Summary Card -->
+<section class="px-margin mt-space-sm">
+<div class="bg-surface-light rounded-xl p-space-md shadow-sm space-y-space-sm">
+<h3 class="font-section-heading text-section-heading text-primary-container pb-1">Payment Breakdown</h3>
+<div class="flex items-center justify-between">
+<span class="font-body text-body text-text-secondary-light">Item Subtotal</span>
+<span class="font-body text-body text-text-primary-light font-medium">$45.50</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="font-body text-body text-success-light font-medium">Promo Discount (PIZZABI20)</span>
+<span class="material-symbols-outlined text-success-light text-[15px]">verified</span>
+</div>
+<span class="font-body text-body text-success-light font-semibold">-$9.10</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1">
+<span class="font-body text-body text-text-secondary-light">Wood-Fired Delivery Fee</span>
+<span class="text-text-secondary-light line-through font-supporting text-supporting">$2.49</span>
+</div>
+<span class="font-supporting text-supporting text-success-light font-bold uppercase tracking-wider bg-primary-fixed/40 px-2 py-0.5 rounded-full">Free</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-body text-body text-text-secondary-light">Estimated Taxes &amp; Kitchen Fee</span>
+<span class="font-body text-body text-text-primary-light font-medium">$3.64</span>
+</div>
+<div class="pt-space-sm mt-space-sm bg-surface-secondary-light/40 -mx-space-md px-space-md py-3 flex items-center justify-between rounded-lg">
+<div>
+<span class="font-button text-supporting text-text-secondary-light uppercase tracking-wider block">Total Payable</span>
+<span class="font-label-sm text-label-sm text-success-light font-medium">Inclusive of all local kitchen dues</span>
+</div>
+<span class="font-price text-price text-text-primary-light font-bold">$40.04</span>
+</div>
+</div>
+</section>
+<!-- Security & Trust Note -->
+<section class="px-margin mt-space-md mb-2 text-center">
+<div class="flex items-center justify-center gap-2 text-text-secondary-light">
+<span class="material-symbols-outlined text-success-light text-[18px]">verified_user</span>
+<p class="font-supporting text-supporting">
+        100% Artisanal Crust Guarantee • Powered by Razorpay Secure
+      </p>
+</div>
+</section>
+<!-- Sticky Bottom Checkout Bar -->
+<div class="fixed bottom-0 left-0 right-0 z-40 bg-surface-light/95 backdrop-blur-md shadow-[0_-8px_24px_-4px_rgba(48,37,31,0.08)] pb-safe">
+<div class="px-margin py-3 flex items-center justify-between gap-space-md max-w-[1200px] mx-auto">
+<div>
+<span class="font-label-sm text-label-sm text-text-secondary-light block uppercase tracking-wider">Total to Pay</span>
+<div class="flex items-baseline gap-1.5">
+<span class="font-price text-price text-text-primary-light font-bold">$40.04</span>
+<span class="font-label-sm text-label-sm text-success-light font-semibold bg-primary-fixed/40 px-1.5 py-0.2 rounded">Saved $11.59</span>
+</div>
+</div>
+<button class="bg-secondary hover:bg-on-secondary-container active:scale-95 text-on-secondary rounded-full px-5 py-3.5 font-button text-button flex items-center gap-2 shadow-md transition-all shrink-0" type="button">
+<span>Continue to Payment</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div></main></body></html>
+
+<!-- Pizzabi - Delivery Radius Alert -->
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { width: 100%; margin: 0; padding: 0; } body { overscroll-behavior-y: none; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } } ::-webkit-scrollbar { display: none; } * { -ms-overflow-style: none; scrollbar-width: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-error": "#ffffff", "text-primary-light": "#30251F", "primary-cta-dark": "#D47656", "surface-dim": "#e3d8cc", "on-primary-container": "#8ea497", "on-secondary-fixed-variant": "#81290f", "on-error-container": "#93000a", "success-light": "#52734F", "on-primary-fixed-variant": "#374b41", "error-container": "#ffdad6", "on-tertiary-fixed": "#271900", "text-primary-dark": "#F4F0E7", "on-tertiary-fixed-variant": "#5d4202", "tertiary-fixed": "#ffdea5", "background-light": "#F7F3EA", "on-secondary": "#ffffff", "surface-container-low": "#fdf2e5", "background": "#fff8f3", "on-tertiary-container": "#be9954", "primary-fixed-dim": "#b5ccbe", "surface-tint": "#4e6358", "on-surface": "#201b13", "accent-dark": "#D6B875", "outline-variant": "#c2c8c3", "inverse-surface": "#352f27", "surface-container-highest": "#ece1d4", "surface-container": "#f8ece0", "primary-fixed": "#d1e8d9", "background-dark": "#141B17", "secondary-fixed": "#ffdbd1", "error": "#ba1a1a", "on-tertiary": "#ffffff", "primary-brand-dark": "#A8B99E", "on-primary": "#ffffff", "border-light": "#E7E0D4", "secondary-fixed-dim": "#ffb5a0", "surface-elevated-dark": "#2B382E", "secondary": "#a13f24", "surface-container-lowest": "#ffffff", "surface-light": "#FFFFFF", "surface-bright": "#fff8f3", "tertiary-fixed-dim": "#e9c178", "border-dark": "#38443A", "on-secondary-container": "#741f06", "surface": "#fff8f3", "text-secondary-dark": "#B8B5A9", "primary-container": "#263a30", "surface-dark": "#1D2721", "tertiary-container": "#483200", "outline": "#737874", "text-secondary-light": "#756D63", "on-surface-variant": "#424844", "tertiary": "#2d1e00", "surface-variant": "#ece1d4", "surface-secondary-dark": "#253128", "inverse-primary": "#b5ccbe", "secondary-container": "#ff8665", "on-primary-fixed": "#0b1f16", "on-background": "#201b13", "inverse-on-surface": "#faefe2", "surface-secondary-light": "#F0ECE2", "surface-container-high": "#f2e6da", "success-dark": "#91B18A", "on-secondary-fixed": "#3b0900", "primary": "#11241b" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xs": "0.25rem", "gutter": "1rem", "margin-desktop": "2.5rem", "space-md": "0.875rem", "space-lg": "1.25rem", "gutter-desktop": "1.5rem", "margin-tablet": "1.5rem", "margin": "1rem", "space-sm": "0.5rem", "space-xl": "2rem" }, fontFamily: { "section-heading": ["Plus Jakarta Sans"], "button": ["Plus Jakarta Sans"], "supporting": ["Plus Jakarta Sans"], "screen-heading": ["Plus Jakarta Sans"], "display": ["Plus Jakarta Sans"], "price": ["Plus Jakarta Sans"], "body": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "product-title": ["Plus Jakarta Sans"] }, fontSize: { "section-heading": ["19px", { lineHeight: "24px", fontWeight: "600" }], "button": ["15px", { lineHeight: "20px", fontWeight: "600" }], "supporting": ["13px", { lineHeight: "18px", fontWeight: "400" }], "screen-heading": ["24px", { lineHeight: "30px", letterSpacing: "-0.01em", fontWeight: "700" }], "display": ["30px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "700" }], "price": ["22px", { lineHeight: "26px", letterSpacing: "-0.01em", fontWeight: "700" }], "body": ["14px", { lineHeight: "20px", fontWeight: "400" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "600" }], "product-title": ["17px", { lineHeight: "22px", fontWeight: "600" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background-light text-text-primary-light min-h-screen flex flex-col antialiased selection:bg-secondary/20"><header class="fixed top-0 w-full z-50 pt-safe bg-background-light/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(48,37,31,0.04)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Go back" class="w-11 h-11 flex items-center justify-center rounded-full text-text-primary-light hover:bg-surface-secondary-light active:scale-95 transition-all" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[22px]">arrow_back</span></button><h1 class="font-screen-heading text-screen-heading tracking-tight text-text-primary-light truncate">Delivery Radius Alert</h1></div><div class="flex items-center gap-space-sm"><button aria-label="Toggle appearance theme" class="w-11 h-11 flex items-center justify-center rounded-full text-text-primary-light hover:bg-surface-secondary-light active:scale-95 transition-all" onclick="document.documentElement.classList.toggle('dark')" type="button"><span class="material-symbols-outlined text-[20px]">routine</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe bg-background-light"><div class="flex flex-col w-full px-margin pb-28 space-y-space-lg">
+<!-- Refined Thermal Warning Card -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-low shadow-sm">
+<div class="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-tertiary-fixed/30 blur-2xl pointer-events-none"></div>
+<div class="p-space-lg flex flex-col space-y-space-sm relative z-10">
+<div class="flex items-center space-x-space-sm">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed-dim/40 flex items-center justify-center text-on-tertiary-fixed shrink-0">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+<div class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Quality Promise</span>
+</div>
+</div>
+<div class="pt-1">
+<h2 class="font-section-heading text-section-heading text-text-primary-light">
+          850°F Thermal Integrity Limit
+        </h2>
+<p class="font-product-title text-product-title text-secondary mt-0.5">
+          Destination is outside our 8.0-mile Artisanal Delivery Radius
+        </p>
+</div>
+<p class="font-body text-body text-text-secondary-light leading-relaxed pt-1">
+        To guarantee that your blistered sourdough crust arrives crisp and hot straight from our oak-fired ovens, we strictly deliver within 8 miles of our Elmwood Market hearth. Your current destination is 11.4 miles away.
+      </p>
+<!-- Radius Distance Metric Indicator -->
+<div class="mt-space-sm p-space-sm rounded-lg bg-surface-light shadow-sm flex items-center justify-between">
+<div class="flex items-center space-x-space-xs">
+<span class="material-symbols-outlined text-[18px] text-text-secondary-light">radar</span>
+<span class="font-supporting text-supporting text-text-secondary-light">Hearth Perimeter</span>
+</div>
+<div class="flex items-center space-x-1.5">
+<span class="font-label-sm text-label-sm text-success-light bg-surface-container-low px-2 py-0.5 rounded-full">Max 8.0 mi</span>
+<span class="font-label-sm text-label-sm text-secondary bg-error-container/50 px-2 py-0.5 rounded-full">Actual 11.4 mi</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Target Destination Details Card -->
+<div class="rounded-xl bg-surface-light p-space-md shadow-sm flex items-start justify-between space-x-space-sm">
+<div class="flex items-start space-x-space-sm min-w-0">
+<div class="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px] text-text-secondary-light">location_off</span>
+</div>
+<div class="min-w-0">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-secondary-light block">Attempted Delivery Address</span>
+<p class="font-product-title text-product-title text-text-primary-light truncate mt-0.5">
+          742 Evergreen Terr, Springfield Heights
+        </p>
+<span class="font-supporting text-supporting text-secondary font-medium">11.4 miles from Elmwood Market Hearth</span>
+</div>
+</div>
+<button aria-label="Edit destination address" class="shrink-0 p-2 rounded-full bg-surface-container-low text-text-primary-light active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+<!-- Alternative Resolution Options -->
+<div class="space-y-space-sm">
+<div class="flex items-center justify-between px-1">
+<h3 class="font-section-heading text-section-heading text-text-primary-light">Alternative Solutions</h3>
+<span class="font-supporting text-supporting text-text-secondary-light">Keep your fresh order</span>
+</div>
+<!-- Option A (Recommended): Curbside Pickup -->
+<div class="group relative rounded-xl bg-surface-light p-space-md shadow-sm active:scale-[0.99] transition-all cursor-pointer overflow-hidden" onclick="selectOption('curbside')">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-primary-container"></div>
+<div class="flex items-start justify-between gap-space-sm pl-2">
+<div class="space-y-1 min-w-0">
+<div class="flex items-center space-x-space-xs flex-wrap gap-y-1">
+<span class="font-label-sm text-label-sm uppercase px-2 py-0.5 rounded-full bg-primary-container text-on-primary">Recommended</span>
+<span class="font-label-sm text-label-sm font-semibold px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed">10% Off Pickup Order</span>
+</div>
+<h4 class="font-product-title text-product-title text-text-primary-light pt-1">
+            Switch to Curbside Pickup at Hearth #04
+          </h4>
+<p class="font-body text-body text-text-secondary-light">
+            Elmwood Market, 3.2 mi away • Ready in 20 mins
+          </p>
+<div class="flex items-center space-x-1 text-success-light pt-1">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span class="font-supporting text-supporting font-medium">Packed in vented thermal craft boxes</span>
+</div>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center shrink-0 text-text-primary-light group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">storefront</span>
+</div>
+</div>
+</div>
+<!-- Option B: Select Alternative Delivery Address -->
+<div class="group relative rounded-xl bg-surface-light p-space-md shadow-sm active:scale-[0.99] transition-all cursor-pointer" onclick="selectOption('address')">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="space-y-1 min-w-0">
+<span class="font-label-sm text-label-sm uppercase px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant">Eligible Locations</span>
+<h4 class="font-product-title text-product-title text-text-primary-light pt-1">
+            Select an Alternative Delivery Address
+          </h4>
+<p class="font-body text-body text-text-secondary-light">
+            Choose from your saved addresses within range (e.g. Studio, Office)
+          </p>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center shrink-0 text-text-primary-light group-hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[20px]">swap_horiz</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Retained Order Summary -->
+<div class="rounded-xl bg-surface-light p-space-md shadow-sm space-y-space-sm">
+<div class="flex items-center justify-between pb-2">
+<div class="flex items-center space-x-space-xs">
+<span class="material-symbols-outlined text-[20px] text-text-secondary-light">shopping_bag</span>
+<span class="font-product-title text-product-title text-text-primary-light">Retained Order Basket</span>
+</div>
+<span class="font-supporting text-supporting px-2 py-0.5 rounded-full bg-surface-container-low text-text-secondary-light">3 Items Reserved</span>
+</div>
+<!-- Basket Visual Preview Pills -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center space-x-space-xs truncate">
+<span class="material-symbols-outlined text-[18px] text-secondary">local_pizza</span>
+<span class="font-supporting text-supporting text-text-primary-light truncate">Castelvetrano Olive &amp; Fennel Sourdough Pie (x2), Bitter Greens Salad</span>
+</div>
+<span class="font-supporting text-supporting text-secondary font-semibold shrink-0 ml-2">Held for 14:59</span>
+</div>
+<!-- Line Breakdown -->
+<div class="pt-2 space-y-2">
+<div class="flex justify-between items-center font-body text-body text-text-secondary-light">
+<span>Items Subtotal</span>
+<span class="font-medium text-text-primary-light">$45.50</span>
+</div>
+<div class="flex justify-between items-center font-body text-body text-text-secondary-light">
+<span>Artisanal Packaging</span>
+<span class="font-medium text-text-primary-light">$1.50</span>
+</div>
+<div class="flex justify-between items-center font-body text-body text-text-secondary-light">
+<div class="flex items-center space-x-1.5">
+<span>Dedicated Courier</span>
+<span class="font-label-sm text-label-sm uppercase px-1.5 py-0.5 rounded bg-error-container text-on-error-container font-semibold">Out of Zone</span>
+</div>
+<div class="flex items-center space-x-2">
+<span class="line-through text-text-secondary-light/70 font-supporting text-supporting">$4.99</span>
+<span class="font-label-sm text-label-sm text-secondary font-bold tracking-wider">UNAVAILABLE</span>
+</div>
+</div>
+<div class="flex justify-between items-center font-body text-body text-text-secondary-light">
+<span>Estimated Local Tax</span>
+<span class="font-medium text-text-primary-light">$4.64</span>
+</div>
+<div class="pt-3 flex justify-between items-baseline">
+<div>
+<span class="font-product-title text-product-title text-text-primary-light block">Order Subtotal</span>
+<span class="font-supporting text-supporting text-text-secondary-light">Excludes unreachable transit</span>
+</div>
+<span class="font-price text-price text-text-primary-light">$51.64</span>
+</div>
+</div>
+</div>
+<!-- Warm Culinary Craft Assurance Note -->
+<div class="rounded-xl bg-surface-container-high/60 p-space-md flex items-center space-x-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-lowest flex items-center justify-center shrink-0 text-text-secondary-light">
+<span class="material-symbols-outlined text-[18px]">workspace_premium</span>
+</div>
+<p class="font-supporting text-supporting text-text-secondary-light leading-snug">
+      We bake small batches to order. Switching to curbside pickup holds your dough proofing slot and keeps dinner right on schedule.
+    </p>
+</div>
+</div>
+<!-- Sticky Bottom Bar -->
+<aside aria-label="Action bar" class="fixed bottom-0 left-0 right-0 z-40 bg-surface-light/95 backdrop-blur-md px-margin py-3 shadow-[0_-8px_24px_-4px_rgba(48,37,31,0.08)]">
+<div class="max-w-md mx-auto flex flex-col space-y-2">
+<!-- Prominent Pill Terracotta Action -->
+<button class="w-full py-3.5 px-space-md rounded-full bg-secondary-container text-on-secondary-container font-button text-button shadow-sm flex items-center justify-center space-x-2 active:scale-[0.98] transition-all hover:opacity-95" onclick="handleCurbsideTransition()" type="button">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+<span>Switch to Curbside Pickup (Ready in 20 min)</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<!-- Secondary Text Button -->
+<button class="w-full py-2 text-center font-button text-button text-text-secondary-light hover:text-text-primary-light active:opacity-75 transition-colors" onclick="handleChangeAddress()" type="button">
+      Change Delivery Address
+    </button>
+</div>
+</aside>
+<script>
+  function selectOption(type) {
+    if (type === 'curbside') {
+      handleCurbsideTransition();
+    } else {
+      handleChangeAddress();
+    }
+  }
+
+  function handleCurbsideTransition() {
+    const btn = event.currentTarget;
+    if (btn) {
+      btn.classList.add('opacity-80', 'scale-[0.98]');
+      setTimeout(() => btn.classList.remove('opacity-80', 'scale-[0.98]'), 200);
+    }
+  }
+
+  function handleChangeAddress() {
+    console.log('Open address selection sheet');
+  }
+</script></main></body></html>
+
+<!-- Pizzabi - Payment Status -->
+<!DOCTYPE html><html class="h-full" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_stack" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base { html, body { width: 100%; margin: 0; padding: 0; } body { overscroll-behavior-y: none; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } } ::-webkit-scrollbar { display: none; } * { -ms-overflow-style: none; scrollbar-width: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-error": "#ffffff", "text-primary-light": "#30251F", "primary-cta-dark": "#D47656", "surface-dim": "#e3d8cc", "on-primary-container": "#8ea497", "on-secondary-fixed-variant": "#81290f", "on-error-container": "#93000a", "success-light": "#52734F", "on-primary-fixed-variant": "#374b41", "error-container": "#ffdad6", "on-tertiary-fixed": "#271900", "text-primary-dark": "#F4F0E7", "on-tertiary-fixed-variant": "#5d4202", "tertiary-fixed": "#ffdea5", "background-light": "#F7F3EA", "on-secondary": "#ffffff", "surface-container-low": "#fdf2e5", "background": "#fff8f3", "on-tertiary-container": "#be9954", "primary-fixed-dim": "#b5ccbe", "surface-tint": "#4e6358", "on-surface": "#201b13", "accent-dark": "#D6B875", "outline-variant": "#c2c8c3", "inverse-surface": "#352f27", "surface-container-highest": "#ece1d4", "surface-container": "#f8ece0", "primary-fixed": "#d1e8d9", "background-dark": "#141B17", "secondary-fixed": "#ffdbd1", "error": "#ba1a1a", "on-tertiary": "#ffffff", "primary-brand-dark": "#A8B99E", "on-primary": "#ffffff", "border-light": "#E7E0D4", "secondary-fixed-dim": "#ffb5a0", "surface-elevated-dark": "#2B382E", "secondary": "#a13f24", "surface-container-lowest": "#ffffff", "surface-light": "#FFFFFF", "surface-bright": "#fff8f3", "tertiary-fixed-dim": "#e9c178", "border-dark": "#38443A", "on-secondary-container": "#741f06", "surface": "#fff8f3", "text-secondary-dark": "#B8B5A9", "primary-container": "#263a30", "surface-dark": "#1D2721", "tertiary-container": "#483200", "outline": "#737874", "text-secondary-light": "#756D63", "on-surface-variant": "#424844", "tertiary": "#2d1e00", "surface-variant": "#ece1d4", "surface-secondary-dark": "#253128", "inverse-primary": "#b5ccbe", "secondary-container": "#ff8665", "on-primary-fixed": "#0b1f16", "on-background": "#201b13", "inverse-on-surface": "#faefe2", "surface-secondary-light": "#F0ECE2", "surface-container-high": "#f2e6da", "success-dark": "#91B18A", "on-secondary-fixed": "#3b0900", "primary": "#11241b" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xs": "0.25rem", "gutter": "1rem", "margin-desktop": "2.5rem", "space-md": "0.875rem", "space-lg": "1.25rem", "gutter-desktop": "1.5rem", "margin-tablet": "1.5rem", "margin": "1rem", "space-sm": "0.5rem", "space-xl": "2rem" }, fontFamily: { "section-heading": ["Plus Jakarta Sans"], "button": ["Plus Jakarta Sans"], "supporting": ["Plus Jakarta Sans"], "screen-heading": ["Plus Jakarta Sans"], "display": ["Plus Jakarta Sans"], "price": ["Plus Jakarta Sans"], "body": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "product-title": ["Plus Jakarta Sans"] }, fontSize: { "section-heading": ["19px", { lineHeight: "24px", fontWeight: "600" }], "button": ["15px", { lineHeight: "20px", fontWeight: "600" }], "supporting": ["13px", { lineHeight: "18px", fontWeight: "400" }], "screen-heading": ["24px", { lineHeight: "30px", letterSpacing: "-0.01em", fontWeight: "700" }], "display": ["30px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "700" }], "price": ["22px", { lineHeight: "26px", letterSpacing: "-0.01em", fontWeight: "700" }], "body": ["14px", { lineHeight: "20px", fontWeight: "400" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "600" }], "product-title": ["17px", { lineHeight: "22px", fontWeight: "600" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background-light text-text-primary-light min-h-screen flex flex-col antialiased selection:bg-secondary/20"><header class="fixed top-0 w-full z-50 pt-safe bg-background-light/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(48,37,31,0.04)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Go back" class="w-11 h-11 flex items-center justify-center rounded-full text-text-primary-light hover:bg-surface-secondary-light active:scale-95 transition-all" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[22px]">arrow_back</span></button><h1 class="font-screen-heading text-screen-heading tracking-tight text-text-primary-light truncate">Payment Status</h1></div><div class="flex items-center gap-space-sm"><button aria-label="Toggle appearance theme" class="w-11 h-11 flex items-center justify-center rounded-full text-text-primary-light hover:bg-surface-secondary-light active:scale-95 transition-all" onclick="document.documentElement.classList.toggle('dark')" type="button"><span class="material-symbols-outlined text-[20px]">routine</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe bg-background-light"><div class="flex flex-col w-full pb-10">
+<!-- State Selector Switcher -->
+<div class="px-margin pt-space-md pb-space-sm">
+<div class="bg-surface-secondary-light p-1.5 rounded-full flex items-center justify-between shadow-sm">
+<button class="flex-1 py-2 px-3 rounded-full font-button text-button transition-all duration-200 flex items-center justify-center gap-1.5 bg-primary-container text-on-primary shadow-sm" id="tab-failed" onclick="switchPaymentState('failed')" type="button">
+<span class="material-symbols-outlined text-[18px]">error</span>
+<span>Payment Failed</span>
+</button>
+<button class="flex-1 py-2 px-3 rounded-full font-button text-button transition-all duration-200 flex items-center justify-center gap-1.5 text-text-secondary-light hover:text-text-primary-light" id="tab-pending" onclick="switchPaymentState('pending')" type="button">
+<span class="material-symbols-outlined text-[18px]">hourglass_top</span>
+<span>Awaiting Bank</span>
+</button>
+</div>
+</div>
+<!-- STATE 1: PAYMENT FAILED -->
+<section class="flex flex-col px-margin pt-space-xs transition-opacity duration-200" id="view-failed">
+<!-- Hero Status Card -->
+<div class="bg-surface-light rounded-xl p-space-lg shadow-sm flex flex-col items-center text-center relative overflow-hidden">
+<!-- Subtle Ambient Decorative Tint -->
+<div class="absolute -top-10 -right-10 w-36 h-36 rounded-full bg-secondary/5 blur-2xl pointer-events-none"></div>
+<!-- Icon with Warm Crimson Framing -->
+<div class="w-16 h-16 rounded-full bg-error-container/40 flex items-center justify-center mb-space-md text-secondary">
+<div class="w-11 h-11 rounded-full bg-secondary-fixed flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[24px] text-on-secondary-fixed-variant" style="font-variation-settings: 'FILL' 1;">credit_card_off</span>
+</div>
+</div>
+<div class="inline-flex items-center gap-1.5 bg-surface-secondary-light px-3 py-1 rounded-full mb-space-sm">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-secondary tracking-wider uppercase">Slot Held Temporarily</span>
+</div>
+<h2 class="font-screen-heading text-screen-heading text-text-primary-light mb-space-xs">
+        Payment Authorization Unsuccessful
+      </h2>
+<p class="font-body text-body text-text-secondary-light max-w-xs mx-auto mb-space-md">Your bank declined payment for Order <span class="font-medium text-text-primary-light">#PZB-89241</span> (<span class="font-semibold text-text-primary-light">$40.04</span>) • (Code: <code class="font-mono text-xs bg-surface-secondary-light px-1.5 py-0.5 rounded text-secondary">RZP_INSUFFICIENT_LIMIT</code>).</p>
+<!-- Slot Hold Countdown Card -->
+<div class="w-full bg-surface-container-low rounded-xl p-space-md flex items-center justify-between text-left"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-secondary-fixed flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px] text-on-secondary-fixed-variant">local_fire_department</span></div><div><div class="font-product-title text-[15px] text-text-primary-light">Hearth Deck #02 Slot Held</div><div class="font-supporting text-supporting text-text-secondary-light">15-Minute Reservation Hold</div></div></div><div class="text-right"><span class="font-price text-price text-secondary tabular-nums" id="slot-timer">09:43</span><div class="font-label-sm text-[10px] text-text-secondary-light uppercase tracking-wider">Mins Left</div></div></div>
+</div>
+<!-- Quick Alternate Option Pills -->
+<div class="mt-space-md bg-surface-light rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-section-heading text-[15px] text-text-primary-light">Suggested Quick Retry</span>
+<span class="font-label-sm text-label-sm text-success-light bg-success-light/10 px-2 py-0.5 rounded-full">Instant Verification</span>
+</div>
+<div class="flex flex-col gap-2"><label class="flex items-center justify-between p-3 min-h-[52px] rounded-[14px] bg-surface-secondary-light hover:bg-surface-secondary-light/70 cursor-pointer transition-colors border border-transparent has-[:checked]:border-secondary/30"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container text-[22px]">account_balance_wallet</span><div class="text-left"><div class="font-product-title text-[14px] text-text-primary-light">UPI FastPay (Google Pay / PhonePe)</div><div class="font-supporting text-[12px] text-text-secondary-light">99.4% recent authorization rate</div></div></div><input checked="" class="w-4 h-4 accent-secondary cursor-pointer" name="retry-method" type="radio"></label><label class="flex items-center justify-between p-3 min-h-[52px] rounded-[14px] bg-surface-secondary-light hover:bg-surface-secondary-light/70 cursor-pointer transition-colors border border-transparent has-[:checked]:border-secondary/30"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container text-[22px]">credit_card</span><div class="text-left"><div class="font-product-title text-[14px] text-text-primary-light">Alternate Credit / Debit Card</div><div class="font-supporting text-[12px] text-text-secondary-light">Visa, Mastercard, RuPay &amp; Amex</div></div></div><input class="w-4 h-4 accent-secondary cursor-pointer" name="retry-method" type="radio"></label></div>
+</div>
+<!-- Action Buttons -->
+<div class="mt-space-md flex flex-col gap-space-sm"><button class="w-full h-12 bg-secondary text-on-secondary rounded-xl font-button text-button font-bold flex items-center justify-center gap-2 shadow-sm hover:opacity-95 active:scale-[0.99] transition-all" type="button"><span class="material-symbols-outlined text-[20px]">refresh</span><span>Retry Payment ($40.04)</span></button><button class="w-full h-12 bg-surface-secondary-light text-text-primary-light rounded-xl font-button text-button font-bold flex items-center justify-center gap-2 hover:bg-surface-container-highest active:scale-[0.99] transition-all" type="button"><span class="material-symbols-outlined text-[20px]">shopping_cart</span><span>Return to Cart Review</span></button></div>
+<!-- Concierge Support Card -->
+<div class="mt-space-lg text-center p-space-md rounded-xl bg-surface-secondary-light/60">
+<div class="font-supporting text-supporting text-text-secondary-light mb-1">
+        Need assistance with your transaction?
+      </div>
+<div class="flex items-center justify-center gap-3 font-button text-[13px]">
+<a class="text-secondary font-semibold hover:underline flex items-center gap-1" href="#concierge">
+<span class="material-symbols-outlined text-[16px]">support_agent</span>
+          Contact Pizzabi Concierge
+        </a>
+<span class="text-text-secondary-light">•</span>
+<a class="text-text-primary-light font-semibold hover:underline" href="#razorpay">
+          Razorpay Support
+        </a>
+</div>
+</div>
+</section>
+<!-- STATE 2: PAYMENT PENDING / WEBHOOK -->
+<section class="hidden flex flex-col px-margin pt-space-xs transition-opacity duration-200" id="view-pending">
+<!-- Hero Status Card -->
+<div class="bg-surface-light rounded-xl p-space-lg shadow-sm flex flex-col items-center text-center relative overflow-hidden">
+<!-- Ambient Glow in Soft Brass -->
+<div class="absolute -top-12 -left-12 w-40 h-40 rounded-full bg-tertiary-fixed/30 blur-2xl pointer-events-none"></div>
+<!-- Brass Hourglass with Pulse -->
+<div class="relative w-16 h-16 rounded-full bg-surface-container flex items-center justify-center mb-space-md">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed shadow-sm">
+<span class="material-symbols-outlined text-[26px] animate-[spin_8s_linear_infinite]" style="font-variation-settings: 'FILL' 1;">hourglass_top</span>
+</div>
+<span class="absolute top-0 right-0 flex h-4 w-4">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-dark opacity-75"></span>
+<span class="relative inline-flex rounded-full h-4 w-4 bg-accent-dark"></span>
+</span>
+</div>
+<div class="inline-flex items-center gap-1.5 bg-surface-secondary-light px-3 py-1 rounded-full mb-space-sm">
+<span class="material-symbols-outlined text-accent-dark text-[15px]">sync</span>
+<span class="font-label-sm text-label-sm text-text-primary-light tracking-wider uppercase">Awaiting Bank Settlement</span>
+</div>
+<h2 class="font-screen-heading text-screen-heading text-text-primary-light mb-space-xs">
+        Payment Verification In Progress
+      </h2>
+<p class="font-body text-body text-text-secondary-light max-w-sm mx-auto mb-space-md">
+        We have initiated the charge with your bank, but confirmation has not yet reached our kitchen dispatch. <strong class="text-text-primary-light font-medium">Do not pay again.</strong>
+</p>
+<!-- Caution Notice Banner -->
+<div class="w-full bg-surface-container-high rounded-xl p-3 flex items-start gap-3 text-left">
+<span class="material-symbols-outlined text-on-secondary-container text-[20px] shrink-0 mt-0.5">info</span>
+<p class="font-supporting text-supporting text-text-primary-light">
+          If money was debited, it is safeguarded. Your order will automatically confirm as soon as the bank handshake completes (typically 30–90 seconds).
+        </p>
+</div>
+</div>
+<!-- Transaction Dossier Card -->
+<div class="mt-space-md bg-surface-light rounded-xl p-space-md shadow-sm">
+<div class="font-section-heading text-[15px] text-text-primary-light mb-space-sm flex items-center justify-between">
+<span>Payment Trace Dossier</span>
+<span class="font-label-sm text-[11px] text-text-secondary-light">Live Webhook Relay</span>
+</div>
+<div class="space-y-2.5">
+<div class="flex items-center justify-between py-1.5 bg-surface-secondary-light px-3 rounded-lg">
+<span class="font-supporting text-supporting text-text-secondary-light">Payment Reference</span>
+<div class="flex items-center gap-1.5">
+<span class="font-mono text-[13px] font-semibold text-text-primary-light">pay_Nz82K194Lp</span>
+<button class="text-text-secondary-light hover:text-text-primary-light" onclick="navigator.clipboard?.writeText('pay_Nz82K194Lp')" title="Copy ID" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between py-1.5 bg-surface-secondary-light px-3 rounded-lg">
+<span class="font-supporting text-supporting text-text-secondary-light">Switch / Gateway</span>
+<span class="font-product-title text-[13px] text-text-primary-light">HDFC UPI Network</span>
+</div>
+<div class="flex items-center justify-between py-1.5 bg-surface-secondary-light px-3 rounded-lg">
+<span class="font-supporting text-supporting text-text-secondary-light">Baking Queue Hold</span>
+<span class="font-supporting text-supporting font-medium text-success-light flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-success-light"></span> Protected (Slot #4)
+          </span>
+</div>
+</div>
+</div>
+<!-- Interactive Progress Step Visual -->
+<div class="mt-space-md bg-surface-light rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between mb-3">
+<span class="font-product-title text-[14px] text-text-primary-light">Verification Steps</span>
+<span class="font-label-sm text-label-sm text-accent-dark">Step 2 of 3</span>
+</div>
+<div class="flex items-center w-full gap-2">
+<div class="flex-1 h-1.5 rounded-full bg-primary-container"></div>
+<div class="flex-1 h-1.5 rounded-full bg-accent-dark animate-pulse"></div>
+<div class="flex-1 h-1.5 rounded-full bg-surface-secondary-light"></div>
+</div>
+<div class="flex justify-between items-center mt-2 font-supporting text-[11px] text-text-secondary-light">
+<span class="text-primary-container font-medium">Bank Push</span>
+<span class="text-text-primary-light font-medium">Webhook Ack</span>
+<span>Kitchen Ticket</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="mt-space-md flex flex-col gap-space-sm">
+<button class="w-full h-12 bg-primary-container text-on-primary rounded-xl font-button text-button flex items-center justify-center gap-2 shadow-sm hover:bg-primary active:scale-[0.99] transition-all" id="btn-refresh-status" onclick="simulateStatusCheck()" type="button">
+<span class="material-symbols-outlined text-[20px]" id="refresh-icon">sync</span>
+<span id="refresh-label">Check Verification Status ↻</span>
+</button>
+<button class="w-full h-12 bg-surface-secondary-light text-text-primary-light rounded-xl font-button text-button flex items-center justify-center gap-2 hover:bg-surface-container-highest active:scale-[0.99] transition-all" type="button">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span>View My Orders</span>
+</button>
+</div>
+<!-- Reassurance Footer Note -->
+<div class="mt-space-lg text-center px-4">
+<p class="font-supporting text-supporting text-text-secondary-light">
+        Questions about dual debits? <a class="text-primary-container font-semibold underline underline-offset-2" href="#escrow">Read our automated zero-loss refund guarantee</a>.
+      </p>
+</div>
+</section>
+</div>
+<script>
+  function switchPaymentState(state) {
+    const failedView = document.getElementById('view-failed');
+    const pendingView = document.getElementById('view-pending');
+    const tabFailed = document.getElementById('tab-failed');
+    const tabPending = document.getElementById('tab-pending');
+
+    if (state === 'failed') {
+      failedView.classList.remove('hidden');
+      pendingView.classList.add('hidden');
+      
+      tabFailed.className = 'flex-1 py-2 px-3 rounded-full font-button text-button transition-all duration-200 flex items-center justify-center gap-1.5 bg-primary-container text-on-primary shadow-sm';
+      tabPending.className = 'flex-1 py-2 px-3 rounded-full font-button text-button transition-all duration-200 flex items-center justify-center gap-1.5 text-text-secondary-light hover:text-text-primary-light';
+    } else {
+      pendingView.classList.remove('hidden');
+      failedView.classList.add('hidden');
+
+      tabPending.className = 'flex-1 py-2 px-3 rounded-full font-button text-button transition-all duration-200 flex items-center justify-center gap-1.5 bg-primary-container text-on-primary shadow-sm';
+      tabFailed.className = 'flex-1 py-2 px-3 rounded-full font-button text-button transition-all duration-200 flex items-center justify-center gap-1.5 text-text-secondary-light hover:text-text-primary-light';
+    }
+  }
+
+  // Visual simulation for manual refresh click
+  function simulateStatusCheck() {
+    const icon = document.getElementById('refresh-icon');
+    const label = document.getElementById('refresh-label');
+    if (!icon || !label) return;
+
+    icon.classList.add('animate-spin');
+    label.textContent = 'Querying Gateway...';
+
+    setTimeout(() => {
+      icon.classList.remove('animate-spin');
+      label.textContent = 'Still Pending • Updated Just Now';
+      setTimeout(() => {
+        label.textContent = 'Check Verification Status ↻';
+      }, 2500);
+    }, 1100);
+  }
+
+  // Countdown timer simulation for baking slot
+  let secondsRemaining = 585; // 09:45
+  const timerElement = document.getElementById('slot-timer');
+  if (timerElement) {
+    setInterval(() => {
+      if (secondsRemaining > 0) {
+        secondsRemaining--;
+        const mins = String(Math.floor(secondsRemaining / 60)).padStart(2, '0');
+        const secs = String(secondsRemaining % 60).padStart(2, '0');
+        timerElement.textContent = `${mins}:${secs}`;
+      }
+    }, 1000);
+  }
+</script></main>
+
+</body></html>

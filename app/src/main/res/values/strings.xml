@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">Pizzabi</string>
+    <string name="brand_title">PIZZABI</string>
+    <string name="brand_subtitle">Artisanal</string>
+    <string name="deliver_to">DELIVER TO</string>
+    <string name="search_placeholder">Search artisanal pizzas, sides, dips…</string>
+    <string name="hero_badge">Wood-Fired Neapolitan</string>
+    <string name="hero_code">PIZZABI20</string>
+    <string name="hero_title">20% OFF</string>
+    <string name="hero_subtitle">First Wood-Fired Order • San Marzano DOP</string>
+    <string name="order_now">Order Now</string>
+    <string name="curated_menu">Curated Menu</string>
+    <string name="popular_artisanal">Popular Artisanal</string>
+    <string name="popular_subtitle">Naturally fermented 48h sourdough crusts</string>
+    <string name="signature_sides">Signature Sides</string>
+    <string name="signature_sides_subtitle">Baked fresh to order with house garlic butter</string>
+    <string name="view_all">View All</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_categories">Categories</string>
+    <string name="nav_cart">Cart</string>
+    <string name="nav_orders">Orders</string>
+    <string name="nav_profile">Profile</string>
+    <string name="pizza_customizer_title">Pizza Customizer</string>
+    <string name="live_order_tracking_title">Live Order Tracking</string>
+    <string name="add_to_cart">Add to Cart</string>
+    <string name="proceed_to_checkout">Proceed to Checkout</string>
+    <string name="crust_guarantee_title">Pizzabi Crust Guarantee</string>
+    <string name="crust_guarantee_subtitle">Crispy on delivery or your next pie is on us.</string>
+    <string name="delivery_details_title">Delivery Details</string>
+    <string name="add_delivery_address_title">Add Delivery Address</string>
+    <string name="cart_review_title">Cart Review</string>
+    <string name="delivery_radius_alert_title">Delivery Radius Alert</string>
+    <string name="payment_method_title">Payment Method</string>
+    <string name="payment_status_title">Payment Status</string>
+    <string name="oven_slot_expired_title">Oven Slot Expired</string>
+</resources>

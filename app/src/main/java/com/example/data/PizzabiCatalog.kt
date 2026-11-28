@@ -1,0 +1,522 @@
+package com.example.data
+
+import com.example.R
+import com.example.model.DeliveryAddress
+import com.example.model.DietaryBadge
+import com.example.model.ExtraTopping
+import com.example.model.MenuCategory
+import com.example.model.MenuItem
+import com.example.model.OrderSummaryItem
+import com.example.model.OrderTimelineStep
+import com.example.model.PairingItem
+import com.example.model.TrackedOrder
+
+object PizzabiCatalog {
+  const val LOGO_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrDhSCvRV3K8p2zAxrWdJyYZcImODKRtWlMMCzm61CWFpQTg5a3Q_EmKZBNIQrGpxzfSeYrPuFyfLx7eNwjVrBQ8VHf1hddHvk4OzTAhZsazdOfQKtA7oxWk6sojYwrByrNYKaBwDEdrbZj2nXXUptkoAMglrmSvt7WATfZmMpLxd5z9a4dEiN-Hlgw6QdEyBrlrpFv3aQS3T9CjL5aGlHscW3mmK1HZ_rA0nNHpoeud"
+
+  const val PROFILE_AVATAR_URL =
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuAXWGS-nlRAzhRBhZWC8ZW1Yn_1mr56DqH8-OfSKutunNMcJxZ6kRNiP0-oEJuev4C4Lcb3pOlP9kDhzTyIwMly0LymvXmOe-hViThTLhbivJDzpV5JSwjlJF6h8rgDzZ_8CbmOY-cXuqi50NaCktCmGz2v7MdqjVNKqYmQGFxBJRGSzn7nRUVYtxgo1wMjIu-XaVreZgRkgoAWdAxZB7-zIjDQZyRz9lJL_QfRZrs"
+
+  const val MARGHERITA_URL =
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuB5dH_g7t4_oxQrdV-s6QvDI0oKx7lWLU5xZQvrGSLDjfHSKxGKdh39H3MJvBORE7DxG5au8_7j_BeuSlQEcyTOOaxG2E_1gI6VPFQH5ylrw41EkjGjo0W8l6uOxYjgMcsK1Y1ItLvsOpqAKcUrK9NMdrr9puEk-Qz5Buh_MYWXLqrXCdzFfI8LWBSxbQEvChW5sIxhm4TdIgVxUT15JljIensmr5GnnDaymkYYQ9U"
+
+  const val PEPPERONI_URL =
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuCupLOQo9W0hn93u2_eNy537DPzyyNSYRyb-WLjpbutcIjtguIKKI6uhhuSKFhf4L7tTOgjS7F5m1WWqZYvoL5JcxCkA90DenVJ6f2x1c1HBGnwhDXOz36a4JkMofC-NwMQnAcdMx7gTno6S_xKbzSNN7WLoLW-dkhogdzBbVJb2AbE8wMBw_pJ38FQ_b3VVPIUYvlenkV9-C7hhvTb7gJRm5lcZGXLzTIybfH2YV8"
+
+  const val TRUFFLE_URL =
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuA5KB6TVf-cTpgZzgy-zgxAIo7h4-WpS0L5B-muLjQAHwFakDnfpaBam75gBVFyBrtXRFQsINVTPn5anBuuA_q-zAGH7oTUUani5YmtH9c3IlH3JFjFvDosOhX6gedEuGWUeRLqwVfF9LEwCJFi0ecE_9nAOLaD4dvFRexzJKNUHrwP4cxVxfSEzC3nIaEwfINBtW7ZsFj0A1_ZxzVMxjKuui6KSre9GIyKgbDqAoQ"
+
+  const val GARLIC_KNOTS_URL =
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuAxwYk6V60BFvj0fMrIm_GQV2XT-vb_vWbt_UBmwQxOIwO0QtvficgJoSNz8XtCwLouIkf0BVSEqDjkpj9yyl9mLUKfVRnEcuBfxVAdrJsNhmUON577x5M_qdwY7IlaicH0MSTsRUlo5Alzij7YaacxxXBrgXAiKwDewAzLd0Uw2nBHZMoRyn8OgHfmadSxd86_6mmmG9VpDbdqY631wMFdF6zZ5Lebzys228hj5sc"
+
+  const val OVEN_LIVE_URL =
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuDK4V0lIWzNlojuBI9Iz4UD9Rkf-W5ULGl-NqjDk3QvlwoAxqENWU0FgPRqYTF1_txXjWCbX8nLXJUg-sB6tOPVg7Ae68vsxM_apD-jvZw6oSgFkxZTLpVDvQ2vsA8sYM8VYa2lWjP7OFa1a3Wvp_LOvXWKuS1b1w6xGUBxDBDPYuXcoY4GTgzIsFgP98J-MPa_tY5eslIKQemiwUXIW1FTiFWbDLo-KCcspqR5Xrc"
+
+  const val COURIER_MARCO_URL =
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuCmbkHsaYgmPVxhsdqZYuLgZhRhq_v6OwS3pGKf1whMvk9DBbk33o5JKEjh6r1L-Q2V1fAMS48vJbtbHbrkMjqZisV08KClvFekU_a7ZjKoMzUupfqc-PMAUlBcRlRU7T9UkKDzKYtiir2-UXk5c-CIpAJdstVY6c7k80moG-LRvJ9S0EzNhvDQv0jYVkHuebNZXiEpeHnam7S0XbmsnzWEpHWVFJXW8pXxE4nqIHs"
+
+  const val DELIVERY_MAP_URL =
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuDSb7BB4guVWtWtg_or9tAmPjz6ehRPEz5wx4jc7E73ML3lKwf2ktoSPMIdNR_se2bReOAbIXhbg20KwOALTJDBk5JOK_Ixe2BBVH8QD8Vyqzap-4VTxejLfzHZaU9mLbmGslWY1DPH5K2uEsLi2pZOROXkGfkcCfE69xz0Z57IXDu-fgDP9cG26DZmD26iOPSyjMrOGUnhQBPoQsQGK1VPXRN-eNiJiLy9yX5-PuA"
+
+  const val HEARTH_CRAFT_URL =
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuDn4fLsvwZbXS3Wk2UcZp0W4nf7qn3__sbstzheUYIpF2LYVsnqeZFgSrtriIjx21nzD94Z9SwLpslhZmIl6foYJW_eplavvYWz3lsOsQLWehneYlZallX_Ey3nKCr7cyYkwNQ_jxToMItDUB2nTPKEe6ipLo7qbw6aPtGINfxISyJ42upzT4EwQ9pqm2pPmjOGgK8TfvAcJ_BmeZoErikxnPE3-LyFks1gPTFVk8M"
+
+  val menuItems: List<MenuItem> =
+    listOf(
+      MenuItem(
+        id = "margherita",
+        name = "San Marzano Margherita",
+        description =
+          "Wood-fired crust, buffalo mozzarella, fresh basil, San Marzano DOP tomato sauce & cold-pressed EVOO.",
+        basePrice = 16.50,
+        rating = 4.9,
+        reviewCount = 420,
+        prepTime = "15-20 min",
+        prepMinutes = 15,
+        metaTag = "12\" Hand Tossed",
+        category = MenuCategory.WOOD_FIRED,
+        badge = DietaryBadge.VEGETARIAN,
+        calories = 690,
+        isVegetarian = true,
+        isSpicy = false,
+        isPizza = true,
+        imageResId = R.drawable.img_pizza_margherita_1795872894103,
+        imageUrl = MARGHERITA_URL,
+        priceFromLabel = 14.00,
+        personalPrice = 14.00,
+        mediumPrice = 16.50,
+        largePrice = 21.00,
+      ),
+      MenuItem(
+        id = "hot_honey_pepperoni",
+        name = "Hot Honey Cupped Pepperoni",
+        description =
+          "Charred pepperoni cups, Mike's hot chili honey drizzle, fresh oregano, aged mozzarella & hot habanero heat.",
+        basePrice = 20.50,
+        rating = 4.95,
+        reviewCount = 580,
+        prepTime = "15-22 min",
+        prepMinutes = 16,
+        metaTag = "48h sourdough",
+        category = MenuCategory.SPICY_BOLD,
+        badge = DietaryBadge.BESTSELLER,
+        calories = 780,
+        isVegetarian = false,
+        isSpicy = true,
+        isPizza = true,
+        imageResId = R.drawable.img_pizza_pepperoni_1795872895235,
+        imageUrl = PEPPERONI_URL,
+        defaultHotHoneyChecked = true,
+        priceFromLabel = 16.00,
+        personalPrice = 16.00,
+        mediumPrice = 19.00,
+        largePrice = 23.50,
+      ),
+      MenuItem(
+        id = "wild_truffle_shiitake",
+        name = "Wild Truffle & Roasted Shiitake",
+        description =
+          "Fontina, caramelized sweet onions, black truffle oil infusion, roasted wild shiitakes & organic garden thyme.",
+        basePrice = 21.00,
+        rating = 4.88,
+        reviewCount = 310,
+        prepTime = "18-24 min",
+        prepMinutes = 18,
+        metaTag = "White Sauce",
+        category = MenuCategory.WHITE_TRUFFLE,
+        badge = DietaryBadge.CHEF_SPECIAL,
+        calories = 740,
+        isVegetarian = true,
+        isSpicy = false,
+        isPizza = true,
+        imageResId = R.drawable.img_pizza_truffle_1795872895656,
+        imageUrl = TRUFFLE_URL,
+        priceFromLabel = 18.00,
+        personalPrice = 18.00,
+        mediumPrice = 21.00,
+        largePrice = 25.50,
+      ),
+      MenuItem(
+        id = "diavola_calabrese",
+        name = "Diavola Calabrese & Nduja",
+        description =
+          "Spreadable spicy Calabrian nduja, soppressata, fior di latte, pickled Fresno chilies & wood-charred sourdough rim.",
+        basePrice = 19.50,
+        rating = 4.84,
+        reviewCount = 215,
+        prepTime = "16-22 min",
+        prepMinutes = 17,
+        metaTag = "Calabrian Heat",
+        category = MenuCategory.SPICY_BOLD,
+        badge = DietaryBadge.BESTSELLER,
+        calories = 810,
+        isVegetarian = false,
+        isSpicy = true,
+        isPizza = true,
+        imageResId = R.drawable.img_pizza_pepperoni_1795872895235,
+        imageUrl = PEPPERONI_URL,
+        priceFromLabel = 16.50,
+        personalPrice = 16.50,
+        mediumPrice = 19.50,
+        largePrice = 24.00,
+      ),
+      MenuItem(
+        id = "burrata_marinara_gf",
+        name = "Charred Marinara & Confit Garlic (GF)",
+        description =
+          "72h gluten-free ancient grain crust, slow-roasted confit garlic, San Marzano tomato, oregano & olive oil drizzle.",
+        basePrice = 17.50,
+        rating = 4.79,
+        reviewCount = 164,
+        prepTime = "14-18 min",
+        prepMinutes = 14,
+        metaTag = "Vegan & GF",
+        category = MenuCategory.VEGAN_GF,
+        badge = DietaryBadge.VEGAN_GF,
+        calories = 590,
+        isVegetarian = true,
+        isSpicy = false,
+        isPizza = true,
+        imageResId = R.drawable.img_pizza_margherita_1795872894103,
+        imageUrl = MARGHERITA_URL,
+        priceFromLabel = 15.00,
+        personalPrice = 15.00,
+        mediumPrice = 17.50,
+        largePrice = 22.00,
+      ),
+      MenuItem(
+        id = "cacio_pepe_bianca",
+        name = "Cacio e Pepe Bianca",
+        description =
+          "Cracked Tellicherry black pepper, 30-month aged Parmigiano-Reggiano crema, Pecorino Romano & fior di latte.",
+        basePrice = 18.50,
+        rating = 4.86,
+        reviewCount = 198,
+        prepTime = "14-20 min",
+        prepMinutes = 15,
+        metaTag = "White Sauce",
+        category = MenuCategory.WHITE_TRUFFLE,
+        badge = DietaryBadge.VEGETARIAN,
+        calories = 720,
+        isVegetarian = true,
+        isSpicy = false,
+        isPizza = true,
+        imageResId = R.drawable.img_pizza_truffle_1795872895656,
+        imageUrl = TRUFFLE_URL,
+        priceFromLabel = 15.50,
+        personalPrice = 15.50,
+        mediumPrice = 18.50,
+        largePrice = 23.00,
+      ),
+      MenuItem(
+        id = "garlic_herb_knots",
+        name = "Garlic Herb Knots",
+        description =
+          "Aged 24mo parmesan, whipped garlic butter, fresh parsley & house marinara dip.",
+        basePrice = 8.50,
+        rating = 4.92,
+        reviewCount = 490,
+        prepTime = "10-14 min",
+        prepMinutes = 10,
+        metaTag = "6 pieces",
+        category = MenuCategory.SIGNATURE_SIDES,
+        badge = DietaryBadge.ARTISAN_SIDE,
+        calories = 430,
+        isVegetarian = true,
+        isSpicy = false,
+        isPizza = false,
+        imageResId = R.drawable.img_garlic_knots_1795872894878,
+        imageUrl = GARLIC_KNOTS_URL,
+      ),
+      MenuItem(
+        id = "truffle_burrata_knots",
+        name = "Whipped Burrata & Hearth Focaccia",
+        description =
+          "Wood-blistered rosemary focaccia strips served with cold-spun Pugliese burrata & black truffle salt.",
+        basePrice = 11.00,
+        rating = 4.89,
+        reviewCount = 175,
+        prepTime = "10-15 min",
+        prepMinutes = 11,
+        metaTag = "Shares 2-3",
+        category = MenuCategory.SIGNATURE_SIDES,
+        badge = DietaryBadge.ARTISAN_SIDE,
+        calories = 480,
+        isVegetarian = true,
+        isSpicy = false,
+        isPizza = false,
+        imageResId = R.drawable.img_garlic_knots_1795872894878,
+        imageUrl = GARLIC_KNOTS_URL,
+      ),
+      MenuItem(
+        id = "blood_orange_aranciata",
+        name = "Blood Orange Aranciata",
+        description =
+          "Sicilian Moro blood oranges cold-pressed with sparkling spring water & organic cane sugar.",
+        basePrice = 3.25,
+        rating = 4.91,
+        reviewCount = 260,
+        prepTime = "Chilled",
+        prepMinutes = 2,
+        metaTag = "330ml Glass",
+        category = MenuCategory.CRAFT_SODAS,
+        badge = DietaryBadge.CRAFT_DRINK,
+        calories = 110,
+        isVegetarian = true,
+        isSpicy = false,
+        isPizza = false,
+        imageResId = R.drawable.img_pizza_margherita_1795872894103,
+        imageUrl = MARGHERITA_URL,
+      ),
+      MenuItem(
+        id = "chinotto_espresso_soda",
+        name = "Amalfi Limonata Fizz",
+        description =
+          "Zesty coastal lemon juice balanced with botanical rosemary sprig and crisp micro-bubbles.",
+        basePrice = 3.50,
+        rating = 4.85,
+        reviewCount = 142,
+        prepTime = "Chilled",
+        prepMinutes = 2,
+        metaTag = "330ml Glass",
+        category = MenuCategory.CRAFT_SODAS,
+        badge = DietaryBadge.CRAFT_DRINK,
+        calories = 95,
+        isVegetarian = true,
+        isSpicy = false,
+        isPizza = false,
+        imageResId = R.drawable.img_pizza_truffle_1795872895656,
+        imageUrl = TRUFFLE_URL,
+      ),
+    )
+
+  val extraToppings: List<ExtraTopping> =
+    listOf(
+      ExtraTopping("hot_honey", "Extra Hot Honey Drizzle", 1.50),
+      ExtraTopping("burrata", "Fresh Burrata Cloud", 3.50),
+      ExtraTopping("mushrooms", "Roasted Wild Mushrooms", 2.00),
+      ExtraTopping("basil", "Fresh Sweet Basil", 0.00),
+    )
+
+  val pairings: List<PairingItem> =
+    listOf(
+      PairingItem(
+        id = "blood_orange_aranciata",
+        name = "Blood Orange Aranciata",
+        price = 3.25,
+        isBeverage = true,
+        fallbackImageResId = R.drawable.img_garlic_knots_1795872894878,
+      ),
+      PairingItem(
+        id = "truffle_crema_dip",
+        name = "Truffle Crema Dip",
+        price = 1.75,
+        isBeverage = false,
+        fallbackImageResId = R.drawable.img_garlic_knots_1795872894878,
+      ),
+      PairingItem(
+        id = "amalfi_limonata",
+        name = "Amalfi Limonata Fizz",
+        price = 3.50,
+        isBeverage = true,
+        fallbackImageResId = R.drawable.img_garlic_knots_1795872894878,
+      ),
+      PairingItem(
+        id = "chili_honey_cup",
+        name = "Habanero Chili Honey Cup",
+        price = 1.50,
+        isBeverage = false,
+        fallbackImageResId = R.drawable.img_garlic_knots_1795872894878,
+      ),
+    )
+
+  val savedAddresses: List<DeliveryAddress> =
+    listOf(
+      DeliveryAddress(
+        id = "addr_home",
+        label = "HOME",
+        street = "742 Evergreen Terr, Apt 4B",
+        instructions = "Leave at front door. Intercom code: #4902",
+        recipientName = "Alex Rivera",
+        phone = "+1 (555) 019-2834",
+        apartment = "Apt 4B, Floor 4",
+        locality = "Springfield Heights",
+        cityState = "Springfield, OR",
+        postalCode = "97477",
+        tag = com.example.model.AddressTag.HOME,
+        isDefault = true,
+        distanceMiles = 3.2,
+      ),
+      DeliveryAddress(
+        id = "addr_studio",
+        label = "WORK / STUDIO",
+        street = "1200 Artisan Way, Suite 300",
+        instructions = "Front desk reception on 3rd floor",
+        recipientName = "Alex Rivera",
+        phone = "+1 (555) 019-2834",
+        apartment = "Suite 300",
+        locality = "Artisan District",
+        cityState = "Springfield, OR",
+        postalCode = "97477",
+        tag = com.example.model.AddressTag.WORK,
+        isDefault = false,
+        distanceMiles = 4.6,
+      ),
+      DeliveryAddress(
+        id = "addr_parents",
+        label = "PARENTS",
+        street = "88 Olive Grove Lane",
+        instructions = "Side garden gate. Please ring doorbell gently.",
+        recipientName = "Marta & Carlo Rivera",
+        phone = "+1 (555) 843-1992",
+        apartment = "",
+        locality = "Olive Grove",
+        cityState = "Springfield, OR",
+        postalCode = "97477",
+        tag = com.example.model.AddressTag.OTHER,
+        isDefault = false,
+        distanceMiles = 6.4,
+      ),
+    )
+
+  fun timelineForStep(order: TrackedOrder): List<OrderTimelineStep> =
+    listOf(
+      OrderTimelineStep(
+        stepNumber = 1,
+        title = "Order Placed",
+        timeLabel = order.placedAtLabel,
+        subtitle = "Confirmed • Paid $${"%.2f".format(order.totalPaid)} via ${order.paymentMethod}",
+      ),
+      OrderTimelineStep(
+        stepNumber = 2,
+        title = "Dough Prepped & Stretched",
+        timeLabel = "7:15 PM",
+        subtitle = "Pizzaiolo Luca ladled San Marzano sauce & topped",
+      ),
+      OrderTimelineStep(
+        stepNumber = 3,
+        title = "Baking in Wood-Fired Oven",
+        timeLabel = if (order.currentStepIndex == 2) "NOW" else "7:24 PM",
+        subtitle = "Crisping crust with charred leopard spots in Deck Heat.",
+        badgeLabel = "850°F Deck Heat active",
+      ),
+      OrderTimelineStep(
+        stepNumber = 4,
+        title = "Thermal Packaging & Courier Handoff",
+        timeLabel = if (order.currentStepIndex == 3) "NOW" else "Est. 7:32 PM",
+        subtitle = "${order.courierName.substringBefore(" ")} V. assigned with insulated thermal box",
+      ),
+      OrderTimelineStep(
+        stepNumber = 5,
+        title = "Handover at Door",
+        timeLabel = if (order.currentStepIndex >= 4) "ARRIVED" else "Est. ${order.etaWindow}",
+        subtitle = "Contact-free delivery • ${order.address}",
+      ),
+    )
+
+  val defaultActiveOrder =
+    TrackedOrder(
+      orderNumber = "#PZB-89241",
+      etaWindow = "7:45 PM – 7:55 PM",
+      etaDetail = "18–24 mins total (9 min bake remaining + 12 min courier transit)",
+      statusBadge = "Live In Oven",
+      heroHeadline = "Your artisan crust is puffing up at blistering 850°F in our oak-wood oven!",
+      currentStepIndex = 2,
+      placedAtLabel = "7:12 PM",
+      deliveryWindowLabel = "7:45-7:55 PM",
+      subtotal = 45.50,
+      promoDiscount = 9.10,
+      deliveryFee = 0.0,
+      tax = 3.64,
+      totalPaid = 40.04,
+      paymentMethod = "Razorpay",
+      address = "742 Evergreen Terr, Apt 4B",
+      deliveryNote = "Drop off at door. Intercom code: #4902. Please do not ring buzzer.",
+      courierName = "Marco Valenti",
+      courierRating = 4.96,
+      courierVehicle = "Vespa E-Scooter • Insulated Heat-Vault",
+      courierHint = "Marco is staged 0.4 miles away awaiting oven discharge.",
+      items =
+        listOf(
+          OrderSummaryItem(
+            name = "Hot Honey Cupped Pepperoni",
+            details = "Crispy cups • Mike's Hot Honey • Basil",
+            quantity = 1,
+            lineTotal = 20.50,
+          ),
+          OrderSummaryItem(
+            name = "San Marzano Margherita",
+            details = "DOP San Marzano • Buffalo Mozzarella",
+            quantity = 1,
+            lineTotal = 16.50,
+          ),
+          OrderSummaryItem(
+            name = "Garlic Herb Dough Knots",
+            details = "6 pieces • Warm Marinara Dip",
+            quantity = 1,
+            lineTotal = 8.50,
+          ),
+        ),
+    )
+
+  val defaultPastOrders: List<TrackedOrder> =
+    listOf(
+      TrackedOrder(
+        orderNumber = "#PZB-88410",
+        etaWindow = "Delivered Nov 21",
+        etaDetail = "Delivered in 27 mins • Crispness rated 5.0",
+        statusBadge = "Delivered",
+        heroHeadline = "Delivered hot from Oak-Fired Brick Oven #02.",
+        currentStepIndex = 4,
+        placedAtLabel = "Nov 21 • 6:48 PM",
+        deliveryWindowLabel = "7:15 PM",
+        subtotal = 37.50,
+        promoDiscount = 0.0,
+        deliveryFee = 0.0,
+        tax = 3.00,
+        totalPaid = 40.50,
+        paymentMethod = "Apple Pay",
+        address = "742 Evergreen Terr, Apt 4B",
+        deliveryNote = "Leave on stone bench.",
+        courierName = "Elena Rossi",
+        courierRating = 4.98,
+        courierVehicle = "E-Cargo Bike • Thermal Bag",
+        courierHint = "Order completed.",
+        items =
+          listOf(
+            OrderSummaryItem(
+              name = "Wild Truffle & Roasted Shiitake",
+              details = "12\" Medium • Classic Neapolitan Leopard",
+              quantity = 1,
+              lineTotal = 21.00,
+            ),
+            OrderSummaryItem(
+              name = "San Marzano Margherita",
+              details = "12\" Medium • Fresh Basil",
+              quantity = 1,
+              lineTotal = 16.50,
+            ),
+          ),
+        isCompleted = true,
+      ),
+      TrackedOrder(
+        orderNumber = "#PZB-87902",
+        etaWindow = "Delivered Nov 14",
+        etaDetail = "Delivered in 24 mins",
+        statusBadge = "Delivered",
+        heroHeadline = "Delivered hot from Oak-Fired Brick Oven #01.",
+        currentStepIndex = 4,
+        placedAtLabel = "Nov 14 • 8:05 PM",
+        deliveryWindowLabel = "8:29 PM",
+        subtotal = 28.00,
+        promoDiscount = 0.0,
+        deliveryFee = 0.0,
+        tax = 2.24,
+        totalPaid = 30.24,
+        paymentMethod = "Razorpay",
+        address = "418 Mercer Loft, Suite 300",
+        deliveryNote = "Front desk drop-off.",
+        courierName = "Marco Valenti",
+        courierRating = 4.96,
+        courierVehicle = "Vespa E-Scooter • Insulated Heat-Vault",
+        courierHint = "Order completed.",
+        items =
+          listOf(
+            OrderSummaryItem(
+              name = "Diavola Calabrese & Nduja",
+              details = "12\" Medium • Thin & Crispy Roman",
+              quantity = 1,
+              lineTotal = 19.50,
+            ),
+            OrderSummaryItem(
+              name = "Garlic Herb Knots",
+              details = "6 pieces • Marinara Dip",
+              quantity = 1,
+              lineTotal = 8.50,
+            ),
+          ),
+        isCompleted = true,
+      ),
+    )
+}
