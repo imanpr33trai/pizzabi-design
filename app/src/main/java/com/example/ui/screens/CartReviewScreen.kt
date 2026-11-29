@@ -18,16 +18,17 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.ConfirmationNumber
 import androidx.compose.material.icons.filled.Doorbell
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.LocalOffer
+import androidx.compose.material.icons.filled.EditNote
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material.icons.filled.Storefront
@@ -54,6 +55,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontStyle
@@ -62,6 +64,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.data.PizzabiCatalog
 import com.example.model.CartItem
 import com.example.ui.components.PizzabiNetworkImage
 import com.example.ui.components.PizzabiStackTopBar
@@ -98,7 +101,7 @@ fun CartReviewScreen(
   ) {
     Column(modifier = Modifier.fillMaxSize().widthIn(max = 640.dp)) {
       PizzabiStackTopBar(
-        title = "Cart Review",
+        title = if (colors.isDark) "Checkout Hearth" else "Cart Review",
         isDarkTheme = uiState.isDarkTheme,
         onBackClick = onBackClick,
         onToggleTheme = onToggleTheme,
@@ -108,15 +111,16 @@ fun CartReviewScreen(
       Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
         LazyColumn(
           modifier = Modifier.fillMaxSize(),
-          contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 120.dp),
-          verticalArrangement = Arrangement.spacedBy(12.dp),
+          contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 124.dp),
+          verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
           // 1. Checkout 3-Step Indicator
           item {
             Surface(
               shape = RoundedCornerShape(16.dp),
-              color = colors.surfaceContainer,
-              border = BorderStroke(1.dp, colors.borderSubtle),
+              color = if (colors.isDark) colors.surface else colors.surfaceContainer,
+              border = BorderStroke(1.dp, colors.borderSubtle.copy(alpha = 0.7f)),
+              shadowElevation = if (colors.isDark) 2.dp else 0.dp,
               modifier = Modifier.fillMaxWidth(),
             ) {
               Row(
@@ -133,25 +137,31 @@ fun CartReviewScreen(
                       Modifier
                         .size(24.dp)
                         .clip(CircleShape)
-                        .background(colors.brandOlive),
+                        .background(if (colors.isDark) colors.sageSoft else colors.brandOlive),
                     contentAlignment = Alignment.Center,
                   ) {
                     Icon(
                       imageVector = Icons.Filled.Check,
                       contentDescription = null,
-                      tint = Color.White,
+                      tint = if (colors.isDark) colors.sage else Color.White,
                       modifier = Modifier.size(14.dp),
                     )
                   }
                   Text(
                     text = "1 CART",
-                    style = MaterialTheme.typography.labelLarge,
-                    color = colors.brandOliveText,
+                    style = MaterialTheme.typography.labelLarge.copy(fontSize = 11.sp),
+                    color = if (colors.isDark) colors.sage else colors.brandOliveText,
                   )
                 }
 
                 Box(
-                  modifier = Modifier.width(24.dp).height(2.dp).background(colors.borderSubtle)
+                  modifier =
+                    Modifier
+                      .weight(1f)
+                      .padding(horizontal = 8.dp)
+                      .height(2.dp)
+                      .clip(RoundedCornerShape(50))
+                      .background(if (colors.isDark) colors.sageSoft else colors.borderSubtle)
                 )
 
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -169,29 +179,41 @@ fun CartReviewScreen(
                     ) {
                       Text(
                         text = "2",
-                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                        color = Color.White,
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold, fontSize = 11.sp),
+                        color = colors.onTerracotta,
                       )
                     }
                     Text(
-                      text = "OVERVIEW",
-                      style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                      color = colors.terracotta,
+                      text = "2 OVERVIEW",
+                      style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold, fontSize = 11.sp),
+                      color = colors.terracottaAccent,
                     )
                   }
-                  Spacer(modifier = Modifier.height(3.dp))
+                  Spacer(modifier = Modifier.height(4.dp))
                   Box(
                     modifier =
                       Modifier
-                        .width(74.dp)
+                        .width(86.dp)
                         .height(2.5.dp)
+                        .shadow(
+                          elevation = if (colors.isDark) 6.dp else 0.dp,
+                          shape = RoundedCornerShape(50),
+                          ambientColor = colors.terracotta,
+                          spotColor = colors.terracotta,
+                        )
                         .clip(RoundedCornerShape(50))
-                        .background(colors.terracotta)
+                        .background(colors.terracottaAccent)
                   )
                 }
 
                 Box(
-                  modifier = Modifier.width(24.dp).height(2.dp).background(colors.borderSubtle)
+                  modifier =
+                    Modifier
+                      .weight(1f)
+                      .padding(horizontal = 8.dp)
+                      .height(2.dp)
+                      .clip(RoundedCornerShape(50))
+                      .background(colors.neutralPending)
                 )
 
                 Row(
@@ -208,14 +230,14 @@ fun CartReviewScreen(
                   ) {
                     Text(
                       text = "3",
-                      style = MaterialTheme.typography.labelLarge,
+                      style = MaterialTheme.typography.labelLarge.copy(fontSize = 11.sp),
                       color = colors.textSecondary,
                     )
                   }
                   Text(
-                    text = "PAYMENT",
-                    style = MaterialTheme.typography.labelLarge,
-                    color = colors.textSecondary,
+                    text = "3 PAYMENT",
+                    style = MaterialTheme.typography.labelLarge.copy(fontSize = 11.sp),
+                    color = colors.textSecondary.copy(alpha = 0.7f),
                   )
                 }
               }
@@ -227,13 +249,13 @@ fun CartReviewScreen(
             Surface(
               shape = RoundedCornerShape(18.dp),
               color = colors.surface,
-              border = BorderStroke(1.dp, colors.borderSubtle),
-              shadowElevation = 1.dp,
+              border = BorderStroke(1.dp, colors.borderSubtle.copy(alpha = 0.7f)),
+              shadowElevation = if (colors.isDark) 3.dp else 1.dp,
               modifier = Modifier.fillMaxWidth(),
             ) {
               Column(
-                modifier = Modifier.padding(14.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
               ) {
                 Row(
                   modifier = Modifier.fillMaxWidth(),
@@ -257,7 +279,7 @@ fun CartReviewScreen(
                         imageVector =
                           if (isPickup) Icons.Filled.Storefront else Icons.Filled.TwoWheeler,
                         contentDescription = null,
-                        tint = colors.brandOliveText,
+                        tint = if (colors.isDark) colors.brass else colors.brandOliveText,
                         modifier = Modifier.size(21.dp),
                       )
                     }
@@ -269,7 +291,7 @@ fun CartReviewScreen(
                         Text(
                           text =
                             if (isPickup) "Curbside Pickup"
-                            else "Delivering to ${uiState.selectedAddress.label}",
+                            else "Delivering to ${uiState.selectedAddress.label.lowercase().replaceFirstChar { it.uppercase() }}",
                           style = MaterialTheme.typography.titleSmall.copy(fontSize = 16.sp),
                           color = colors.textPrimary,
                           maxLines = 1,
@@ -304,16 +326,16 @@ fun CartReviewScreen(
                     modifier = Modifier.testTag("change_address_button"),
                   ) {
                     Text(
-                      text = "Change Address",
+                      text = if (colors.isDark) "Change" else "Change Address",
                       style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                      color = colors.terracotta,
+                      color = colors.terracottaAccent,
                     )
                   }
                 }
 
                 Surface(
                   shape = RoundedCornerShape(10.dp),
-                  color = colors.surfaceContainer.copy(alpha = 0.75f),
+                  color = if (colors.isDark) colors.surfaceLow else colors.surfaceContainer.copy(alpha = 0.75f),
                   modifier = Modifier.fillMaxWidth(),
                 ) {
                   Row(
@@ -324,7 +346,7 @@ fun CartReviewScreen(
                     Icon(
                       imageVector = Icons.Filled.Doorbell,
                       contentDescription = null,
-                      tint = colors.textSecondary,
+                      tint = if (colors.isDark) colors.sage else colors.textSecondary,
                       modifier = Modifier.size(17.dp),
                     )
                     Text(
@@ -333,6 +355,8 @@ fun CartReviewScreen(
                         else "“${uiState.checkout.dropOffPreference.shortNote} ${uiState.selectedAddress.instructions}”",
                       style = MaterialTheme.typography.bodySmall.copy(fontStyle = FontStyle.Italic),
                       color = colors.textSecondary,
+                      maxLines = 1,
+                      overflow = TextOverflow.Ellipsis,
                     )
                   }
                 }
@@ -340,60 +364,161 @@ fun CartReviewScreen(
             }
           }
 
-          // 3. Order Basket Header
+          // 3. Artisanal Basket Card
           item {
-            Row(
-              modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
-              horizontalArrangement = Arrangement.SpaceBetween,
-              verticalAlignment = Alignment.CenterVertically,
+            Surface(
+              shape = RoundedCornerShape(18.dp),
+              color = colors.surface,
+              border = BorderStroke(1.dp, colors.borderSubtle.copy(alpha = 0.7f)),
+              shadowElevation = if (colors.isDark) 3.dp else 1.dp,
+              modifier = Modifier.fillMaxWidth(),
             ) {
-              Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+              Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
               ) {
-                Text(
-                  text = "Order Basket",
-                  style = MaterialTheme.typography.titleLarge.copy(fontSize = 19.sp),
-                  color = colors.brandOliveText,
-                )
-                Surface(
-                  shape = RoundedCornerShape(50),
-                  color = colors.surfaceContainer,
+                Row(
+                  modifier = Modifier.fillMaxWidth(),
+                  horizontalArrangement = Arrangement.SpaceBetween,
+                  verticalAlignment = Alignment.CenterVertically,
                 ) {
-                  Text(
-                    text = "${pricing.itemCount} Items",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = colors.brandOliveText,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                  Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                  ) {
+                    Icon(
+                      imageVector = Icons.Filled.LocalFireDepartment,
+                      contentDescription = null,
+                      tint = colors.terracottaAccent,
+                      modifier = Modifier.size(20.dp),
+                    )
+                    Text(
+                      text = "Artisanal Basket (${pricing.itemCount})",
+                      style = MaterialTheme.typography.titleMedium.copy(fontSize = 17.sp, fontWeight = FontWeight.Bold),
+                      color = colors.textPrimary,
+                    )
+                  }
+
+                  Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                  ) {
+                    Surface(
+                      shape = RoundedCornerShape(50),
+                      color = if (colors.isDark) colors.sageSoft.copy(alpha = 0.55f) else colors.surfaceContainer,
+                    ) {
+                      Text(
+                        text = "WOOD FIRED 850°",
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                        color = if (colors.isDark) colors.sage else colors.brandOliveText,
+                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
+                      )
+                    }
+                    Text(
+                      text = "+ Add",
+                      style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                      color = colors.terracottaAccent,
+                      modifier =
+                        Modifier
+                          .clip(RoundedCornerShape(8.dp))
+                          .clickable(onClick = onAddMoreItems)
+                          .padding(horizontal = 6.dp, vertical = 4.dp),
+                    )
+                  }
+                }
+
+                uiState.cartItems.forEach { item ->
+                  ReviewCartItemCard(
+                    item = item,
+                    onDecrease = { onUpdateQuantity(item.id, -1) },
+                    onIncrease = { onUpdateQuantity(item.id, 1) },
+                    onCustomize = { onCustomizeItem(item.menuItemId) },
                   )
                 }
-              }
-              TextButton(onClick = onAddMoreItems) {
-                Text(
-                  text = "Add more",
-                  style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                  color = colors.terracotta,
-                )
               }
             }
           }
 
-          // Basket Items
-          items(uiState.cartItems, key = { it.id }) { item ->
-            ReviewCartItemCard(
-              item = item,
-              onDecrease = { onUpdateQuantity(item.id, -1) },
-              onIncrease = { onUpdateQuantity(item.id, 1) },
-              onCustomize = { onCustomizeItem(item.menuItemId) },
-            )
-          }
-
-          // 4. Chef's Instructions Card
+          // 4. Kitchen Notes / Chef's Instructions Card
           item {
             Surface(
               shape = RoundedCornerShape(16.dp),
               color = colors.surface,
-              border = BorderStroke(1.dp, colors.borderSubtle),
+              border = BorderStroke(1.dp, colors.borderSubtle.copy(alpha = 0.7f)),
+              modifier = Modifier.fillMaxWidth(),
+            ) {
+              Row(
+                modifier = Modifier.padding(14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+              ) {
+                Row(
+                  verticalAlignment = Alignment.CenterVertically,
+                  horizontalArrangement = Arrangement.spacedBy(10.dp),
+                  modifier = Modifier.weight(1f),
+                ) {
+                  Box(
+                    modifier =
+                      Modifier
+                        .size(38.dp)
+                        .clip(CircleShape)
+                        .background(colors.surfaceContainer),
+                    contentAlignment = Alignment.Center,
+                  ) {
+                    Icon(
+                      imageVector = Icons.Filled.Restaurant,
+                      contentDescription = null,
+                      tint = if (colors.isDark) colors.brass else colors.brandOliveText,
+                      modifier = Modifier.size(18.dp),
+                    )
+                  }
+                  Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                      text = if (colors.isDark) "KITCHEN NOTES" else "CHEF'S INSTRUCTIONS",
+                      style = MaterialTheme.typography.labelSmall,
+                      color = if (colors.isDark) colors.sage else colors.textSecondary,
+                    )
+                    Text(
+                      text =
+                        if (uiState.checkout.chefInstructions.isBlank())
+                          "Tap edit to add baking notes"
+                        else uiState.checkout.chefInstructions,
+                      style = MaterialTheme.typography.bodyMedium.copy(fontStyle = FontStyle.Italic),
+                      color = colors.textPrimary,
+                      maxLines = 1,
+                      overflow = TextOverflow.Ellipsis,
+                    )
+                  }
+                }
+                IconButton(
+                  onClick = { showInstructionsDialog = true },
+                  modifier =
+                    Modifier
+                      .clip(CircleShape)
+                      .background(colors.surfaceContainer)
+                      .size(36.dp)
+                      .testTag("edit_chef_instructions_button"),
+                ) {
+                  Icon(
+                    imageVector = Icons.Filled.EditNote,
+                    contentDescription = "Edit chef instructions",
+                    tint = colors.textSecondary,
+                    modifier = Modifier.size(19.dp),
+                  )
+                }
+              }
+            }
+          }
+
+          // 5. Promo Card
+          item {
+            Surface(
+              shape = RoundedCornerShape(16.dp),
+              color =
+                if (uiState.promoApplied) {
+                  if (colors.isDark) colors.sageSoft.copy(alpha = 0.35f) else colors.sageSoft
+                } else colors.surface,
+              border = BorderStroke(1.dp, colors.sage.copy(alpha = 0.25f)),
               modifier = Modifier.fillMaxWidth(),
             ) {
               Row(
@@ -411,75 +536,13 @@ fun CartReviewScreen(
                       Modifier
                         .size(36.dp)
                         .clip(CircleShape)
-                        .background(colors.surfaceContainer),
+                        .background(if (colors.isDark) colors.sageSoft else colors.sage),
                     contentAlignment = Alignment.Center,
                   ) {
                     Icon(
-                      imageVector = Icons.Filled.Restaurant,
+                      imageVector = Icons.Filled.ConfirmationNumber,
                       contentDescription = null,
-                      tint = colors.brandOliveText,
-                      modifier = Modifier.size(18.dp),
-                    )
-                  }
-                  Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                      text = "CHEF'S INSTRUCTIONS",
-                      style = MaterialTheme.typography.labelSmall,
-                      color = colors.textSecondary,
-                    )
-                    Text(
-                      text =
-                        if (uiState.checkout.chefInstructions.isBlank())
-                          "Tap edit to add baking notes"
-                        else "“${uiState.checkout.chefInstructions}”",
-                      style = MaterialTheme.typography.bodyMedium.copy(fontStyle = FontStyle.Italic),
-                      color = colors.textPrimary,
-                      maxLines = 1,
-                      overflow = TextOverflow.Ellipsis,
-                    )
-                  }
-                }
-                IconButton(
-                  onClick = { showInstructionsDialog = true },
-                  modifier = Modifier.testTag("edit_chef_instructions_button"),
-                ) {
-                  Icon(
-                    imageVector = Icons.Filled.Edit,
-                    contentDescription = "Edit chef instructions",
-                    tint = colors.textSecondary,
-                    modifier = Modifier.size(19.dp),
-                  )
-                }
-              }
-            }
-          }
-
-          // 5. Promo Card
-          item {
-            Surface(
-              shape = RoundedCornerShape(16.dp),
-              color = if (uiState.promoApplied) colors.sageSoft else colors.surface,
-              border = BorderStroke(1.dp, colors.sage.copy(alpha = 0.25f)),
-              modifier = Modifier.fillMaxWidth(),
-            ) {
-              Row(
-                modifier = Modifier.padding(14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-              ) {
-                Row(
-                  verticalAlignment = Alignment.CenterVertically,
-                  horizontalArrangement = Arrangement.spacedBy(10.dp),
-                  modifier = Modifier.weight(1f),
-                ) {
-                  Box(
-                    modifier = Modifier.size(36.dp).clip(CircleShape).background(colors.sage),
-                    contentAlignment = Alignment.Center,
-                  ) {
-                    Icon(
-                      imageVector = Icons.Filled.LocalOffer,
-                      contentDescription = null,
-                      tint = Color.White,
+                      tint = if (colors.isDark) colors.sage else Color.White,
                       modifier = Modifier.size(18.dp),
                     )
                   }
@@ -489,21 +552,19 @@ fun CartReviewScreen(
                       horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                       Text(
-                        text =
-                          if (uiState.promoApplied) "${uiState.promoCode} Applied"
-                          else "Apply ${uiState.promoCode}",
-                        style = MaterialTheme.typography.titleSmall,
+                        text = uiState.promoCode,
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                         color = colors.sage,
                       )
                       Surface(
                         shape = RoundedCornerShape(4.dp),
-                        color = colors.sage.copy(alpha = 0.14f),
+                        color = if (colors.isDark) colors.sageSoft else colors.sage.copy(alpha = 0.14f),
                       ) {
                         Text(
-                          text = "-20%",
+                          text = if (uiState.promoApplied) "Applied (-20%)" else "Save 20%",
                           style = MaterialTheme.typography.labelSmall,
                           color = colors.sage,
-                          modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp),
+                          modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
                         )
                       }
                     }
@@ -513,7 +574,7 @@ fun CartReviewScreen(
                           "You saved $${"%.2f".format(pricing.promoDiscount)} on artisanal pies"
                         else "Tap Apply for 20% off first wood-fired order",
                       style = MaterialTheme.typography.bodySmall,
-                      color = colors.textSecondary,
+                      color = if (colors.isDark) colors.sage else colors.textSecondary,
                     )
                   }
                 }
@@ -521,7 +582,7 @@ fun CartReviewScreen(
                   Text(
                     text = if (uiState.promoApplied) "Remove" else "Apply",
                     style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                    color = if (uiState.promoApplied) colors.terracotta else colors.sage,
+                    color = if (uiState.promoApplied) colors.errorText else colors.sage,
                   )
                 }
               }
@@ -533,7 +594,7 @@ fun CartReviewScreen(
             Surface(
               shape = RoundedCornerShape(18.dp),
               color = colors.surface,
-              border = BorderStroke(1.dp, colors.borderSubtle),
+              border = BorderStroke(1.dp, colors.borderSubtle.copy(alpha = 0.7f)),
               modifier = Modifier.fillMaxWidth(),
             ) {
               Column(
@@ -542,8 +603,8 @@ fun CartReviewScreen(
               ) {
                 Text(
                   text = "Payment Breakdown",
-                  style = MaterialTheme.typography.titleLarge.copy(fontSize = 18.sp),
-                  color = colors.brandOliveText,
+                  style = MaterialTheme.typography.titleMedium.copy(fontSize = 16.sp, fontWeight = FontWeight.SemiBold),
+                  color = if (colors.isDark) colors.textPrimary else colors.brandOliveText,
                 )
 
                 ReviewPriceRow("Item Subtotal", "$${"%.2f".format(pricing.subtotal)}")
@@ -593,14 +654,20 @@ fun CartReviewScreen(
                 ) {
                   Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(5.dp),
                   ) {
                     Text(
                       text = if (isPickup) "Curbside Packaging" else "Wood-Fired Delivery Fee",
                       style = MaterialTheme.typography.bodyMedium,
                       color = colors.textSecondary,
                     )
-                    if (pricing.isFreeDeliveryUnlocked) {
+                    Icon(
+                      imageVector = Icons.Filled.Info,
+                      contentDescription = null,
+                      tint = colors.brass,
+                      modifier = Modifier.size(14.dp),
+                    )
+                    if (pricing.isFreeDeliveryUnlocked && !colors.isDark) {
                       Text(
                         text = "$2.49",
                         style =
@@ -612,7 +679,10 @@ fun CartReviewScreen(
                     }
                   }
                   if (pricing.isFreeDeliveryUnlocked) {
-                    Surface(shape = RoundedCornerShape(50), color = colors.sageSoft) {
+                    Surface(
+                      shape = RoundedCornerShape(4.dp),
+                      color = if (colors.isDark) colors.sageSoft.copy(alpha = 0.45f) else colors.sageSoft,
+                    ) {
                       Text(
                         text = "FREE",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
@@ -629,42 +699,38 @@ fun CartReviewScreen(
                   }
                 }
 
-                ReviewPriceRow("Estimated Taxes & Kitchen Fee", "$${"%.2f".format(pricing.tax)}")
+                ReviewPriceRow("Taxes & Kitchen Care Fee", "$${"%.2f".format(pricing.tax)}")
 
-                Surface(
-                  shape = RoundedCornerShape(12.dp),
-                  color = colors.surfaceContainer.copy(alpha = 0.55f),
-                  modifier = Modifier.fillMaxWidth(),
+                HorizontalDivider(color = colors.borderSubtle)
+
+                Row(
+                  modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                  horizontalArrangement = Arrangement.SpaceBetween,
+                  verticalAlignment = Alignment.Bottom,
                 ) {
-                  Row(
-                    modifier = Modifier.fillMaxWidth().padding(12.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                  ) {
-                    Column {
-                      Text(
-                        text = "TOTAL PAYABLE",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = colors.textSecondary,
-                      )
-                      Text(
-                        text = "Inclusive of all local kitchen dues",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = colors.sage,
-                      )
-                    }
+                  Column {
                     Text(
-                      text = "$${"%.2f".format(pricing.totalPayable)}",
-                      style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.ExtraBold),
-                      color = colors.textPrimary,
+                      text = "TOTAL PAYABLE",
+                      style = MaterialTheme.typography.labelSmall,
+                      color = colors.textSecondary,
+                    )
+                    Text(
+                      text = "Inclusive of all artisanal taxes",
+                      style = MaterialTheme.typography.labelSmall,
+                      color = colors.sage,
                     )
                   }
+                  Text(
+                    text = "$${"%.2f".format(pricing.totalPayable)}",
+                    style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.ExtraBold),
+                    color = colors.textPrimary,
+                  )
                 }
               }
             }
           }
 
-          // 7. Trust Note
+          // 7. Trust Indicator
           item {
             Row(
               modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
@@ -674,7 +740,7 @@ fun CartReviewScreen(
               Icon(
                 imageVector = Icons.Filled.VerifiedUser,
                 contentDescription = null,
-                tint = colors.sage,
+                tint = if (colors.isDark) colors.brass else colors.sage,
                 modifier = Modifier.size(17.dp),
               )
               Spacer(modifier = Modifier.width(6.dp))
@@ -689,8 +755,8 @@ fun CartReviewScreen(
 
         // Sticky Bottom Checkout Bar
         Surface(
-          color = colors.surface.copy(alpha = 0.96f),
-          shadowElevation = 10.dp,
+          color = if (colors.isDark) colors.surfaceContainer.copy(alpha = 0.96f) else colors.surface.copy(alpha = 0.96f),
+          shadowElevation = 12.dp,
           modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth(),
         ) {
           Column {
@@ -711,7 +777,7 @@ fun CartReviewScreen(
                   color = colors.textSecondary,
                 )
                 Row(
-                  verticalAlignment = Alignment.CenterVertically,
+                  verticalAlignment = Alignment.Bottom,
                   horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                   Text(
@@ -720,14 +786,12 @@ fun CartReviewScreen(
                     color = colors.textPrimary,
                   )
                   if (pricing.totalSavings > 0) {
-                    Surface(shape = RoundedCornerShape(6.dp), color = colors.sageSoft) {
-                      Text(
-                        text = "Saved $${"%.2f".format(pricing.totalSavings)}",
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                        color = colors.sage,
-                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
-                      )
-                    }
+                    Text(
+                      text = "Saved $${"%.2f".format(pricing.totalSavings)}",
+                      style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                      color = colors.sage,
+                      modifier = Modifier.padding(bottom = 3.dp),
+                    )
                   }
                 }
               }
@@ -735,20 +799,24 @@ fun CartReviewScreen(
               Button(
                 onClick = onContinueToPayment,
                 shape = RoundedCornerShape(50),
-                colors = ButtonDefaults.buttonColors(containerColor = colors.terracotta),
-                contentPadding = PaddingValues(horizontal = 18.dp),
+                colors =
+                  ButtonDefaults.buttonColors(
+                    containerColor = colors.terracotta,
+                    contentColor = colors.onTerracotta,
+                  ),
+                contentPadding = PaddingValues(horizontal = 20.dp),
                 modifier = Modifier.height(50.dp).testTag("continue_to_payment_button"),
               ) {
                 Text(
                   text = "Continue to Payment",
                   style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp, fontWeight = FontWeight.Bold),
-                  color = Color.White,
+                  color = colors.onTerracotta,
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Icon(
                   imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                   contentDescription = null,
-                  tint = Color.White,
+                  tint = colors.onTerracotta,
                   modifier = Modifier.size(18.dp),
                 )
               }
@@ -780,7 +848,7 @@ fun CartReviewScreen(
             showInstructionsDialog = false
           }
         ) {
-          Text("Save", color = colors.terracotta, fontWeight = FontWeight.Bold)
+          Text("Save", color = colors.terracottaAccent, fontWeight = FontWeight.Bold)
         }
       },
       dismissButton = {
@@ -800,23 +868,34 @@ private fun ReviewCartItemCard(
   onCustomize: () -> Unit,
 ) {
   val colors = MaterialTheme.pizzabiColors
+  val imageUrl =
+    if (colors.isDark) {
+      when (item.menuItemId) {
+        "hot_honey_pepperoni" -> PizzabiCatalog.DARK_CHECKOUT_PEPPERONI_URL
+        "margherita" -> PizzabiCatalog.DARK_CHECKOUT_MARGHERITA_URL
+        "garlic_herb_knots" -> PizzabiCatalog.DARK_CHECKOUT_KNOTS_URL
+        else -> item.imageUrl
+      }
+    } else {
+      item.imageUrl
+    }
+
   Surface(
-    shape = RoundedCornerShape(16.dp),
-    color = colors.surface,
-    border = BorderStroke(1.dp, colors.borderSubtle),
-    shadowElevation = 1.dp,
+    shape = RoundedCornerShape(14.dp),
+    color = if (colors.isDark) colors.surfaceContainer else colors.surfaceContainer.copy(alpha = 0.35f),
+    border = BorderStroke(1.dp, colors.borderSubtle.copy(alpha = 0.6f)),
     modifier = Modifier.fillMaxWidth(),
   ) {
     Row(
-      modifier = Modifier.padding(12.dp),
+      modifier = Modifier.padding(10.dp),
       horizontalArrangement = Arrangement.spacedBy(12.dp),
       verticalAlignment = Alignment.CenterVertically,
     ) {
       PizzabiNetworkImage(
-        imageUrl = item.imageUrl,
+        imageUrl = imageUrl,
         fallbackResId = item.imageResId,
         contentDescription = item.name,
-        modifier = Modifier.size(76.dp).clip(RoundedCornerShape(12.dp)),
+        modifier = Modifier.size(78.dp).clip(RoundedCornerShape(12.dp)),
       )
       Column(modifier = Modifier.weight(1f)) {
         Row(
@@ -835,7 +914,7 @@ private fun ReviewCartItemCard(
           Text(
             text = "$${"%.2f".format(item.unitPrice * item.quantity)}",
             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-            color = colors.textPrimary,
+            color = if (colors.isDark) colors.brass else colors.textPrimary,
           )
         }
         Text(
@@ -851,9 +930,31 @@ private fun ReviewCartItemCard(
           horizontalArrangement = Arrangement.SpaceBetween,
           verticalAlignment = Alignment.CenterVertically,
         ) {
+          Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            modifier =
+              Modifier
+                .clip(RoundedCornerShape(8.dp))
+                .clickable(onClick = onCustomize)
+                .padding(horizontal = 4.dp, vertical = 4.dp),
+          ) {
+            Text(
+              text = "Customize",
+              style = MaterialTheme.typography.labelLarge,
+              color = colors.terracottaAccent,
+            )
+            Icon(
+              imageVector = Icons.Filled.Tune,
+              contentDescription = null,
+              tint = colors.terracottaAccent,
+              modifier = Modifier.size(14.dp),
+            )
+          }
+
           Surface(
             shape = RoundedCornerShape(50),
-            color = colors.surfaceContainer,
+            color = colors.surface,
           ) {
             Row(
               modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp),
@@ -874,31 +975,10 @@ private fun ReviewCartItemCard(
               Icon(
                 imageVector = Icons.Filled.Add,
                 contentDescription = "Increase quantity",
-                tint = colors.brandOliveText,
+                tint = if (colors.isDark) colors.textPrimary else colors.brandOliveText,
                 modifier = Modifier.size(18.dp).clickable(onClick = onIncrease),
               )
             }
-          }
-          Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-            modifier =
-              Modifier
-                .clip(RoundedCornerShape(8.dp))
-                .clickable(onClick = onCustomize)
-                .padding(horizontal = 6.dp, vertical = 4.dp),
-          ) {
-            Icon(
-              imageVector = Icons.Filled.Tune,
-              contentDescription = null,
-              tint = colors.terracotta,
-              modifier = Modifier.size(15.dp),
-            )
-            Text(
-              text = "Customize",
-              style = MaterialTheme.typography.labelLarge,
-              color = colors.terracotta,
-            )
           }
         }
       }

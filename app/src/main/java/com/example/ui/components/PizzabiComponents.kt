@@ -223,9 +223,9 @@ fun PizzabiHomeTopBar(
             modifier = Modifier.testTag("theme_toggle_button"),
           ) {
             Icon(
-              imageVector = if (isDarkTheme) Icons.Filled.DarkMode else Icons.Filled.LightMode,
+              imageVector = if (isDarkTheme) Icons.Filled.LightMode else Icons.Filled.DarkMode,
               contentDescription = "Toggle theme",
-              tint = colors.textSecondary,
+              tint = if (isDarkTheme) colors.brass else colors.textSecondary,
             )
           }
           PizzabiProfileAvatar(onClick = onProfileClick)
@@ -292,9 +292,9 @@ fun PizzabiStackTopBar(
             modifier = Modifier.testTag("stack_theme_toggle"),
           ) {
             Icon(
-              imageVector = if (isDarkTheme) Icons.Filled.DarkMode else Icons.Filled.LightMode,
+              imageVector = if (isDarkTheme) Icons.Filled.LightMode else Icons.Filled.DarkMode,
               contentDescription = "Toggle theme",
-              tint = colors.textSecondary,
+              tint = if (isDarkTheme) colors.brass else colors.textSecondary,
             )
           }
           PizzabiProfileAvatar(onClick = onProfileClick)

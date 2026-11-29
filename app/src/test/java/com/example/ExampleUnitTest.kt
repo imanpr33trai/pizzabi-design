@@ -178,4 +178,15 @@ class ExampleUnitTest {
     assertTrue(cancelledOrder.isCancelled)
     assertEquals("rfnd_91823910", cancelledOrder.refundReference)
   }
+
+  @Test
+  fun nocturnal_dark_mode_checkout_hearth_assets_and_palette_are_configured() {
+    assertTrue(com.example.ui.theme.DarkPizzabiPalette.isDark)
+    assertFalse(com.example.ui.theme.LightPizzabiPalette.isDark)
+    assertTrue(PizzabiCatalog.DARK_CHECKOUT_PEPPERONI_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_CHECKOUT_MARGHERITA_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_CHECKOUT_KNOTS_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_ADD_ADDRESS_MAP_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_DELIVERY_DETAILS_MAP_URL.startsWith("https://"))
+  }
 }

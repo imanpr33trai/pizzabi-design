@@ -845,6 +845,8 @@ fun PizzabiAppShell(
           onSelectFavoritesMode = viewModel::setFavoritesDesignMode,
           onSelectOrdersMode = viewModel::setOrdersDesignMode,
           onSelectProfileMode = viewModel::setProfileDesignMode,
+          isDarkTheme = uiState.isDarkTheme,
+          onToggleTheme = viewModel::toggleTheme,
           onNavigateRoute = { route ->
             when (route) {
               PizzabiRoutes.HOME -> navigateTopLevel(TopLevelDestination.HOME)

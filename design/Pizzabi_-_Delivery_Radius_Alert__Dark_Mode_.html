@@ -1,0 +1,221 @@
+<!-- Pizzabi - Delivery Radius Alert (Dark Mode) -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-surface": "#dde4dd", "surface": "#0e1511", "on-error": "#690005", "on-secondary-container": "#acbea2", "secondary-fixed-dim": "#baccb0", "on-primary-fixed": "#390c00", "on-surface-variant": "#dbc1b9", "secondary-fixed": "#d6e8cb", "on-secondary-fixed": "#111f0d", "surface-container-low": "#161d19", "inverse-primary": "#97472b", "secondary": "#baccb0", "on-tertiary-container": "#362700", "surface-container-lowest": "#09100c", "tertiary-fixed-dim": "#e2c37f", "on-error-container": "#ffdad6", "background": "#0e1511", "tertiary-fixed": "#ffdf99", "secondary-container": "#3e4d38", "primary-fixed": "#ffdbd0", "on-background": "#dde4dd", "on-secondary": "#263421", "on-tertiary": "#3f2e00", "on-secondary-fixed-variant": "#3c4b36", "surface-bright": "#343b36", "primary": "#ffb59d", "tertiary": "#e2c37f", "outline": "#a38c85", "on-tertiary-fixed-variant": "#59440b", "inverse-surface": "#dde4dd", "surface-container": "#1a211d", "on-primary-container": "#511400", "on-tertiary-fixed": "#251a00", "tertiary-container": "#a98d4f", "primary-fixed-dim": "#ffb59d", "on-primary-fixed-variant": "#793016", "outline-variant": "#55433d", "on-primary": "#5b1a03", "surface-variant": "#2f3632", "surface-container-highest": "#2f3632", "surface-tint": "#ffb59d", "inverse-on-surface": "#2b322e", "surface-dim": "#0e1511", "primary-container": "#d57757", "surface-container-high": "#242c27", "error-container": "#93000a", "error": "#ffb4ab" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "margin": "1rem", "gutter-desktop": "1.5rem", "space-lg": "1.5rem", "space-xs": "0.25rem", "margin-desktop": "3rem", "gutter": "1rem", "margin-tablet": "2rem", "space-sm": "0.5rem", "space-xl": "2.5rem", "space-md": "1rem" }, fontFamily: { "body-sm": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "display-mobile": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "display": ["Plus Jakarta Sans"] }, fontSize: { "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }], "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }], "headline-md": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }], "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "display-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "700" }], "display": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.03em", "fontWeight": "700" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md text-body-md flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_8px_24px_-4px_rgba(10,14,12,0.45)]"><div class="h-16 px-gutter flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Go back" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:scale-95 transition-all" onclick="history.back()"><span class="material-symbols-outlined text-[20px]">arrow_back</span></button><h1 class="font-headline-sm text-headline-sm text-on-surface truncate">Checkout Hearth</h1></div><div class="flex items-center gap-space-xs"><button aria-label="Theme indicator toggle" class="w-11 h-11 flex items-center justify-center rounded-full text-tertiary hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[20px]">light_mode</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-1"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full px-gutter pt-16 pb-safe bg-surface"><div class="flex flex-col w-full pb-8">
+<!-- Status Aura Indicator -->
+<div class="relative w-full overflow-hidden rounded-xl bg-surface-container-low p-space-md shadow-xl mb-space-md">
+<div class="absolute -right-8 -top-8 w-44 h-44 rounded-full bg-tertiary/10 blur-2xl pointer-events-none"></div>
+<div class="absolute -left-10 -bottom-10 w-36 h-36 rounded-full bg-primary/10 blur-xl pointer-events-none"></div>
+<div class="relative flex flex-col gap-space-sm">
+<!-- Quality Badge & Icon -->
+<div class="flex items-center justify-between">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-tertiary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Quality Integrity Protocol</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[18px]">thermostat</span>
+</div>
+</div>
+<!-- Hero Title -->
+<h2 class="font-headline-md text-headline-md text-on-surface">
+        850°F Thermal Integrity Limit
+      </h2>
+<p class="font-label-lg text-label-lg text-tertiary">
+        Destination is outside our 8.0-mile Artisanal Delivery Radius
+      </p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+        To guarantee that your blistered sourdough crust arrives crisp, fragrant, and hot straight from our oak-fired hearth, we strictly deliver within 8 miles of our Elmwood Market oven. Your selected destination is 11.4 miles away.
+      </p>
+<!-- Radius Variance Indicator -->
+<div class="mt-space-xs p-space-sm rounded-lg bg-surface-container flex flex-col gap-2">
+<div class="flex items-center justify-between text-on-surface">
+<span class="font-label-md text-label-md flex items-center gap-1.5 text-secondary">
+<span class="material-symbols-outlined text-[16px]">radar</span>
+            Hearth Perimeter: Max 8.0 mi
+          </span>
+<span class="font-label-md text-label-md text-tertiary font-semibold">
+            Actual: 11.4 mi (+3.4 mi)
+          </span>
+</div>
+<!-- Visual Distance Bar -->
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden flex">
+<div class="bg-secondary h-full rounded-l-full" style="width: 70%;"></div>
+<div class="bg-tertiary h-full rounded-r-full animate-pulse" style="width: 30%;"></div>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant font-label-sm text-label-sm">
+<span>Oven Hearth (0 mi)</span>
+<span class="text-secondary font-medium">8.0 mi Freshness Boundary</span>
+<span class="text-tertiary">11.4 mi</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Attempted Address Card -->
+<div class="w-full bg-surface-container-low rounded-xl p-space-md mb-space-md flex items-center justify-between shadow-md">
+<div class="flex items-start gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">fmd_bad</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Attempted Delivery Destination</span>
+<span class="font-label-lg text-label-lg text-on-surface truncate">742 Evergreen Terr, Springfield</span>
+<span class="font-body-sm text-body-sm text-tertiary">3.4 miles beyond thermal cutoff</span>
+</div>
+</div>
+<button aria-label="Change address" class="p-2 text-secondary hover:text-on-surface transition-colors flex-shrink-0" type="button">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</div>
+<!-- Artisanal Solutions -->
+<div class="flex flex-col gap-space-sm mb-space-md">
+<div class="flex items-center gap-2 px-1">
+<span class="material-symbols-outlined text-[18px] text-tertiary">explore</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Available Solutions</h3>
+</div>
+<!-- Option 1: Pickup (Recommended) -->
+<div class="relative rounded-xl bg-surface-container-high p-space-md shadow-lg flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm uppercase tracking-wide">
+          Recommended • 10% Off Applied
+        </span>
+<span class="font-label-lg text-label-lg text-tertiary font-bold">-$4.55</span>
+</div>
+<div class="flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[22px]">shopping_bag</span>
+</div>
+<div class="flex flex-col min-w-0">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Curbside Pickup at Hearth #04</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
+            Elmwood Market • 3.2 mi away
+          </p>
+<div class="flex items-center gap-3 mt-2 font-label-md text-label-md text-secondary">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+              Ready in 20 mins
+            </span>
+<span>•</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">inventory_2</span>
+              Vented craft box
+            </span>
+</div>
+</div>
+</div>
+<button class="mt-1 w-full h-12 rounded-full bg-primary-container text-on-primary font-label-lg text-label-lg shadow-md active:scale-[0.99] transition-all flex items-center justify-center gap-2" type="button">
+<span>Switch to Curbside Pickup</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<!-- Option 2: Choose In-Range Address -->
+<div class="rounded-xl bg-surface-container-low p-space-md shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Eligible Delivery Locations</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2 saved within 8.0 mi</span>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Address item 1 -->
+<button class="w-full text-left p-space-sm rounded-lg bg-surface-container flex items-center justify-between hover:bg-surface-container-high transition-colors" type="button">
+<div class="flex items-center gap- space-sm min-w-0">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant mr-3 flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">apartment</span>
+</div>
+<div class="flex flex-col min-w-0 text-left">
+<span class="font-label-md text-label-md text-on-surface">Design Studio loft</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">412 Franklin Ave, Ste 3B • 4.1 mi from oven</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold ml-2 whitespace-nowrap">Deliver Here</span>
+</button>
+<!-- Address item 2 -->
+<button class="w-full text-left p-space-sm rounded-lg bg-surface-container flex items-center justify-between hover:bg-surface-container-high transition-colors" type="button">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant mr-3 flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">home_work</span>
+</div>
+<div class="flex flex-col min-w-0 text-left">
+<span class="font-label-md text-label-md text-on-surface">North Park Atelier</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">88 Lincoln Blvd • 6.8 mi from oven</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold ml-2 whitespace-nowrap">Deliver Here</span>
+</button>
+</div>
+<button class="w-full py-2.5 rounded-full bg-surface-container text-secondary font-label-md text-label-md flex items-center justify-center gap-1.5 hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">add_location_alt</span>
+<span>Add a New Eligible Address</span>
+</button>
+</div>
+</div>
+<!-- Retained Basket Snapshot Card -->
+<div class="w-full bg-surface-container-low rounded-xl p-space-md mb-space-lg shadow-md flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-tertiary">local_mall</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Your Oven Queue</h3>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-secondary font-label-sm text-label-sm">
+        3 Items Held (12m left)
+      </span>
+</div>
+<!-- Items Preview -->
+<div class="flex flex-col gap-2 pt-1 font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex justify-between items-center">
+<span class="truncate">1× Diavola Nduja &amp; Smoked Fior di Latte</span>
+<span class="text-on-surface font-medium ml-2">$22.00</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="truncate">1× Wild Chanterelle &amp; Thyme White Pie</span>
+<span class="text-on-surface font-medium ml-2">$20.50</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="truncate">1× Blistered Rosemary Focaccia Strips</span>
+<span class="text-on-surface font-medium ml-2">$3.00</span>
+</div>
+</div>
+<div class="h-px w-full bg-surface-container-highest my-1"></div>
+<!-- Financial Breakdown -->
+<div class="flex flex-col gap-1.5 font-body-sm text-body-sm">
+<div class="flex justify-between text-on-surface-variant">
+<span>Cart Items Subtotal</span>
+<span class="text-on-surface">$45.50</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>Artisanal Thermal Packaging</span>
+<span class="text-on-surface">$1.50</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant">Dedicated Hearth Courier</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-tertiary font-label-sm text-label-sm font-semibold">
+          OUT OF ZONE
+        </span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>Estimated State &amp; Local Tax</span>
+<span class="text-on-surface">$4.64</span>
+</div>
+<div class="flex justify-between text-headline-sm font-headline-sm text-on-surface pt-2">
+<span>Order Total</span>
+<span class="text-tertiary">$51.64</span>
+</div>
+</div>
+</div>
+<!-- Primary Bottom Actions -->
+<div class="flex flex-col gap-space-sm mt-auto">
+<button class="w-full h-12 px-6 rounded-full bg-primary-container text-on-primary font-label-lg text-label-lg shadow-lg hover:bg-opacity-90 active:scale-95 transition-all flex items-center justify-center gap-2" type="button">
+<span>Switch to Curbside Pickup (Ready in 20 min)</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+<button class="w-full h-11 px-6 rounded-full bg-transparent text-secondary hover:text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">swap_horiz</span>
+<span>Change Delivery Address</span>
+</button>
+</div>
+</div></main></body></html>

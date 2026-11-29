@@ -5,7 +5,7 @@ Faithful Jetpack Compose + Material 3 implementation of the **Pizzabi** artisana
 
 ### Palette & Typography
 - **Light Theme:** Warm Cream Background (`#F7F3EA`), Pure White Surface (`#FFFFFF`), Warm Sand Container (`#F0ECE2`), Subtle Border (`#E7E0D4`), Espresso Ink (`#30251F`), Deep Olive Brand (`#263A30`), Terracotta CTA (`#C65B3D`), Brass Accent (`#C6A15B`), Sage (`#84947B` / `#52734F`).
-- **Dark Theme:** Forest Charcoal Background (`#141B17`), Deep Pine Surface (`#1D2721`), Elevated Pine (`#253128`), Border (`#38443A`), Warm Cream Text (`#F4F0E7`), Terracotta Dark (`#D47656`), Sage Dark (`#91B18A`), Brass Dark (`#D6B875`).
+- **Dark Theme (Nocturnal Hearth):** Deep Charcoal-Pine (`#0E1511`), Tonal Containers (`#161D19` / `#1A211D` / `#242C27` / `#2F3632`), On-Surface Ink (`#DDE4DD`), Warm Variant (`#DBC1B9`), Peach Terracotta (`#FFB59D`), Primary Terracotta Container (`#D57757`), Sage (`#BACCB0` / `#3E4D38`), Warm Brass (`#E2C37F`).
 - **Typography:** Bundled `Plus Jakarta Sans` font family (`res/font/plus_jakarta_sans.ttf`).
 
 ---
@@ -44,6 +44,7 @@ Faithful Jetpack Compose + Material 3 implementation of the **Pizzabi** artisana
 | 28 | **Personal Info & Dietary** | `Pizzabi_-_Personal_Information___Dietary_Preferences.html` | Completed | Alex Rivera editable identity & verified badges, Birthday Treat banner, 6 toggleable Dietary/Allergen pills, 3 Crust & Hearth Baking radio cards, eco cutlery toggle |
 | 29 | **Saved Payment Vault** | `Pizzabi_-_Saved_Payment_Methods___Razorpay_Vault.html` | Completed | Razorpay PCI-DSS L1 banner, Saved UPI handles & Tokenized Cards Vault CRUD dialogs, Doorstep UPI QR / COD toggles, Refund Settlement destination selector |
 | 30 | **Hearth Rewards & Loyalty Club** | `Pizzabi_-_Hearth_Rewards___Loyalty_Club.html` | Completed | Gold Tier pass (`1,420 Hearth Embers`) + `Scan at Oven` QR modal (`PZB-ALX-9824`), Tier Milestones stepper, Hearth Perks, 2-col Bake House Rewards grid, Ember Activity log |
-| 31 | **Hideable Design Switcher** | Cross-screen utility | Completed | Right-edge floating `Designs` pill that hides into a subtle edge tab and opens a switcher sheet for duplicate screen variants (`Categories`, `Search & Filter`, `Favorites`, `Orders`, `Profile`) and quick screen jumping |
-| 32 | **Build & Verification** | Project-wide | Completed | Compiled with `compile_applet` and verified with JVM unit tests (`gradle :app:testDebugUnitTest --tests "com.example.ExampleUnitTest"`) |
+| 31 | **Hideable Design Switcher** | Cross-screen utility | Completed | Right-edge floating `Designs` pill that hides into a subtle edge tab and opens a switcher sheet for Theme Appearance (`Warm Ivory` / `Nocturnal Dark`), duplicate screen variants (`Categories`, `Search & Filter`, `Favorites`, `Orders`, `Profile`), and quick screen jumping |
+| 32 | **Checkout Hearth (Dark Mode Parity)** | `Pizzabi_-_Cart_Review__Dark_Mode_.html`, `Pizzabi_-_Delivery_Details__Dark_Mode_.html`, `Pizzabi_-_Add_Delivery_Address__Dark_Mode_.html`, `Pizzabi_-_Delivery_Radius_Alert__Dark_Mode_.html` | Completed | Full Nocturnal Dark Mode palette & tonal surfaces across `Cart Review`, `Delivery Details`, `Add Delivery Address`, and `Delivery Radius Alert`: glowing stepper underline, dark-mood photography & dispatch maps, `SMS Ready` & `Tier A` badges, `Drop Protocol` monospace highlight, visual distance bar, `Stone-Deck Vault` 145°F seal, and `Your Oven Queue` |
+| 33 | **Build & Verification** | Project-wide | Completed | Compiled with `compile_applet` and verified with JVM unit tests (`gradle :app:testDebugUnitTest --tests "com.example.ExampleUnitTest"`) |
 

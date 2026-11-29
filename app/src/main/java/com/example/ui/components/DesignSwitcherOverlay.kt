@@ -28,6 +28,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.DashboardCustomize
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.GridView
@@ -82,6 +83,8 @@ fun DesignSwitcherOverlay(
   modifier: Modifier = Modifier,
   onSelectOrdersMode: (OrdersDesignMode) -> Unit = {},
   onSelectProfileMode: (ProfileDesignMode) -> Unit = {},
+  isDarkTheme: Boolean = false,
+  onToggleTheme: () -> Unit = {},
 ) {
   val colors = MaterialTheme.pizzabiColors
   var showSheet by remember { mutableStateOf(false) }
@@ -263,6 +266,37 @@ fun DesignSwitcherOverlay(
         }
 
         HorizontalDivider(color = colors.borderSubtle)
+
+        // 0. Theme Appearance Switcher (Warm Ivory vs Nocturnal Dark Mode)
+        VariantSelectorCard(
+          icon = Icons.Filled.DarkMode,
+          title = "Theme Appearance",
+          subtitle = "Preview Warm Ivory Light or Nocturnal Dark Mode across screens",
+        ) {
+          FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+          ) {
+            SwitcherChoiceChip(
+              label = "Warm Ivory (Light)",
+              selected = !isDarkTheme,
+              onClick = {
+                if (isDarkTheme) onToggleTheme()
+                showSheet = false
+              },
+              testTag = "switcher_theme_light",
+            )
+            SwitcherChoiceChip(
+              label = "Nocturnal (Dark)",
+              selected = isDarkTheme,
+              onClick = {
+                if (!isDarkTheme) onToggleTheme()
+                showSheet = false
+              },
+              testTag = "switcher_theme_dark",
+            )
+          }
+        }
 
         // 1. Categories Duplicate Design Switcher
         VariantSelectorCard(
@@ -484,6 +518,18 @@ fun DesignSwitcherOverlay(
             }
             QuickJumpPill("Cart Review") {
               onNavigateRoute("cart_review")
+              showSheet = false
+            }
+            QuickJumpPill("Delivery Details") {
+              onNavigateRoute("delivery_details")
+              showSheet = false
+            }
+            QuickJumpPill("Add Address") {
+              onNavigateRoute("add_address")
+              showSheet = false
+            }
+            QuickJumpPill("Radius Alert") {
+              onNavigateRoute("delivery_radius_alert")
               showSheet = false
             }
             QuickJumpPill("Payment Method") {

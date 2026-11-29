@@ -78,6 +78,21 @@ object PizzabiCatalog {
   const val VERACE_ORDER_URL =
     "https://lh3.googleusercontent.com/aida-public/AB6AXuDPjmqFUAuXlHD702oWtRNUjECCU3tA_8KVhbpf9MrW7CNyens3jeq5kN8r4OcV-k1JI_2yG9OimarROnDgbWN5CIn2HCDfS8WOmBABBDEAuw7irpjEscd2qgbzYxSIlvX1AsZmcw0pm_TmSbHVeV-ZZ0UxeHJ8M1oHIkKEjyBpJvzLhRHdp7REs4z8jLCeTM_VnuVuYLBOM98nlEAe745f5c6zFj_mE3RPYy26Ga4"
 
+  const val DARK_CHECKOUT_PEPPERONI_URL =
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuB3qo0aa2U3FRaKDPiH_2aCkcqcblWGPxj-lZ9f_Ww59Ekwg3WnhdnVYFHPmNnO628T4pMlF96paFwjJg61Ra205xW2oy3BATBwUvH9hH-mY9f6WP1NNSgmhZL2G56taAX9PtBoEKyQF6KImBzDUKPcwktTOdbW96By65lbZWsnMWe-xUtVzFt5CNd4kfKGRAGVdbmsUgzzFSMkADbtRUeuomzqcsvrIoEpU7qmnpg"
+
+  const val DARK_CHECKOUT_MARGHERITA_URL =
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuBoP4MhydkPlroa8l0BB4VBKCJjbOnTEOZ2d82nmdHmYns_PbXI7vLjM7rJFoxWgUXg_X66ObS19aK2xvFE6e4oKoZ92SSH1sPbgLxEXDm8vq81yg0Fqkov6yRY55qAUE-t0Nj1Rvv8lXNedXjpH_uJvqUsKnuYzWiejqUt25jY5xJZYZ76V34zdd2yAkugvo-gzWmuU6wRoeAF_no12m-btR23NtZ0rbnSCv4jxT0"
+
+  const val DARK_CHECKOUT_KNOTS_URL =
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuA8JiEIkNGWFcCxMSGt92siSjHGuFqvgDNyKKaOT6kRWrF9GjO6lFJZ6Qt8MR2cBKnGYo8zYpEznOIx5SoyLqlSooW26eWHjH82LinoIYzJ_n45Vy4jywPBdATpYQ3wGkYB1j-UG70WYU-i59HfsOFhRY4jWtS2FTj9o2SAIt7YuOph7nJYWyWL-LNUgFt80fWagC4LOlr_RP-abghpkKsk-ZdVYjaiGT9PByYbShw"
+
+  const val DARK_ADD_ADDRESS_MAP_URL =
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuDxcGw16VinOiU-5-DM6J7D4RodnwX9VnWiIUXagOhmYmiM6WGsqXHExMGU5t6PQDqd7yr-AfoKbk5-iNebPs1jKitlIN5F4qOh5Ey4x_v1zcOc5ypDJep3T7i03D9CxULA0FeElEKg3HSksasrj4TM5YyXDub_6IK9VsBW9GOO1IhzC90FVVnMaI6aQH4E1osaTjpPokZMy3yCHm7fxKe6V-yAEnBuGvYDp96BDHI"
+
+  const val DARK_DELIVERY_DETAILS_MAP_URL =
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuBIhDrUc1dfq7pJWd71xDyJ6hNCjDxl3hWdSXyNgtM0wJ0afestC_dviRTA-N2dXSN3_aNamkHpgIofbMu5jsy3Bb34Nhy752EFP1lvewMu5qFp8jLOwgihm118vmPuxFJd7wZWz65wnyDVPtt13e691Rsk1Qf-woLoaxzZuxrervy7S8IYIRyNa_O08sintk2DSTT6fJy5TbPeqhWMnw3B1aW4qRjdBJaQICIQpWk"
+
   val curatedCollections: List<CuratedCollection> =
     listOf(
       CuratedCollection(

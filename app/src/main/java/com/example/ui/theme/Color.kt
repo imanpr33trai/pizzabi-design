@@ -24,19 +24,27 @@ val SageMuted = Color(0xFF84947B)
 val SageSoft = Color(0xFFEEF2EB)
 val NeutralPendingLight = Color(0xFFD6CEC2)
 
-// Core Artisanal Palette - Dark
-val ForestCharcoalBackground = Color(0xFF141B17)
-val DeepPineSurface = Color(0xFF1D2721)
-val ElevatedPineContainer = Color(0xFF253128)
-val ElevatedPineHigh = Color(0xFF2B382E)
-val BorderDark = Color(0xFF38443A)
-val CreamTextPrimaryDark = Color(0xFFF4F0E7)
-val StoneTextSecondaryDark = Color(0xFFB8B5A9)
-val OliveAccentDark = Color(0xFFA8B99E)
-val TerracottaDark = Color(0xFFD47656)
-val SageDark = Color(0xFF91B18A)
-val BrassDark = Color(0xFFD6B875)
-val SageBgDark = Color(0xFF203126)
+// Core Artisanal Palette - Nocturnal Dark (Stitch Dark Mode Tokens)
+val ForestCharcoalBackground = Color(0xFF0E1511)
+val NocturnalSurfaceLowest = Color(0xFF09100C)
+val NocturnalSurfaceLow = Color(0xFF161D19)
+val DeepPineSurface = Color(0xFF1A211D)
+val ElevatedPineContainer = Color(0xFF242C27)
+val ElevatedPineHigh = Color(0xFF2F3632)
+val BorderDark = Color(0xFF2F3632)
+val OutlineVariantDark = Color(0xFF55433D)
+val CreamTextPrimaryDark = Color(0xFFDDE4DD)
+val StoneTextSecondaryDark = Color(0xFFDBC1B9)
+val OliveAccentDark = Color(0xFFBACCB0)
+val TerracottaDark = Color(0xFFD57757)
+val TerracottaPeachDark = Color(0xFFFFB59D)
+val OnTerracottaDark = Color(0xFF390C00)
+val SageDark = Color(0xFFBACCB0)
+val BrassDark = Color(0xFFE2C37F)
+val BrassContainerDark = Color(0xFFA98D4F)
+val OnBrassContainerDark = Color(0xFF362700)
+val SageBgDark = Color(0xFF3E4D38)
+val ErrorDark = Color(0xFFFFB4AB)
 
 @Immutable
 data class PizzabiPalette(
@@ -44,6 +52,8 @@ data class PizzabiPalette(
   val surface: Color,
   val surfaceContainer: Color,
   val surfaceElevated: Color,
+  val surfaceLow: Color,
+  val surfaceLowest: Color,
   val borderSubtle: Color,
   val textPrimary: Color,
   val textSecondary: Color,
@@ -51,12 +61,17 @@ data class PizzabiPalette(
   val brandOliveSoft: Color,
   val brandOliveText: Color,
   val terracotta: Color,
+  val terracottaAccent: Color,
+  val onTerracotta: Color,
   val terracottaSoft: Color,
   val brass: Color,
   val brassSoft: Color,
+  val brassContainer: Color,
+  val onBrassContainer: Color,
   val sage: Color,
   val sageSoft: Color,
   val neutralPending: Color,
+  val errorText: Color,
   val isDark: Boolean,
 )
 
@@ -66,6 +81,8 @@ val LightPizzabiPalette =
     surface = PureWhiteSurface,
     surfaceContainer = WarmSandContainer,
     surfaceElevated = PureWhiteSurface,
+    surfaceLow = WarmSandContainer,
+    surfaceLowest = WarmCreamBackground,
     borderSubtle = SubtleBorderLight,
     textPrimary = EspressoTextPrimary,
     textSecondary = WarmTaupeTextSecondary,
@@ -73,12 +90,17 @@ val LightPizzabiPalette =
     brandOliveSoft = DeepOliveSoft,
     brandOliveText = DeepOliveBrand,
     terracotta = TerracottaCta,
+    terracottaAccent = TerracottaCta,
+    onTerracotta = Color.White,
     terracottaSoft = TerracottaSoft,
     brass = BrassAccent,
     brassSoft = BrassSoft,
+    brassContainer = BrassSoft,
+    onBrassContainer = Color(0xFF5D4202),
     sage = SageAccent,
     sageSoft = SageSoft,
     neutralPending = NeutralPendingLight,
+    errorText = TerracottaCta,
     isDark = false,
   )
 
@@ -88,6 +110,8 @@ val DarkPizzabiPalette =
     surface = DeepPineSurface,
     surfaceContainer = ElevatedPineContainer,
     surfaceElevated = ElevatedPineHigh,
+    surfaceLow = NocturnalSurfaceLow,
+    surfaceLowest = NocturnalSurfaceLowest,
     borderSubtle = BorderDark,
     textPrimary = CreamTextPrimaryDark,
     textSecondary = StoneTextSecondaryDark,
@@ -95,12 +119,17 @@ val DarkPizzabiPalette =
     brandOliveSoft = SageBgDark,
     brandOliveText = OliveAccentDark,
     terracotta = TerracottaDark,
+    terracottaAccent = TerracottaPeachDark,
+    onTerracotta = OnTerracottaDark,
     terracottaSoft = Color(0xFF36221C),
     brass = BrassDark,
     brassSoft = ElevatedPineContainer,
+    brassContainer = BrassContainerDark,
+    onBrassContainer = OnBrassContainerDark,
     sage = SageDark,
     sageSoft = SageBgDark,
-    neutralPending = BorderDark,
+    neutralPending = ElevatedPineHigh,
+    errorText = ErrorDark,
     isDark = true,
   )
 
