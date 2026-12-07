@@ -188,5 +188,9 @@ class ExampleUnitTest {
     assertTrue(PizzabiCatalog.DARK_CHECKOUT_KNOTS_URL.startsWith("https://"))
     assertTrue(PizzabiCatalog.DARK_ADD_ADDRESS_MAP_URL.startsWith("https://"))
     assertTrue(PizzabiCatalog.DARK_DELIVERY_DETAILS_MAP_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_SUCCESS_HEARTH_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_EXPIRED_PEPPERONI_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_EXPIRED_MARGHERITA_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_EXPIRED_KNOTS_URL.startsWith("https://"))
   }
 }

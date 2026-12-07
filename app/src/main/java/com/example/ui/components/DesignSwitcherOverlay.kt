@@ -536,6 +536,18 @@ fun DesignSwitcherOverlay(
               onNavigateRoute("payment_method")
               showSheet = false
             }
+            QuickJumpPill("Payment Status") {
+              onNavigateRoute("payment_status/FAILED")
+              showSheet = false
+            }
+            QuickJumpPill("Payment Success") {
+              onNavigateRoute("payment_success")
+              showSheet = false
+            }
+            QuickJumpPill("Slot Expired") {
+              onNavigateRoute("oven_slot_expired")
+              showSheet = false
+            }
           }
         }
       }

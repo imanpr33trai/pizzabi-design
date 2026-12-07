@@ -1,0 +1,336 @@
+<!-- Pizzabi - Payment Method (Dark Mode) -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;}body{overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-primary-container": "#511400", "surface-dim": "#0e1511", "surface-variant": "#2f3632", "on-primary-fixed": "#390c00", "outline": "#a38c85", "on-tertiary-fixed": "#251a00", "tertiary": "#e2c37f", "on-primary": "#5b1a03", "primary": "#ffb59d", "inverse-surface": "#dde4dd", "surface-container": "#1a211d", "surface-container-lowest": "#09100c", "primary-fixed-dim": "#ffb59d", "on-background": "#dde4dd", "surface-container-highest": "#2f3632", "inverse-on-surface": "#2b322e", "secondary": "#baccb0", "on-tertiary-container": "#362700", "background": "#0e1511", "secondary-fixed": "#d6e8cb", "on-tertiary": "#3f2e00", "tertiary-container": "#a98d4f", "on-secondary-fixed-variant": "#3c4b36", "on-secondary-fixed": "#111f0d", "surface-tint": "#ffb59d", "on-error": "#690005", "outline-variant": "#55433d", "surface": "#0e1511", "on-error-container": "#ffdad6", "primary-fixed": "#ffdbd0", "on-surface-variant": "#dbc1b9", "inverse-primary": "#97472b", "primary-container": "#d57757", "on-primary-fixed-variant": "#793016", "error": "#ffb4ab", "on-secondary": "#263421", "secondary-container": "#3e4d38", "on-tertiary-fixed-variant": "#59440b", "tertiary-fixed": "#ffdf99", "secondary-fixed-dim": "#baccb0", "surface-container-high": "#242c27", "on-secondary-container": "#acbea2", "on-surface": "#dde4dd", "tertiary-fixed-dim": "#e2c37f", "surface-container-low": "#161d19", "error-container": "#93000a", "surface-bright": "#343b36" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-lg": "1.5rem", "space-sm": "0.5rem", "margin": "1rem", "margin-desktop": "3rem", "gutter": "1rem", "margin-tablet": "2rem", "space-xs": "0.25rem", "space-md": "1rem", "space-xl": "2.5rem", "gutter-desktop": "1.5rem" }, fontFamily: { "body-sm": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "display-mobile": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "display": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"] }, fontSize: { "body-sm": ["12px", { lineHeight: "18px", fontWeight: "400" }], "label-lg": ["14px", { lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "600" }], "headline-lg-mobile": ["26px", { lineHeight: "34px", letterSpacing: "-0.01em", fontWeight: "700" }], "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "600" }], "headline-sm": ["18px", { lineHeight: "26px", fontWeight: "600" }], "body-md": ["14px", { lineHeight: "22px", fontWeight: "400" }], "display-mobile": ["36px", { lineHeight: "44px", letterSpacing: "-0.02em", fontWeight: "700" }], "label-sm": ["10px", { lineHeight: "14px", letterSpacing: "0.05em", fontWeight: "700" }], "headline-md": ["22px", { lineHeight: "30px", letterSpacing: "-0.01em", fontWeight: "600" }], "display": ["48px", { lineHeight: "56px", letterSpacing: "-0.03em", fontWeight: "700" }], "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }], "body-lg": ["16px", { lineHeight: "26px", fontWeight: "400" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col selection:bg-primary selection:text-on-primary"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-xs"><button aria-label="Go back" class="min-w-[48px] min-h-[48px] -ml-2 rounded-full flex items-center justify-center text-on-surface hover:text-primary transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><h1 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Payment Method</h1></div><div class="flex items-center gap-space-xs"><button aria-label="Toggle theme" class="min-w-[48px] min-h-[48px] rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" onclick="document.documentElement.classList.toggle('dark')" type="button"><span class="material-symbols-outlined text-[20px] dark:hidden">dark_mode</span><span class="material-symbols-outlined text-[20px] hidden dark:inline">light_mode</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 w-full pt-16 pb-safe bg-surface px-margin flex flex-col"><div class="flex flex-col w-full pb-32">
+<!-- Top Dispatch Order Header Badge -->
+<div class="flex items-center justify-between py-space-sm mb-space-sm">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-secondary">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-bold">KITCHEN ORDER #PZB-89241</span>
+</div>
+<div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container text-tertiary">
+<span class="material-symbols-outlined text-[15px]">timer</span>
+<span class="font-label-md text-label-md font-semibold">25–35 min</span>
+</div>
+</div>
+<!-- Order Summary Hero Card -->
+<div class="w-full rounded-xl bg-surface-container-high p-space-md shadow-md mb-space-lg relative overflow-hidden">
+<div class="absolute -right-6 -bottom-6 w-32 h-32 bg-primary/5 rounded-full pointer-events-none blur-2xl"></div>
+<div class="flex items-start justify-between mb-space-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest font-semibold">Amount Due</span>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="font-display-mobile text-display-mobile text-on-surface font-bold tracking-tight">$40.04</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">(incl. taxes &amp; delivery)</span>
+</div>
+</div>
+<span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-highest text-primary">
+<span class="material-symbols-outlined text-[22px]">receipt_long</span>
+</span>
+</div>
+<!-- Collapsible Mini Item Details -->
+<div class="p-space-sm rounded-lg bg-surface-container mb-space-sm space-y-1.5">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-secondary font-semibold">3 Artisanal Items for Alex Rivera</span>
+<span class="font-label-sm text-label-sm text-tertiary">Table #04</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+        Truffle Wild Mushroom (12"), Burrata Pugliese, Blood Orange Spritz
+      </p>
+</div>
+<!-- Dispatch & SSL Bar -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-space-xs">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">fireplace</span>
+<span class="font-label-md text-label-md">Direct Kitchen Dispatch • Est. 25–35 mins</span>
+</div>
+<div class="inline-flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-secondary">verified_user</span>
+<span class="font-label-sm text-label-sm">256-bit SSL Encrypted &amp; Insured</span>
+</div>
+</div>
+</div>
+<!-- SECTION 1: UPI / Instant Pay -->
+<div class="w-full flex flex-col mb-space-lg">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Instant UPI Pay</h2>
+</div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider font-semibold bg-surface-container-high px-2 py-0.5 rounded-full">Zero Surcharges</span>
+</div>
+<!-- Active Verified UPI Option Card -->
+<div class="w-full p-space-md rounded-xl bg-surface-container-highest shadow-sm mb-space-sm cursor-pointer transition-colors" id="upi-card" onclick="selectPayment('upi')">
+<div class="flex items-start justify-between">
+<div class="flex items-start gap-3">
+<div class="w-5 h-5 rounded-full bg-primary flex items-center justify-center mt-0.5 shadow-sm" id="upi-radio">
+<span class="w-2 h-2 rounded-full bg-on-primary"></span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">alex@okaxis</span>
+<span class="inline-flex items-center text-secondary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Primary UPI • Linked to Axis Bank</p>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container text-tertiary font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">bolt</span> Fastest
+        </span>
+</div>
+</div>
+<!-- Quick UPI Apps Strip -->
+<div class="grid grid-cols-3 gap-2">
+<button class="flex flex-col items-center justify-center py-2.5 px-2 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors text-center" type="button">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Google Pay</span>
+<span class="font-label-sm text-label-sm text-secondary">Instant</span>
+</button>
+<button class="flex flex-col items-center justify-center py-2.5 px-2 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors text-center" type="button">
+<span class="font-label-md text-label-md text-on-surface font-semibold">PhonePe</span>
+<span class="font-label-sm text-label-sm text-secondary">Pre-linked</span>
+</button>
+<button class="flex flex-col items-center justify-center py-2.5 px-2 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors text-center" type="button">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Paytm UPI</span>
+<span class="font-label-sm text-label-sm text-secondary">Rewards</span>
+</button>
+</div>
+</div>
+<!-- SECTION 2: Saved Cards in Razorpay Vault -->
+<div class="w-full flex flex-col mb-space-lg">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Cards in Vault</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock</span> PCI-DSS Certified
+      </span>
+</div>
+<!-- Sleek Artisanal Dark Card Container -->
+<div class="w-full rounded-xl bg-surface-container p-space-md shadow-sm mb-space-sm cursor-pointer transition-colors" id="card-box" onclick="selectPayment('card')">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-3">
+<div class="w-5 h-5 rounded-full bg-surface-container-highest flex items-center justify-center shadow-inner" id="card-radio">
+<span class="w-2 h-2 rounded-full bg-transparent"></span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-on-surface font-bold tracking-wider">HDFC BANK</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-tertiary font-label-sm text-label-sm font-semibold">Platinum</span>
+</div>
+</div>
+<!-- Contactless & Chip SVG icons -->
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">contactless</span>
+<span class="font-headline-sm text-headline-sm font-bold italic tracking-tighter text-primary">VISA</span>
+</div>
+</div>
+<!-- Card Number & Mask -->
+<div class="flex items-center justify-between mb-3 px-1">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm tracking-widest text-on-surface font-mono">••••  ••••  ••••  4829</span>
+</div>
+</div>
+<!-- Cardholder & CVV Row -->
+<div class="flex items-end justify-between pt-2">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Cardholder</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold tracking-wide uppercase mt-0.5">Alex Rivera</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Expires 08/27</span>
+</div>
+<!-- Integrated CVV Input Shield -->
+<div class="flex flex-col items-end">
+<label class="font-label-sm text-label-sm text-on-surface-variant mb-1 flex items-center gap-1" for="cvv-input">
+<span>CVV / CVC</span>
+<span class="material-symbols-outlined text-[13px] text-tertiary" title="3 digits on back of card">info</span>
+</label>
+<div class="flex items-center bg-surface-container-high rounded-lg px-2.5 h-10 w-28 shadow-inner">
+<input class="w-12 bg-transparent text-center font-headline-sm text-headline-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none tracking-widest" id="cvv-input" maxlength="3" onclick="event.stopPropagation();" placeholder="•••" type="password"/>
+<button aria-label="Toggle CVV visibility" class="ml-auto text-on-surface-variant hover:text-on-surface flex items-center" onclick="toggleCVVMask(event)" type="button">
+<span class="material-symbols-outlined text-[18px]" id="cvv-eye-icon">visibility</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Add Card Trigger Button -->
+<button class="w-full py-3 px-space-md rounded-xl bg-surface-container text-secondary hover:bg-surface-container-high transition-colors flex items-center justify-center gap-2 font-label-md text-label-md font-semibold" type="button">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>+ Add New Debit / Credit Card</span>
+</button>
+</div>
+<!-- SECTION 3: Net Banking -->
+<div class="w-full flex flex-col mb-space-lg">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Net Banking</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Instant Authorization</span>
+</div>
+<!-- Top 4 Banks Grid -->
+<div class="grid grid-cols-4 gap-2 mb-2">
+<button class="flex flex-col items-center justify-center p-2 rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors group" type="button">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary font-bold font-label-md text-label-md group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+          HDFC
+        </div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1.5 truncate">HDFC</span>
+</button>
+<button class="flex flex-col items-center justify-center p-2 rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors group" type="button">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-secondary font-bold font-label-md text-label-md group-hover:bg-secondary-container group-hover:text-on-secondary-container transition-colors">
+          ICICI
+        </div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1.5 truncate">ICICI</span>
+</button>
+<button class="flex flex-col items-center justify-center p-2 rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors group" type="button">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-tertiary font-bold font-label-md text-label-md group-hover:bg-tertiary-container group-hover:text-on-tertiary transition-colors">
+          SBI
+        </div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1.5 truncate">SBI</span>
+</button>
+<button class="flex flex-col items-center justify-center p-2 rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors group" type="button">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface font-bold font-label-md text-label-md group-hover:bg-surface-bright transition-colors">
+          AXIS
+        </div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1.5 truncate">Axis</span>
+</button>
+</div>
+<!-- View All 50+ Dropdown Trigger -->
+<button class="w-full py-2.5 px-space-md rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface flex items-center justify-between font-label-md text-label-md transition-colors" type="button">
+<span>View All 50+ Supported Banks</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+<!-- SECTION 4: Doorstep Settlement -->
+<div class="w-full flex flex-col mb-space-lg">
+<div class="flex items-center gap-2 mb-space-sm">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Doorstep Settlement</h2>
+</div>
+<div class="w-full p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high cursor-pointer transition-colors" id="pod-card" onclick="selectPayment('pod')">
+<div class="flex items-start gap-3">
+<div class="w-5 h-5 rounded-full bg-surface-container-highest flex items-center justify-center mt-0.5 shadow-inner" id="pod-radio">
+<span class="w-2 h-2 rounded-full bg-transparent"></span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Pay on Delivery (Contactless)</span>
+<span class="material-symbols-outlined text-secondary text-[22px]">qr_code_2</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-snug">
+            Cash or Dynamic QR on rider handheld device upon pizza arrival. Exact change or UPI accepted.
+          </p>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION 5: Artisanal Trust Card -->
+<div class="w-full p-space-md rounded-xl bg-surface-container-low mb-space-md flex items-start gap-3">
+<div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-secondary font-bold">Crispy Crust Guarantee</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+        Each pie travels in custom ventilated stone-wool insulation boxes. If your pizza arrives under 65°C or lost its blistering crispness, prompt instant re-bake or full refund.
+      </p>
+</div>
+</div>
+<!-- Sticky Bottom Checkout Action Bar -->
+<div class="fixed bottom-0 left-0 right-0 z-40 bg-surface-container-lowest/90 backdrop-blur-xl px-margin py-3 pb-safe shadow-xl">
+<div class="max-w-md mx-auto flex items-center justify-between gap-4">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Payable Total</span>
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-tertiary font-bold tracking-tight">$40.04</span>
+</div>
+</div>
+<button class="flex-1 h-12 px-6 rounded-full bg-primary-container hover:bg-primary-container/90 active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-lg" id="pay-btn" onclick="simulatePaymentProcess()" type="button">
+<span class="font-label-lg text-label-lg text-on-primary-container font-bold tracking-wide" id="btn-text">Pay $40.04 Securely 🔒</span>
+<span class="material-symbols-outlined text-[20px] animate-spin hidden text-on-primary-container" id="btn-spinner">progress_activity</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+  let activeMethod = 'upi';
+
+  function selectPayment(method) {
+    activeMethod = method;
+    const upiCard = document.getElementById('upi-card');
+    const cardBox = document.getElementById('card-box');
+    const podCard = document.getElementById('pod-card');
+
+    const upiRadio = document.getElementById('upi-radio');
+    const cardRadio = document.getElementById('card-radio');
+    const podRadio = document.getElementById('pod-radio');
+
+    // Reset all to base
+    upiCard.className = 'w-full p-space-md rounded-xl bg-surface-container mb-space-sm cursor-pointer transition-colors';
+    cardBox.className = 'w-full rounded-xl bg-surface-container p-space-md shadow-sm mb-space-sm cursor-pointer transition-colors';
+    podCard.className = 'w-full p-space-md rounded-xl bg-surface-container cursor-pointer transition-colors';
+
+    upiRadio.className = 'w-5 h-5 rounded-full bg-surface-container-highest flex items-center justify-center shadow-inner';
+    upiRadio.innerHTML = '<span class="w-2 h-2 rounded-full bg-transparent"></span>';
+
+    cardRadio.className = 'w-5 h-5 rounded-full bg-surface-container-highest flex items-center justify-center shadow-inner';
+    cardRadio.innerHTML = '<span class="w-2 h-2 rounded-full bg-transparent"></span>';
+
+    podRadio.className = 'w-5 h-5 rounded-full bg-surface-container-highest flex items-center justify-center shadow-inner';
+    podRadio.innerHTML = '<span class="w-2 h-2 rounded-full bg-transparent"></span>';
+
+    // Apply active
+    if (method === 'upi') {
+      upiCard.className = 'w-full p-space-md rounded-xl bg-surface-container-highest shadow-sm mb-space-sm cursor-pointer transition-colors';
+      upiRadio.className = 'w-5 h-5 rounded-full bg-primary flex items-center justify-center shadow-sm';
+      upiRadio.innerHTML = '<span class="w-2 h-2 rounded-full bg-on-primary"></span>';
+    } else if (method === 'card') {
+      cardBox.className = 'w-full rounded-xl bg-surface-container-highest p-space-md shadow-sm mb-space-sm cursor-pointer transition-colors';
+      cardRadio.className = 'w-5 h-5 rounded-full bg-primary flex items-center justify-center shadow-sm';
+      cardRadio.innerHTML = '<span class="w-2 h-2 rounded-full bg-on-primary"></span>';
+    } else if (method === 'pod') {
+      podCard.className = 'w-full p-space-md rounded-xl bg-surface-container-highest shadow-sm cursor-pointer transition-colors';
+      podRadio.className = 'w-5 h-5 rounded-full bg-primary flex items-center justify-center shadow-sm';
+      podRadio.innerHTML = '<span class="w-2 h-2 rounded-full bg-on-primary"></span>';
+    }
+  }
+
+  function toggleCVVMask(e) {
+    e.stopPropagation();
+    const input = document.getElementById('cvv-input');
+    const eye = document.getElementById('cvv-eye-icon');
+    if (input.type === 'password') {
+      input.type = 'text';
+      eye.textContent = 'visibility_off';
+    } else {
+      input.type = 'password';
+      eye.textContent = 'visibility';
+    }
+  }
+
+  function simulatePaymentProcess() {
+    const btn = document.getElementById('pay-btn');
+    const text = document.getElementById('btn-text');
+    const spinner = document.getElementById('btn-spinner');
+
+    text.textContent = 'Connecting Secure Gateway...';
+    spinner.classList.remove('hidden');
+    btn.disabled = true;
+
+    setTimeout(() => {
+      text.textContent = 'Order Placed & Baking! 🍕';
+      spinner.classList.add('hidden');
+      btn.classList.remove('bg-primary-container');
+      btn.classList.add('bg-secondary-container');
+      btn.classList.add('text-on-secondary-container');
+    }, 1800);
+  }
+</script></main></body></html>
+

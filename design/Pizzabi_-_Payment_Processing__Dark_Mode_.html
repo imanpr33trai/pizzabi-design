@@ -1,0 +1,119 @@
+<!-- Pizzabi - Payment Processing (Dark Mode) -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_blank" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;}body{overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-primary-container": "#511400", "surface-dim": "#0e1511", "surface-variant": "#2f3632", "on-primary-fixed": "#390c00", "outline": "#a38c85", "on-tertiary-fixed": "#251a00", "tertiary": "#e2c37f", "on-primary": "#5b1a03", "primary": "#ffb59d", "inverse-surface": "#dde4dd", "surface-container": "#1a211d", "surface-container-lowest": "#09100c", "primary-fixed-dim": "#ffb59d", "on-background": "#dde4dd", "surface-container-highest": "#2f3632", "inverse-on-surface": "#2b322e", "secondary": "#baccb0", "on-tertiary-container": "#362700", "background": "#0e1511", "secondary-fixed": "#d6e8cb", "on-tertiary": "#3f2e00", "tertiary-container": "#a98d4f", "on-secondary-fixed-variant": "#3c4b36", "on-secondary-fixed": "#111f0d", "surface-tint": "#ffb59d", "on-error": "#690005", "outline-variant": "#55433d", "surface": "#0e1511", "on-error-container": "#ffdad6", "primary-fixed": "#ffdbd0", "on-surface-variant": "#dbc1b9", "inverse-primary": "#97472b", "primary-container": "#d57757", "on-primary-fixed-variant": "#793016", "error": "#ffb4ab", "on-secondary": "#263421", "secondary-container": "#3e4d38", "on-tertiary-fixed-variant": "#59440b", "tertiary-fixed": "#ffdf99", "secondary-fixed-dim": "#baccb0", "surface-container-high": "#242c27", "on-secondary-container": "#acbea2", "on-surface": "#dde4dd", "tertiary-fixed-dim": "#e2c37f", "surface-container-low": "#161d19", "error-container": "#93000a", "surface-bright": "#343b36" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-lg": "1.5rem", "space-sm": "0.5rem", "margin": "1rem", "margin-desktop": "3rem", "gutter": "1rem", "margin-tablet": "2rem", "space-xs": "0.25rem", "space-md": "1rem", "space-xl": "2.5rem", "gutter-desktop": "1.5rem" }, fontFamily: { "body-sm": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "display-mobile": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "display": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"] }, fontSize: { "body-sm": ["12px", { lineHeight: "18px", fontWeight: "400" }], "label-lg": ["14px", { lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "600" }], "headline-lg-mobile": ["26px", { lineHeight: "34px", letterSpacing: "-0.01em", fontWeight: "700" }], "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "600" }], "headline-sm": ["18px", { lineHeight: "26px", fontWeight: "600" }], "body-md": ["14px", { lineHeight: "22px", fontWeight: "400" }], "display-mobile": ["36px", { lineHeight: "44px", letterSpacing: "-0.02em", fontWeight: "700" }], "label-sm": ["10px", { lineHeight: "14px", letterSpacing: "0.05em", fontWeight: "700" }], "headline-md": ["22px", { lineHeight: "30px", letterSpacing: "-0.01em", fontWeight: "600" }], "display": ["48px", { lineHeight: "56px", letterSpacing: "-0.03em", fontWeight: "700" }], "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }], "body-lg": ["16px", { lineHeight: "26px", fontWeight: "400" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col selection:bg-primary selection:text-on-primary"><main class="flex-1 w-full bg-surface pt-safe pb-safe px-margin flex flex-col"><div class="flex flex-col w-full pb-8">
+<div class="relative w-full overflow-hidden rounded-xl bg-surface-container p-6 shadow-xl">
+<div class="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full bg-primary-container/10 blur-3xl"></div>
+<div class="pointer-events-none absolute -bottom-16 -left-16 h-48 w-48 rounded-full bg-tertiary/10 blur-3xl"></div>
+<div class="relative z-10 flex flex-col items-center text-center">
+<div class="inline-flex items-center gap-1.5 rounded-full bg-surface-container-high px-3 py-1 text-tertiary shadow-sm">
+<span class="inline-block h-2 w-2 animate-pulse rounded-full bg-tertiary"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">GATEWAY HANDSHAKE</span>
+</div>
+<div class="relative my-7 flex items-center justify-center">
+<svg class="h-28 w-28 -rotate-90 transform" viewbox="0 0 100 100">
+<circle class="text-surface-variant opacity-40" cx="50" cy="50" fill="transparent" r="42" stroke="currentColor" stroke-width="5"></circle>
+<circle class="text-primary-container transition-all duration-700 ease-out" cx="50" cy="50" fill="transparent" id="progress-circle" r="42" stroke="currentColor" stroke-dasharray="264" stroke-dashoffset="92" stroke-linecap="round" stroke-width="5"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="relative flex h-16 w-16 items-center justify-center rounded-full bg-surface-container-high shadow-inner">
+<div class="absolute h-10 w-10 animate-ping rounded-full bg-primary-container/20 duration-1000"></div>
+<span class="material-symbols-outlined text-primary-container text-3xl" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+</div>
+</div>
+<h1 class="font-headline-md text-headline-md text-on-surface">Securing Payment Authorization...</h1>
+<div class="mt-2 flex items-baseline justify-center gap-1">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-bold tracking-tight">$40.04</span>
+<span class="font-label-sm text-label-sm uppercase text-secondary">USD</span>
+</div>
+<div class="mt-3.5 inline-flex items-center gap-2 rounded-full bg-surface-container-high px-3.5 py-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">restaurant_menu</span>
+<span class="font-label-md text-label-md">Order #PZB-89241</span>
+<span class="text-surface-variant">•</span>
+<span class="font-label-md text-label-md text-secondary">Kitchen Station #02</span>
+</div>
+<p class="font-body-md text-body-md mt-4 max-w-xs text-on-surface-variant">
+        We are communicating with your bank via Razorpay Secure Gateway. Reserving your 850°F oven baking slot...
+      </p>
+<div class="my-6 w-full rounded-lg bg-surface-container-low p-4 shadow-sm">
+<div class="flex items-start gap-3 text-left">
+<div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-container-high text-tertiary">
+<span class="material-symbols-outlined text-base">warning</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-tertiary">Transaction in Progress</span>
+<span class="font-body-sm text-body-sm mt-0.5 text-on-surface-variant">
+              Please do not close this window, press the back button, or refresh while the hearth confirms your ledger.
+            </span>
+</div>
+</div>
+</div>
+<div class="w-full rounded-lg bg-surface-container-high/60 p-4">
+<div class="relative flex items-center justify-between">
+<div class="absolute left-6 right-6 top-3 h-0.5 bg-surface-container-highest -z-0">
+<div class="h-full w-1/2 bg-secondary transition-all duration-700" id="step-bar"></div>
+</div>
+<div class="relative z-10 flex flex-col items-center">
+<div class="flex h-6 w-6 items-center justify-center rounded-full bg-secondary text-on-secondary shadow-sm">
+<span class="material-symbols-outlined text-xs">check</span>
+</div>
+<span class="font-label-sm text-label-sm mt-2 text-secondary uppercase font-bold">Encrypted</span>
+</div>
+<div class="relative z-10 flex flex-col items-center">
+<div class="flex h-6 w-6 items-center justify-center rounded-full bg-primary-container text-on-primary-container shadow-sm animate-pulse">
+<span class="material-symbols-outlined text-xs">sync</span>
+</div>
+<span class="font-label-sm text-label-sm mt-2 text-primary uppercase font-bold">Authorizing</span>
+</div>
+<div class="relative z-10 flex flex-col items-center">
+<div class="flex h-6 w-6 items-center justify-center rounded-full bg-surface-container-highest text-on-surface-variant shadow-sm">
+<span class="material-symbols-outlined text-xs">storefront</span>
+</div>
+<span class="font-label-sm text-label-sm mt-2 text-outline uppercase font-semibold">Dispatch</span>
+</div>
+</div>
+</div>
+<div class="mt-5 flex items-center justify-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm text-tertiary">hourglass_top</span>
+<span class="font-body-sm text-body-sm" id="countdown-text">Estimated time remaining: 4 seconds</span>
+</div>
+<div class="mt-6 flex flex-col items-center gap-1.5 border-t border-transparent pt-4 text-center">
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="material-symbols-outlined text-sm">verified_user</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wide">256-Bit SSL Encrypted</span>
+</div>
+<p class="font-label-sm text-label-sm text-outline">
+          PCI-DSS Level 1 Certified • Razorpay Network Architecture
+        </p>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    let timeLeft = 4;
+    const countdownEl = document.getElementById('countdown-text');
+    const circle = document.getElementById('progress-circle');
+    const stepBar = document.getElementById('step-bar');
+
+    const timer = setInterval(() => {
+      timeLeft -= 1;
+      if (timeLeft > 0) {
+        countdownEl.textContent = `Estimated time remaining: ${timeLeft} second${timeLeft > 1 ? 's' : ''}`;
+      } else {
+        countdownEl.textContent = 'Finalizing oven reservation...';
+        if (circle) circle.setAttribute('stroke-dashoffset', '0');
+        if (stepBar) stepBar.style.width = '100%';
+        clearInterval(timer);
+      }
+    }, 1000);
+  })();
+</script></main></body></html>
+

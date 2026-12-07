@@ -93,6 +93,18 @@ object PizzabiCatalog {
   const val DARK_DELIVERY_DETAILS_MAP_URL =
     "https://lh3.googleusercontent.com/aida-public/AB6AXuBIhDrUc1dfq7pJWd71xDyJ6hNCjDxl3hWdSXyNgtM0wJ0afestC_dviRTA-N2dXSN3_aNamkHpgIofbMu5jsy3Bb34Nhy752EFP1lvewMu5qFp8jLOwgihm118vmPuxFJd7wZWz65wnyDVPtt13e691Rsk1Qf-woLoaxzZuxrervy7S8IYIRyNa_O08sintk2DSTT6fJy5TbPeqhWMnw3B1aW4qRjdBJaQICIQpWk"
 
+  const val DARK_SUCCESS_HEARTH_URL =
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuBPUczh9BgJ3AMAz_qTIU66xHonwkmsNEOv-bD1GIoUqtvKLzeGBAqsg5Edl7pW8S1IiqLOim0My_3uGRyPdGJb8qkrveo5DwS2DypODFJ0XPuMttNwUlMDAplU-C-1kYZQu9LbLLe-a4Jw2iNtHbxDr-vH5PKl5437rmXCKpQX-l5xe_YK-_zyJzHj5k78dc7yY9TxmzWqhdsEJmmL2lBkMbhH8939oZkhkcmIMyY"
+
+  const val DARK_EXPIRED_PEPPERONI_URL =
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuC1As4d9wEHeU0nwUCfyRmA1M9xwHbQszNkLuThsc5bWmBdfsYD-TM1ZcNOq6_aZJ6QmNLrOgu-vK-BPVLkdPZ6NhR_RC0VXPFawctRBMpFW3Y7HOwpSNDABpPVBspO7mkriU5g2feCq8NSYdMG29v_tOu8m-8Y3HY-bCNiVeCpEz6hSvs8CN9qaJdx6gSptFpK8f_lzgE5oOC-pkdwVgr4Pdk8QwN4pgUDZxZFJVU"
+
+  const val DARK_EXPIRED_MARGHERITA_URL =
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuCcQdtbNoaVJUR__JWJOEY5chHfOqcj2KjgtSSCtKFxAHuiqfjyuW9PChxMup4shuMMaNG_n1LXev--Fzqp34SmRaQRmp1_Vz-D109VsgxOJ7bwox4y_3RKavFad6UBmlRI_hVHFKlHRAREV3DMzAe4TyXN4UvrAKKvGnnSe7NnOdn7cbgL12C-d28j3fzpFEl7WnZ3PBjfPeG9l7s1tWtNfFkryJZuFBzYoB0_bH8"
+
+  const val DARK_EXPIRED_KNOTS_URL =
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuCFDHevYB76yh0pf0igFyc2SsGWnLE63cYMj6Yi-UYJQwtfWBeiN_tt4UnpOJsQ7cHcwy9NzdjMDaYyhmCkQohsVQpwjVIqi53vdCNobokYof-TWaBn82Z8EsIF0Wn3rwYlXifd8HrAv4AiS7w_Bneikdxq-SLejgmdqQJftP_AbKb2qIxoamZIgiPwq7eucCRAB-TokwMZ2ZnDALgnqsDj4mje6-jm8xqz8SfcNbY"
+
   val curatedCollections: List<CuratedCollection> =
     listOf(
       CuratedCollection(

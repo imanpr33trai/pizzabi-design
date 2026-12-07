@@ -39,9 +39,11 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Payments
 import androidx.compose.material.icons.filled.QrCode2
 import androidx.compose.material.icons.filled.QrCodeScanner
+import androidx.compose.material.icons.filled.ReceiptLong
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Smartphone
+import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.VerifiedUser
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
@@ -144,157 +146,322 @@ fun PaymentMethodScreen(
             ) {
               Surface(
                 shape = RoundedCornerShape(50),
-                color = colors.surface,
-                border = BorderStroke(1.dp, colors.borderSubtle),
+                color = if (colors.isDark) colors.surfaceContainer else colors.surface,
+                border = if (colors.isDark) null else BorderStroke(1.dp, colors.borderSubtle),
               ) {
                 Row(
                   modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                   verticalAlignment = Alignment.CenterVertically,
                   horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                  Box(
-                    modifier = Modifier.size(7.dp).clip(CircleShape).background(colors.terracotta)
-                  )
+                  if (colors.isDark) {
+                    Icon(
+                      imageVector = Icons.Filled.CheckCircle,
+                      contentDescription = null,
+                      tint = colors.sage,
+                      modifier = Modifier.size(15.dp),
+                    )
+                  } else {
+                    Box(
+                      modifier = Modifier.size(7.dp).clip(CircleShape).background(colors.terracotta)
+                    )
+                  }
                   Text(
-                    text = "Kitchen Order #PZB-89241",
-                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                    color = colors.textPrimary,
+                    text = if (colors.isDark) "KITCHEN ORDER #PZB-89241" else "Kitchen Order #PZB-89241",
+                    style =
+                      MaterialTheme.typography.labelSmall.copy(
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = if (colors.isDark) 0.7.sp else 0.sp,
+                      ),
+                    color = if (colors.isDark) colors.sage else colors.textPrimary,
                   )
                 }
               }
-              Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
+              Surface(
+                shape = RoundedCornerShape(50),
+                color = if (colors.isDark) colors.surface else Color.Transparent,
               ) {
-                Icon(
-                  imageVector = Icons.Filled.Schedule,
-                  contentDescription = null,
-                  tint = accentOlive,
-                  modifier = Modifier.size(16.dp),
-                )
-                Text(
-                  text = if (uiState.checkout.isCurbsidePickup) "20 min" else "25–35 min",
-                  style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                  color = colors.textSecondary,
-                )
+                Row(
+                  modifier = Modifier.padding(horizontal = if (colors.isDark) 10.dp else 0.dp, vertical = 5.dp),
+                  verticalAlignment = Alignment.CenterVertically,
+                  horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                  Icon(
+                    imageVector = if (colors.isDark) Icons.Filled.Timer else Icons.Filled.Schedule,
+                    contentDescription = null,
+                    tint = if (colors.isDark) colors.brass else accentOlive,
+                    modifier = Modifier.size(15.dp),
+                  )
+                  Text(
+                    text = if (uiState.checkout.isCurbsidePickup) "20 min" else "25–35 min",
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                    color = if (colors.isDark) colors.brass else colors.textSecondary,
+                  )
+                }
               }
             }
           }
 
           // 2. Hero Amount Due Card
           item {
-            Surface(
-              shape = RoundedCornerShape(20.dp),
-              color = colors.surface,
-              border = BorderStroke(1.dp, colors.borderSubtle),
-              shadowElevation = 2.dp,
-              modifier = Modifier.fillMaxWidth(),
-            ) {
-              Column {
-                Box(
-                  modifier =
-                    Modifier
-                      .fillMaxWidth()
-                      .background(
-                        Brush.horizontalGradient(
-                          colors = listOf(Color(0xFF263A30), Color(0xFF334C3F))
-                        )
-                      )
-                      .padding(18.dp)
+            if (colors.isDark) {
+              Surface(
+                shape = RoundedCornerShape(18.dp),
+                color = colors.surfaceContainer,
+                shadowElevation = 4.dp,
+                modifier = Modifier.fillMaxWidth(),
+              ) {
+                Column(
+                  modifier = Modifier.padding(16.dp),
+                  verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
+                  Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.Top,
+                  ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                      Text(
+                        text = "AMOUNT DUE",
+                        style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.sp),
+                        color = colors.textSecondary,
+                      )
+                      Row(
+                        verticalAlignment = Alignment.Bottom,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                      ) {
+                        Text(
+                          text = "$${"%.2f".format(payable)}",
+                          style =
+                            MaterialTheme.typography.displaySmall.copy(
+                              fontWeight = FontWeight.ExtraBold
+                            ),
+                          color = colors.textPrimary,
+                        )
+                        Text(
+                          text =
+                            if (uiState.checkout.isCurbsidePickup) "(incl. 10% pickup)"
+                            else "(incl. taxes & delivery)",
+                          style = MaterialTheme.typography.bodySmall,
+                          color = colors.textSecondary,
+                          modifier = Modifier.padding(bottom = 6.dp),
+                        )
+                      }
+                    }
+                    Box(
+                      modifier =
+                        Modifier
+                          .size(40.dp)
+                          .clip(CircleShape)
+                          .background(colors.surfaceElevated),
+                      contentAlignment = Alignment.Center,
+                    ) {
+                      Icon(
+                        imageVector = Icons.Filled.ReceiptLong,
+                        contentDescription = null,
+                        tint = colors.terracottaAccent,
+                        modifier = Modifier.size(20.dp),
+                      )
+                    }
+                  }
+
+                  Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = colors.surface,
+                    modifier = Modifier.fillMaxWidth(),
+                  ) {
+                    Column(
+                      modifier = Modifier.padding(12.dp),
+                      verticalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                      Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                      ) {
+                        Text(
+                          text = "$itemCount Artisanal Items for ${uiState.account.fullName}",
+                          style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                          color = colors.sage,
+                        )
+                        Text(
+                          text = "Table #04",
+                          style = MaterialTheme.typography.labelSmall,
+                          color = colors.brass,
+                        )
+                      }
+                      Text(
+                        text = itemsPreview,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.textSecondary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                      )
+                    }
+                  }
+
                   Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                   ) {
-                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                      Text(
-                        text = "AMOUNT DUE",
-                        style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.2.sp),
-                        color = Color.White.copy(alpha = 0.72f),
-                      )
-                      Text(
-                        text = "$${"%.2f".format(payable)}",
-                        style =
-                          MaterialTheme.typography.displaySmall.copy(
-                            fontWeight = FontWeight.ExtraBold
-                          ),
-                        color = Color.White,
-                      )
-                      Text(
-                        text =
-                          if (uiState.checkout.isCurbsidePickup) {
-                            "(incl. taxes & 10% pickup bonus)"
-                          } else {
-                            "(incl. taxes & thermal delivery)"
-                          },
-                        style = MaterialTheme.typography.bodySmall,
-                        color = Color.White.copy(alpha = 0.78f),
-                      )
+                    Surface(
+                      shape = RoundedCornerShape(50),
+                      color = colors.surface,
+                    ) {
+                      Row(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                      ) {
+                        Icon(
+                          imageVector = Icons.Filled.LocalFireDepartment,
+                          contentDescription = null,
+                          tint = colors.terracottaAccent,
+                          modifier = Modifier.size(15.dp),
+                        )
+                        Text(
+                          text =
+                            if (uiState.checkout.isCurbsidePickup) "Direct Hearth • 20 mins"
+                            else "Direct Kitchen Dispatch • 25–35 mins",
+                          style = MaterialTheme.typography.labelMedium,
+                          color = colors.textPrimary,
+                        )
+                      }
                     }
-                    Box(
-                      modifier =
-                        Modifier
-                          .size(48.dp)
-                          .clip(RoundedCornerShape(14.dp))
-                          .background(Color.White.copy(alpha = 0.14f))
-                          .border(
-                            1.dp,
-                            Color.White.copy(alpha = 0.22f),
-                            RoundedCornerShape(14.dp),
-                          ),
-                      contentAlignment = Alignment.Center,
+                    Row(
+                      verticalAlignment = Alignment.CenterVertically,
+                      horizontalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
                       Icon(
-                        imageVector = Icons.Filled.LocalFireDepartment,
+                        imageVector = Icons.Filled.VerifiedUser,
                         contentDescription = null,
-                        tint = Color(0xFFFCD34D),
-                        modifier = Modifier.size(26.dp),
+                        tint = colors.sage,
+                        modifier = Modifier.size(14.dp),
+                      )
+                      Text(
+                        text = "256-bit SSL",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = colors.textSecondary,
                       )
                     }
                   }
                 }
-
-                Column(
-                  modifier = Modifier.padding(16.dp),
-                  verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                  Text(
-                    text = "$itemCount artisanal items for Alex Rivera",
-                    style = MaterialTheme.typography.titleSmall,
-                    color = colors.textPrimary,
-                  )
-                  Text(
-                    text = itemsPreview,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colors.textSecondary,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                  )
-                  HorizontalDivider(
-                    color = colors.borderSubtle.copy(alpha = 0.6f),
-                    modifier = Modifier.padding(vertical = 4.dp),
-                  )
-                  Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+              }
+            } else {
+              Surface(
+                shape = RoundedCornerShape(20.dp),
+                color = colors.surface,
+                border = BorderStroke(1.dp, colors.borderSubtle),
+                shadowElevation = 2.dp,
+                modifier = Modifier.fillMaxWidth(),
+              ) {
+                Column {
+                  Box(
+                    modifier =
+                      Modifier
+                        .fillMaxWidth()
+                        .background(
+                          Brush.horizontalGradient(
+                            colors = listOf(Color(0xFF263A30), Color(0xFF334C3F))
+                          )
+                        )
+                        .padding(18.dp)
                   ) {
-                    Icon(
-                      imageVector = Icons.Filled.VerifiedUser,
-                      contentDescription = null,
-                      tint = colors.sage,
-                      modifier = Modifier.size(16.dp),
+                    Row(
+                      modifier = Modifier.fillMaxWidth(),
+                      horizontalArrangement = Arrangement.SpaceBetween,
+                      verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                      Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(
+                          text = "AMOUNT DUE",
+                          style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.2.sp),
+                          color = Color.White.copy(alpha = 0.72f),
+                        )
+                        Text(
+                          text = "$${"%.2f".format(payable)}",
+                          style =
+                            MaterialTheme.typography.displaySmall.copy(
+                              fontWeight = FontWeight.ExtraBold
+                            ),
+                          color = Color.White,
+                        )
+                        Text(
+                          text =
+                            if (uiState.checkout.isCurbsidePickup) {
+                              "(incl. taxes & 10% pickup bonus)"
+                            } else {
+                              "(incl. taxes & thermal delivery)"
+                            },
+                          style = MaterialTheme.typography.bodySmall,
+                          color = Color.White.copy(alpha = 0.78f),
+                        )
+                      }
+                      Box(
+                        modifier =
+                          Modifier
+                            .size(48.dp)
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(Color.White.copy(alpha = 0.14f))
+                            .border(
+                              1.dp,
+                              Color.White.copy(alpha = 0.22f),
+                              RoundedCornerShape(14.dp),
+                            ),
+                        contentAlignment = Alignment.Center,
+                      ) {
+                        Icon(
+                          imageVector = Icons.Filled.LocalFireDepartment,
+                          contentDescription = null,
+                          tint = Color(0xFFFCD34D),
+                          modifier = Modifier.size(26.dp),
+                        )
+                      }
+                    }
+                  }
+
+                  Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                  ) {
+                    Text(
+                      text = "$itemCount artisanal items for Alex Rivera",
+                      style = MaterialTheme.typography.titleSmall,
+                      color = colors.textPrimary,
                     )
                     Text(
-                      text =
-                        if (uiState.checkout.isCurbsidePickup) {
-                          "Direct Hearth #04 Dispatch • Ready in 20 mins"
-                        } else {
-                          "Direct Kitchen Dispatch • Est. 25–35 mins"
-                        },
-                      style = MaterialTheme.typography.labelMedium,
-                      color = accentOlive,
+                      text = itemsPreview,
+                      style = MaterialTheme.typography.bodySmall,
+                      color = colors.textSecondary,
+                      maxLines = 2,
+                      overflow = TextOverflow.Ellipsis,
                     )
+                    HorizontalDivider(
+                      color = colors.borderSubtle.copy(alpha = 0.6f),
+                      modifier = Modifier.padding(vertical = 4.dp),
+                    )
+                    Row(
+                      verticalAlignment = Alignment.CenterVertically,
+                      horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                      Icon(
+                        imageVector = Icons.Filled.VerifiedUser,
+                        contentDescription = null,
+                        tint = colors.sage,
+                        modifier = Modifier.size(16.dp),
+                      )
+                      Text(
+                        text =
+                          if (uiState.checkout.isCurbsidePickup) {
+                            "Direct Hearth #04 Dispatch • Ready in 20 mins"
+                          } else {
+                            "Direct Kitchen Dispatch • Est. 25–35 mins"
+                          },
+                        style = MaterialTheme.typography.labelMedium,
+                        color = accentOlive,
+                      )
+                    }
                   }
                 }
               }
@@ -881,7 +1048,12 @@ fun PaymentMethodScreen(
                             PaymentSimulationOutcome.SLOT_EXPIRED -> "Expired"
                           },
                         style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
-                        color = if (active) Color.White else colors.textSecondary,
+                        color =
+                          if (active) {
+                            if (colors.isDark) Color(0xFF263421) else Color.White
+                          } else {
+                            colors.textSecondary
+                          },
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.padding(horizontal = 6.dp, vertical = 7.dp),
@@ -897,30 +1069,49 @@ fun PaymentMethodScreen(
           item {
             Surface(
               shape = RoundedCornerShape(16.dp),
-              color = colors.sageSoft,
-              border = BorderStroke(1.dp, colors.sage.copy(alpha = 0.3f)),
+              color = if (colors.isDark) colors.surfaceLow else colors.sageSoft,
+              border =
+                if (colors.isDark) null
+                else BorderStroke(1.dp, colors.sage.copy(alpha = 0.3f)),
               modifier = Modifier.fillMaxWidth(),
             ) {
               Row(
                 modifier = Modifier.padding(14.dp),
-                verticalAlignment = Alignment.CenterVertically,
+                verticalAlignment = Alignment.Top,
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
               ) {
-                Icon(
-                  imageVector = Icons.Filled.CheckCircle,
-                  contentDescription = null,
-                  tint = colors.sage,
-                )
+                Box(
+                  modifier =
+                    Modifier
+                      .size(34.dp)
+                      .clip(CircleShape)
+                      .background(colors.sageSoft),
+                  contentAlignment = Alignment.Center,
+                ) {
+                  Icon(
+                    imageVector = Icons.Filled.LocalFireDepartment,
+                    contentDescription = null,
+                    tint = colors.sage,
+                    modifier = Modifier.size(18.dp),
+                  )
+                }
                 Column {
                   Text(
                     text = "Crispy Crust Guarantee",
-                    style = MaterialTheme.typography.titleSmall,
-                    color = colors.brandOliveText,
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                    color = if (colors.isDark) colors.sage else colors.brandOliveText,
                   )
                   Text(
-                    text = "Your 850°F hearth ticket dispatches only after instant confirmation.",
+                    text =
+                      if (colors.isDark) {
+                        "Each pie travels in ventilated stone-wool insulation boxes. Re-baked or refunded if crispness drops."
+                      } else {
+                        "Your 850°F hearth ticket dispatches only after instant confirmation."
+                      },
                     style = MaterialTheme.typography.bodySmall,
-                    color = colors.brandOliveText.copy(alpha = 0.85f),
+                    color =
+                      if (colors.isDark) colors.textSecondary
+                      else colors.brandOliveText.copy(alpha = 0.85f),
                   )
                 }
               }
@@ -930,12 +1121,14 @@ fun PaymentMethodScreen(
 
         // Sticky Bottom Checkout CTA
         Surface(
-          color = colors.surface.copy(alpha = 0.98f),
+          color =
+            if (colors.isDark) colors.surfaceLowest.copy(alpha = 0.94f)
+            else colors.surface.copy(alpha = 0.98f),
           shadowElevation = 10.dp,
           modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth(),
         ) {
           Column(modifier = Modifier.navigationBarsPadding()) {
-            HorizontalDivider(color = colors.borderSubtle)
+            HorizontalDivider(color = colors.borderSubtle.copy(alpha = 0.7f))
             Row(
               modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
               verticalAlignment = Alignment.CenterVertically,
@@ -950,7 +1143,7 @@ fun PaymentMethodScreen(
                 Text(
                   text = "$${"%.2f".format(payable)}",
                   style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold),
-                  color = colors.textPrimary,
+                  color = if (colors.isDark) colors.brass else colors.textPrimary,
                 )
               }
 
@@ -969,7 +1162,7 @@ fun PaymentMethodScreen(
                 Icon(
                   imageVector = Icons.Filled.Lock,
                   contentDescription = null,
-                  tint = Color.White,
+                  tint = colors.onTerracotta,
                   modifier = Modifier.size(17.dp),
                 )
                 Spacer(modifier = Modifier.width(8.dp))
@@ -981,7 +1174,7 @@ fun PaymentMethodScreen(
                       "Pay $${"%.2f".format(payable)} Securely"
                     },
                   style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                  color = Color.White,
+                  color = colors.onTerracotta,
                   maxLines = 1,
                   overflow = TextOverflow.Ellipsis,
                 )
@@ -989,7 +1182,7 @@ fun PaymentMethodScreen(
                 Icon(
                   imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                   contentDescription = null,
-                  tint = Color.White,
+                  tint = colors.onTerracotta,
                   modifier = Modifier.size(17.dp),
                 )
               }
@@ -1135,15 +1328,17 @@ private fun BankTile(
 @Composable
 private fun SelectionCheckDot(selected: Boolean) {
   val colors = MaterialTheme.pizzabiColors
+  val activeBg = if (colors.isDark) colors.terracottaAccent else colors.terracotta
+  val checkTint = if (colors.isDark) Color(0xFF5B1A03) else Color.White
   Box(
     modifier =
       Modifier
         .size(22.dp)
         .clip(CircleShape)
-        .background(if (selected) colors.terracotta else Color.Transparent)
+        .background(if (selected) activeBg else Color.Transparent)
         .border(
           width = 2.dp,
-          color = if (selected) colors.terracotta else colors.borderSubtle,
+          color = if (selected) activeBg else colors.borderSubtle,
           shape = CircleShape,
         ),
     contentAlignment = Alignment.Center,
@@ -1152,7 +1347,7 @@ private fun SelectionCheckDot(selected: Boolean) {
       Icon(
         imageVector = Icons.Filled.Check,
         contentDescription = null,
-        tint = Color.White,
+        tint = checkTint,
         modifier = Modifier.size(14.dp),
       )
     }

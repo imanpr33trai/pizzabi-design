@@ -39,14 +39,19 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material.icons.filled.CreditCardOff
+import androidx.compose.material.icons.filled.Error
 import androidx.compose.material.icons.filled.HourglassTop
-import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.LocalFireDepartment
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Phone
+import androidx.compose.material.icons.filled.PriorityHigh
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Security
+import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material.icons.filled.Storefront
+import androidx.compose.material.icons.filled.SupportAgent
+import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.WarningAmber
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -69,14 +74,21 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.model.PaymentOptionId
@@ -117,8 +129,17 @@ fun PaymentStatusScreen(
     }
   }
   val holdFormatted = "%02d:%02d".format(holdSeconds / 60, holdSeconds % 60)
-  val payable = if (uiState.pricing.totalPayable > 0) uiState.pricing.totalPayable else 54.48
+  val payable = if (uiState.pricing.totalPayable > 0) uiState.pricing.totalPayable else 40.04
   val accentOlive = if (colors.isDark) colors.sage else colors.brandOlive
+
+  val pulse = rememberInfiniteTransition(label = "slot_pulse")
+  val pulseAlpha by
+    pulse.animateFloat(
+      initialValue = 0.45f,
+      targetValue = 1f,
+      animationSpec = infiniteRepeatable(tween(800), RepeatMode.Reverse),
+      label = "slot_dot_alpha",
+    )
 
   Box(
     modifier = modifier.fillMaxSize().background(colors.background),
@@ -142,8 +163,8 @@ fun PaymentStatusScreen(
         item {
           Surface(
             shape = RoundedCornerShape(50),
-            color = colors.surfaceContainer,
-            border = BorderStroke(1.dp, colors.borderSubtle),
+            color = if (colors.isDark) colors.surface else colors.surfaceContainer,
+            border = if (colors.isDark) null else BorderStroke(1.dp, colors.borderSubtle),
             modifier = Modifier.fillMaxWidth(),
           ) {
             Row(
@@ -152,15 +173,27 @@ fun PaymentStatusScreen(
             ) {
               StatusModePill(
                 label = "Payment Failed",
+                icon = Icons.Filled.Error,
                 selected = activeMode == PaymentStatusMode.FAILED,
-                activeColor = colors.terracotta,
+                activeColor = if (colors.isDark) colors.surfaceContainer else colors.terracotta,
+                iconTint =
+                  if (colors.isDark) colors.errorText
+                  else if (activeMode == PaymentStatusMode.FAILED) Color.White
+                  else colors.textSecondary,
                 onClick = { activeMode = PaymentStatusMode.FAILED },
                 modifier = Modifier.weight(1f).testTag("status_mode_failed"),
               )
               StatusModePill(
                 label = "Awaiting Bank",
+                icon = Icons.Filled.HourglassTop,
                 selected = activeMode == PaymentStatusMode.PENDING,
-                activeColor = colors.brass,
+                activeColor = if (colors.isDark) colors.surfaceContainer else colors.brass,
+                iconTint =
+                  if (colors.isDark) {
+                    if (activeMode == PaymentStatusMode.PENDING) colors.brass else colors.textSecondary
+                  } else {
+                    if (activeMode == PaymentStatusMode.PENDING) Color.White else colors.textSecondary
+                  },
                 onClick = { activeMode = PaymentStatusMode.PENDING },
                 modifier = Modifier.weight(1f).testTag("status_mode_pending"),
               )
@@ -169,113 +202,327 @@ fun PaymentStatusScreen(
         }
 
         if (activeMode == PaymentStatusMode.FAILED) {
-          // FAILED HERO CARD
+          // FAILED HERO PRESENTATION
           item {
-            Surface(
-              shape = RoundedCornerShape(22.dp),
-              color = colors.surface,
-              border = BorderStroke(1.dp, colors.terracotta.copy(alpha = 0.3f)),
-              shadowElevation = 2.dp,
-              modifier = Modifier.fillMaxWidth(),
-            ) {
+            if (colors.isDark) {
               Column(
-                modifier = Modifier.padding(20.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
               ) {
+                // Status Icon Badge with Warm Atmospheric Ember Aura
                 Box(
-                  modifier =
-                    Modifier
-                      .size(64.dp)
-                      .clip(CircleShape)
-                      .background(colors.terracottaSoft)
-                      .border(1.5.dp, colors.terracotta.copy(alpha = 0.35f), CircleShape),
+                  modifier = Modifier.size(80.dp),
                   contentAlignment = Alignment.Center,
                 ) {
-                  Icon(
-                    imageVector = Icons.Filled.CreditCardOff,
-                    contentDescription = "Payment declined",
-                    tint = colors.terracotta,
-                    modifier = Modifier.size(30.dp),
+                  Box(
+                    modifier =
+                      Modifier
+                        .size(80.dp)
+                        .clip(CircleShape)
+                        .background(
+                          Brush.radialGradient(
+                            listOf(colors.terracotta.copy(alpha = 0.24f), Color.Transparent)
+                          )
+                        )
                   )
+                  Box(
+                    modifier =
+                      Modifier
+                        .size(64.dp)
+                        .clip(CircleShape)
+                        .background(colors.surfaceContainer),
+                    contentAlignment = Alignment.Center,
+                  ) {
+                    Box(
+                      modifier =
+                        Modifier
+                          .size(48.dp)
+                          .clip(CircleShape)
+                          .background(colors.surfaceElevated),
+                      contentAlignment = Alignment.Center,
+                    ) {
+                      Icon(
+                        imageVector = Icons.Filled.CreditCardOff,
+                        contentDescription = "Payment declined",
+                        tint = colors.terracottaAccent,
+                        modifier = Modifier.size(26.dp),
+                      )
+                    }
+                  }
+                  Box(
+                    modifier =
+                      Modifier
+                        .align(Alignment.BottomEnd)
+                        .padding(end = 4.dp, bottom = 4.dp)
+                        .size(24.dp)
+                        .clip(CircleShape)
+                        .background(Color(0xFF93000A)),
+                    contentAlignment = Alignment.Center,
+                  ) {
+                    Icon(
+                      imageVector = Icons.Filled.PriorityHigh,
+                      contentDescription = null,
+                      tint = colors.errorText,
+                      modifier = Modifier.size(14.dp),
+                    )
+                  }
                 }
 
+                // Soft Amber Status Tag
                 Surface(
                   shape = RoundedCornerShape(50),
-                  color = colors.brassSoft,
-                  border = BorderStroke(1.dp, colors.brass.copy(alpha = 0.4f)),
+                  color = colors.brassContainer.copy(alpha = 0.30f),
                 ) {
-                  Text(
-                    text = "SLOT HELD TEMPORARILY",
-                    style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.9.sp),
-                    color = colors.brass,
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
-                  )
+                  Row(
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                  ) {
+                    Box(
+                      modifier =
+                        Modifier
+                          .size(6.dp)
+                          .alpha(pulseAlpha)
+                          .clip(CircleShape)
+                          .background(colors.brass)
+                    )
+                    Text(
+                      text = "SLOT HELD TEMPORARILY",
+                      style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.9.sp),
+                      color = colors.brass,
+                    )
+                  }
                 }
 
                 Text(
                   text = "Payment Authorization Unsuccessful",
-                  style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.ExtraBold),
+                  style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
                   color = colors.textPrimary,
                   textAlign = TextAlign.Center,
                 )
+
                 Text(
                   text =
-                    "Your bank declined the authorization for $${"%.2f".format(payable)}. No funds were captured from your account.",
+                    buildAnnotatedString {
+                      append("Your bank declined transaction ")
+                      withStyle(SpanStyle(color = colors.textPrimary, fontWeight = FontWeight.SemiBold)) {
+                        append("#PZB-89241")
+                      }
+                      append("\n")
+                      withStyle(SpanStyle(color = Color(0xFFA38C85), fontSize = 12.sp)) {
+                        append("(Code: ${uiState.checkout.lastPaymentErrorCode})")
+                      }
+                    },
                   style = MaterialTheme.typography.bodyMedium,
                   color = colors.textSecondary,
                   textAlign = TextAlign.Center,
                 )
 
+                // Artisan Oven Slot Reserved Card (Emergency Countdown)
                 Surface(
-                  shape = RoundedCornerShape(10.dp),
+                  shape = RoundedCornerShape(16.dp),
                   color = colors.surfaceContainer,
-                  border = BorderStroke(1.dp, colors.borderSubtle),
+                  shadowElevation = 4.dp,
+                  modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
                 ) {
-                  Text(
-                    text = "Error Code: ${uiState.checkout.lastPaymentErrorCode}",
-                    style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace),
-                    color = colors.terracotta,
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                  )
-                }
+                  Box {
+                    Box(
+                      modifier =
+                        Modifier
+                          .align(Alignment.TopEnd)
+                          .size(100.dp)
+                          .background(
+                            Brush.radialGradient(
+                              listOf(colors.brass.copy(alpha = 0.14f), Color.Transparent)
+                            )
+                          )
+                    )
+                    Column(
+                      modifier = Modifier.padding(14.dp),
+                      verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                      Row(
+                        verticalAlignment = Alignment.Top,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                      ) {
+                        Box(
+                          modifier =
+                            Modifier
+                              .size(36.dp)
+                              .clip(CircleShape)
+                              .background(colors.surfaceElevated),
+                          contentAlignment = Alignment.Center,
+                        ) {
+                          Icon(
+                            imageVector = Icons.Filled.LocalFireDepartment,
+                            contentDescription = null,
+                            tint = colors.brass,
+                            modifier = Modifier.size(20.dp),
+                          )
+                        }
+                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                          Text(
+                            text = "Artisan Oven Slot Reserved",
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                            color = colors.textPrimary,
+                          )
+                          Text(
+                            text = "Dough rested & prepped for the 800° hearth",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = colors.textSecondary,
+                          )
+                        }
+                      }
 
-                Surface(
-                  shape = RoundedCornerShape(14.dp),
-                  color = colors.brandOliveSoft,
-                  border = BorderStroke(1.dp, colors.brandOliveText.copy(alpha = 0.25f)),
-                  modifier = Modifier.fillMaxWidth(),
+                      Surface(
+                        shape = RoundedCornerShape(10.dp),
+                        color = colors.surfaceLowest.copy(alpha = 0.65f),
+                        modifier = Modifier.fillMaxWidth(),
+                      ) {
+                        Row(
+                          modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
+                          horizontalArrangement = Arrangement.SpaceBetween,
+                          verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                          Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(5.dp),
+                          ) {
+                            Icon(
+                              imageVector = Icons.Filled.Timer,
+                              contentDescription = null,
+                              tint = colors.brass,
+                              modifier = Modifier.size(14.dp),
+                            )
+                            Text(
+                              text = "HOLD EXPIRING",
+                              style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.9.sp),
+                              color = colors.brass,
+                            )
+                          }
+                          Text(
+                            text = "$holdFormatted MINS LEFT",
+                            style =
+                              MaterialTheme.typography.titleSmall.copy(
+                                fontFamily = FontFamily.Monospace,
+                                fontWeight = FontWeight.Bold,
+                              ),
+                            color = colors.brass,
+                          )
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            } else {
+              Surface(
+                shape = RoundedCornerShape(22.dp),
+                color = colors.surface,
+                border = BorderStroke(1.dp, colors.terracotta.copy(alpha = 0.3f)),
+                shadowElevation = 2.dp,
+                modifier = Modifier.fillMaxWidth(),
+              ) {
+                Column(
+                  modifier = Modifier.padding(20.dp),
+                  horizontalAlignment = Alignment.CenterHorizontally,
+                  verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                  Row(
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
+                  Box(
+                    modifier =
+                      Modifier
+                        .size(64.dp)
+                        .clip(CircleShape)
+                        .background(colors.terracottaSoft)
+                        .border(1.5.dp, colors.terracotta.copy(alpha = 0.35f), CircleShape),
+                    contentAlignment = Alignment.Center,
+                  ) {
+                    Icon(
+                      imageVector = Icons.Filled.CreditCardOff,
+                      contentDescription = "Payment declined",
+                      tint = colors.terracotta,
+                      modifier = Modifier.size(30.dp),
+                    )
+                  }
+
+                  Surface(
+                    shape = RoundedCornerShape(50),
+                    color = colors.brassSoft,
+                    border = BorderStroke(1.dp, colors.brass.copy(alpha = 0.4f)),
+                  ) {
+                    Text(
+                      text = "SLOT HELD TEMPORARILY",
+                      style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.9.sp),
+                      color = colors.brass,
+                      modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
+                    )
+                  }
+
+                  Text(
+                    text = "Payment Authorization Unsuccessful",
+                    style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.ExtraBold),
+                    color = colors.textPrimary,
+                    textAlign = TextAlign.Center,
+                  )
+                  Text(
+                    text =
+                      "Your bank declined the authorization for $${"%.2f".format(payable)}. No funds were captured from your account.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colors.textSecondary,
+                    textAlign = TextAlign.Center,
+                  )
+
+                  Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = colors.surfaceContainer,
+                    border = BorderStroke(1.dp, colors.borderSubtle),
+                  ) {
+                    Text(
+                      text = "Error Code: ${uiState.checkout.lastPaymentErrorCode}",
+                      style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace),
+                      color = colors.terracotta,
+                      modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                    )
+                  }
+
+                  Surface(
+                    shape = RoundedCornerShape(14.dp),
+                    color = colors.brandOliveSoft,
+                    border = BorderStroke(1.dp, colors.brandOliveText.copy(alpha = 0.25f)),
+                    modifier = Modifier.fillMaxWidth(),
                   ) {
                     Row(
+                      modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                      horizontalArrangement = Arrangement.SpaceBetween,
                       verticalAlignment = Alignment.CenterVertically,
-                      horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                      Icon(
-                        imageVector = Icons.Filled.LocalFireDepartment,
-                        contentDescription = null,
-                        tint = colors.terracotta,
-                        modifier = Modifier.size(18.dp),
-                      )
+                      Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                      ) {
+                        Icon(
+                          imageVector = Icons.Filled.LocalFireDepartment,
+                          contentDescription = null,
+                          tint = colors.terracotta,
+                          modifier = Modifier.size(18.dp),
+                        )
+                        Text(
+                          text = "Hearth Deck #02 Slot Held",
+                          style = MaterialTheme.typography.labelLarge,
+                          color = colors.brandOliveText,
+                        )
+                      }
                       Text(
-                        text = "Hearth Deck #02 Slot Held",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = colors.brandOliveText,
+                        text = holdFormatted,
+                        style =
+                          MaterialTheme.typography.titleSmall.copy(
+                            fontFamily = FontFamily.Monospace,
+                            fontWeight = FontWeight.ExtraBold,
+                          ),
+                        color = colors.terracotta,
                       )
                     }
-                    Text(
-                      text = holdFormatted,
-                      style =
-                        MaterialTheme.typography.titleSmall.copy(
-                          fontFamily = FontFamily.Monospace,
-                          fontWeight = FontWeight.ExtraBold,
-                        ),
-                      color = colors.terracotta,
-                    )
                   }
                 }
               }
@@ -287,22 +534,43 @@ fun PaymentStatusScreen(
             Surface(
               shape = RoundedCornerShape(18.dp),
               color = colors.surface,
-              border = BorderStroke(1.dp, colors.borderSubtle),
+              border = if (colors.isDark) null else BorderStroke(1.dp, colors.borderSubtle),
               modifier = Modifier.fillMaxWidth(),
             ) {
               Column(
                 modifier = Modifier.padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
               ) {
-                Text(
-                  text = "Suggested Quick Retry",
-                  style = MaterialTheme.typography.titleMedium,
-                  color = colors.textPrimary,
-                )
+                Row(
+                  modifier = Modifier.fillMaxWidth(),
+                  horizontalArrangement = Arrangement.SpaceBetween,
+                  verticalAlignment = Alignment.CenterVertically,
+                ) {
+                  Text(
+                    text = "Suggested Quick Retry",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = colors.textPrimary,
+                  )
+                  Surface(
+                    shape = RoundedCornerShape(50),
+                    color = colors.sageSoft,
+                  ) {
+                    Text(
+                      text = "INSTANT VERIFICATION",
+                      style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp),
+                      color = colors.sage,
+                      modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                    )
+                  }
+                }
 
                 QuickRetryOptionRow(
-                  title = "UPI FastPay (alex@okaxis)",
-                  subtitle = "Highest instant bank approval rate",
+                  title =
+                    if (colors.isDark) "UPI FastPay (Google Pay / PhonePe)"
+                    else "UPI FastPay (alex@okaxis)",
+                  subtitle =
+                    if (colors.isDark) "99.4% recent authorization rate"
+                    else "Highest instant bank approval rate",
                   icon = Icons.Filled.Bolt,
                   selected = retryMethod == PaymentOptionId.UPI_SAVED,
                   onClick = { retryMethod = PaymentOptionId.UPI_SAVED },
@@ -310,7 +578,9 @@ fun PaymentStatusScreen(
                 )
                 QuickRetryOptionRow(
                   title = "Alternate Credit / Debit Card",
-                  subtitle = "HDFC Bank Visa •• 4829 or add card",
+                  subtitle =
+                    if (colors.isDark) "Visa, Mastercard, RuPay & Amex"
+                    else "HDFC Bank Visa •• 4829 or add card",
                   icon = Icons.Filled.CreditCard,
                   selected = retryMethod == PaymentOptionId.SAVED_CARD_VISA,
                   onClick = { retryMethod = PaymentOptionId.SAVED_CARD_VISA },
@@ -332,28 +602,58 @@ fun PaymentStatusScreen(
                 Icon(
                   imageVector = Icons.Filled.Refresh,
                   contentDescription = null,
-                  tint = Color.White,
+                  tint = colors.onTerracotta,
                   modifier = Modifier.size(18.dp),
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                  text = "Retry Payment ($${"%.2f".format(payable)})",
+                  text =
+                    if (colors.isDark) "Retry Payment ($${"%.2f".format(payable)})"
+                    else "Retry Payment ($${"%.2f".format(payable)})",
                   style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                  color = Color.White,
+                  color = colors.onTerracotta,
                 )
               }
 
-              OutlinedButton(
-                onClick = onReturnToCartReview,
-                shape = RoundedCornerShape(50),
-                border = BorderStroke(1.dp, colors.borderSubtle),
-                modifier = Modifier.fillMaxWidth().height(48.dp),
-              ) {
-                Text(
-                  text = "Return to Cart Review",
-                  style = MaterialTheme.typography.titleSmall,
-                  color = colors.textPrimary,
-                )
+              if (colors.isDark) {
+                Surface(
+                  onClick = onReturnToCartReview,
+                  shape = RoundedCornerShape(50),
+                  color = colors.surfaceContainer,
+                  modifier = Modifier.fillMaxWidth().height(48.dp),
+                ) {
+                  Row(
+                    modifier = Modifier.fillMaxSize(),
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically,
+                  ) {
+                    Icon(
+                      imageVector = Icons.Filled.ShoppingCart,
+                      contentDescription = null,
+                      tint = colors.textPrimary,
+                      modifier = Modifier.size(18.dp),
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                      text = "Return to Cart Review",
+                      style = MaterialTheme.typography.titleSmall,
+                      color = colors.textPrimary,
+                    )
+                  }
+                }
+              } else {
+                OutlinedButton(
+                  onClick = onReturnToCartReview,
+                  shape = RoundedCornerShape(50),
+                  border = BorderStroke(1.dp, colors.borderSubtle),
+                  modifier = Modifier.fillMaxWidth().height(48.dp),
+                ) {
+                  Text(
+                    text = "Return to Cart Review",
+                    style = MaterialTheme.typography.titleSmall,
+                    color = colors.textPrimary,
+                  )
+                }
               }
             }
           }
@@ -439,13 +739,13 @@ fun PaymentStatusScreen(
                     Icon(
                       imageVector = Icons.Filled.WarningAmber,
                       contentDescription = null,
-                      tint = colors.terracotta,
+                      tint = if (colors.isDark) colors.terracottaAccent else colors.terracotta,
                       modifier = Modifier.size(18.dp),
                     )
                     Text(
                       text = "Do not pay again — duplicate charges are automatically blocked.",
                       style = MaterialTheme.typography.labelMedium,
-                      color = colors.terracotta,
+                      color = if (colors.isDark) colors.terracottaAccent else colors.terracotta,
                     )
                   }
                 }
@@ -573,6 +873,7 @@ fun PaymentStatusScreen(
 
           // Pending Actions
           item {
+            val oliveBtnFg = if (colors.isDark) Color(0xFF263421) else Color.White
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
               Button(
                 onClick = {
@@ -591,7 +892,7 @@ fun PaymentStatusScreen(
               ) {
                 if (checkingWebhook) {
                   CircularProgressIndicator(
-                    color = Color.White,
+                    color = oliveBtnFg,
                     strokeWidth = 2.dp,
                     modifier = Modifier.size(18.dp),
                   )
@@ -599,20 +900,20 @@ fun PaymentStatusScreen(
                   Text(
                     text = "Syncing with Bank…",
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                    color = Color.White,
+                    color = oliveBtnFg,
                   )
                 } else {
                   Icon(
                     imageVector = Icons.Filled.Refresh,
                     contentDescription = null,
-                    tint = Color.White,
+                    tint = oliveBtnFg,
                     modifier = Modifier.size(18.dp),
                   )
                   Spacer(modifier = Modifier.width(8.dp))
                   Text(
                     text = "Check Verification Status",
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                    color = Color.White,
+                    color = oliveBtnFg,
                   )
                 }
               }
@@ -642,59 +943,177 @@ fun PaymentStatusScreen(
 
         // Concierge Support Footer
         item {
-          Surface(
-            shape = RoundedCornerShape(16.dp),
-            color = colors.surfaceContainer,
-            border = BorderStroke(1.dp, colors.borderSubtle),
-            modifier = Modifier.fillMaxWidth(),
-          ) {
-            Row(
-              modifier = Modifier.padding(14.dp),
-              verticalAlignment = Alignment.CenterVertically,
-              horizontalArrangement = Arrangement.SpaceBetween,
+          if (colors.isDark) {
+            Surface(
+              shape = RoundedCornerShape(16.dp),
+              color = colors.surfaceLow,
+              modifier = Modifier.fillMaxWidth(),
             ) {
-              Column(modifier = Modifier.weight(1f)) {
-                Text(
-                  text = "Pizzabi Billing Concierge",
-                  style = MaterialTheme.typography.titleSmall,
-                  color = colors.textPrimary,
-                )
-                Text(
-                  text = "Instant refund tracing & slot support",
-                  style = MaterialTheme.typography.bodySmall,
-                  color = colors.textSecondary,
-                )
-              }
-              Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Surface(
-                  onClick = { onShowToast("Connecting to Pizzabi Billing Support…") },
-                  shape = CircleShape,
-                  color = colors.surface,
-                  border = BorderStroke(1.dp, colors.borderSubtle),
-                  modifier = Modifier.size(44.dp),
+              Column(
+                modifier = Modifier.padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+              ) {
+                Row(
+                  modifier = Modifier.fillMaxWidth(),
+                  horizontalArrangement = Arrangement.SpaceBetween,
+                  verticalAlignment = Alignment.CenterVertically,
                 ) {
-                  Box(contentAlignment = Alignment.Center) {
+                  Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                  ) {
                     Icon(
-                      imageVector = Icons.Filled.Phone,
-                      contentDescription = "Call support",
-                      tint = colors.textPrimary,
+                      imageVector = Icons.Filled.SupportAgent,
+                      contentDescription = null,
+                      tint = colors.sage,
                       modifier = Modifier.size(18.dp),
+                    )
+                    Text(
+                      text = "Need Assistance?",
+                      style = MaterialTheme.typography.titleSmall,
+                      color = colors.textPrimary,
                     )
                   }
+                  Text(
+                    text = "Response in < 2m",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color(0xFFA38C85),
+                  )
                 }
-                Surface(
-                  onClick = { onShowToast("Live billing chat opened for #PZB-89241") },
-                  shape = CircleShape,
-                  color = colors.terracotta,
-                  modifier = Modifier.size(44.dp),
+
+                Row(
+                  modifier = Modifier.fillMaxWidth(),
+                  horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                  Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                      imageVector = Icons.AutoMirrored.Filled.Chat,
-                      contentDescription = "Chat with support",
-                      tint = Color.White,
-                      modifier = Modifier.size(18.dp),
-                    )
+                  Surface(
+                    onClick = { onShowToast("Live billing chat opened for #PZB-89241") },
+                    shape = RoundedCornerShape(12.dp),
+                    color = colors.surface,
+                    modifier = Modifier.weight(1f),
+                  ) {
+                    Row(
+                      modifier = Modifier.padding(11.dp),
+                      verticalAlignment = Alignment.CenterVertically,
+                      horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                      Icon(
+                        imageVector = Icons.AutoMirrored.Filled.Chat,
+                        contentDescription = "Concierge live chat",
+                        tint = colors.terracottaAccent,
+                        modifier = Modifier.size(18.dp),
+                      )
+                      Column {
+                        Text(
+                          text = "Concierge",
+                          style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                          color = colors.textPrimary,
+                          maxLines = 1,
+                          overflow = TextOverflow.Ellipsis,
+                        )
+                        Text(
+                          text = "Direct live chat",
+                          style = MaterialTheme.typography.bodySmall,
+                          color = colors.textSecondary,
+                          maxLines = 1,
+                          overflow = TextOverflow.Ellipsis,
+                        )
+                      }
+                    }
+                  }
+
+                  Surface(
+                    onClick = { onShowToast("Checking NPCI & HDFC Razorpay gateway status…") },
+                    shape = RoundedCornerShape(12.dp),
+                    color = colors.surface,
+                    modifier = Modifier.weight(1f),
+                  ) {
+                    Row(
+                      modifier = Modifier.padding(11.dp),
+                      verticalAlignment = Alignment.CenterVertically,
+                      horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                      Icon(
+                        imageVector = Icons.Filled.Lock,
+                        contentDescription = "Bank portal status",
+                        tint = colors.brass,
+                        modifier = Modifier.size(18.dp),
+                      )
+                      Column {
+                        Text(
+                          text = "Bank Portal",
+                          style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                          color = colors.textPrimary,
+                          maxLines = 1,
+                          overflow = TextOverflow.Ellipsis,
+                        )
+                        Text(
+                          text = "Check network",
+                          style = MaterialTheme.typography.bodySmall,
+                          color = colors.textSecondary,
+                          maxLines = 1,
+                          overflow = TextOverflow.Ellipsis,
+                        )
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          } else {
+            Surface(
+              shape = RoundedCornerShape(16.dp),
+              color = colors.surfaceContainer,
+              border = BorderStroke(1.dp, colors.borderSubtle),
+              modifier = Modifier.fillMaxWidth(),
+            ) {
+              Row(
+                modifier = Modifier.padding(14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+              ) {
+                Column(modifier = Modifier.weight(1f)) {
+                  Text(
+                    text = "Pizzabi Billing Concierge",
+                    style = MaterialTheme.typography.titleSmall,
+                    color = colors.textPrimary,
+                  )
+                  Text(
+                    text = "Instant refund tracing & slot support",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.textSecondary,
+                  )
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                  Surface(
+                    onClick = { onShowToast("Connecting to Pizzabi Billing Support…") },
+                    shape = CircleShape,
+                    color = colors.surface,
+                    border = BorderStroke(1.dp, colors.borderSubtle),
+                    modifier = Modifier.size(44.dp),
+                  ) {
+                    Box(contentAlignment = Alignment.Center) {
+                      Icon(
+                        imageVector = Icons.Filled.Phone,
+                        contentDescription = "Call support",
+                        tint = colors.textPrimary,
+                        modifier = Modifier.size(18.dp),
+                      )
+                    }
+                  }
+                  Surface(
+                    onClick = { onShowToast("Live billing chat opened for #PZB-89241") },
+                    shape = CircleShape,
+                    color = colors.terracotta,
+                    modifier = Modifier.size(44.dp),
+                  ) {
+                    Box(contentAlignment = Alignment.Center) {
+                      Icon(
+                        imageVector = Icons.AutoMirrored.Filled.Chat,
+                        contentDescription = "Chat with support",
+                        tint = Color.White,
+                        modifier = Modifier.size(18.dp),
+                      )
+                    }
                   }
                 }
               }
@@ -709,8 +1128,10 @@ fun PaymentStatusScreen(
 @Composable
 private fun StatusModePill(
   label: String,
+  icon: ImageVector,
   selected: Boolean,
   activeColor: Color,
+  iconTint: Color,
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
@@ -719,13 +1140,30 @@ private fun StatusModePill(
     onClick = onClick,
     shape = RoundedCornerShape(50),
     color = if (selected) activeColor else Color.Transparent,
+    shadowElevation = if (selected && colors.isDark) 2.dp else 0.dp,
     modifier = modifier.height(42.dp),
   ) {
-    Box(contentAlignment = Alignment.Center) {
+    Row(
+      modifier = Modifier.fillMaxSize().padding(horizontal = 10.dp),
+      horizontalArrangement = Arrangement.Center,
+      verticalAlignment = Alignment.CenterVertically,
+    ) {
+      Icon(
+        imageVector = icon,
+        contentDescription = null,
+        tint = iconTint,
+        modifier = Modifier.size(16.dp),
+      )
+      Spacer(modifier = Modifier.width(6.dp))
       Text(
         text = label,
         style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-        color = if (selected) Color.White else colors.textSecondary,
+        color =
+          if (selected) {
+            if (colors.isDark) colors.textPrimary else Color.White
+          } else {
+            colors.textSecondary
+          },
       )
     }
   }
@@ -735,18 +1173,27 @@ private fun StatusModePill(
 private fun QuickRetryOptionRow(
   title: String,
   subtitle: String,
-  icon: androidx.compose.ui.graphics.vector.ImageVector,
+  icon: ImageVector,
   selected: Boolean,
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
   val colors = MaterialTheme.pizzabiColors
+  val containerBg =
+    if (colors.isDark) {
+      if (selected) colors.surfaceContainer else colors.surfaceLow
+    } else {
+      if (selected) colors.terracottaSoft else colors.surfaceContainer
+    }
+  val radioColor = if (colors.isDark) colors.terracottaAccent else colors.terracotta
+
   Surface(
     onClick = onClick,
     shape = RoundedCornerShape(14.dp),
-    color = if (selected) colors.terracottaSoft else colors.surfaceContainer,
+    color = containerBg,
     border =
-      BorderStroke(
+      if (colors.isDark) null
+      else BorderStroke(
         width = if (selected) 1.5.dp else 1.dp,
         color = if (selected) colors.terracotta else colors.borderSubtle,
       ),
@@ -757,29 +1204,65 @@ private fun QuickRetryOptionRow(
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-      Icon(
-        imageVector = icon,
-        contentDescription = null,
-        tint = if (selected) colors.terracotta else colors.textSecondary,
-        modifier = Modifier.size(20.dp),
-      )
+      if (colors.isDark) {
+        Box(
+          modifier =
+            Modifier
+              .size(20.dp)
+              .clip(CircleShape)
+              .background(if (selected) radioColor else colors.surfaceElevated),
+          contentAlignment = Alignment.Center,
+        ) {
+          if (selected) {
+            Box(
+              modifier =
+                Modifier
+                  .size(8.dp)
+                  .clip(CircleShape)
+                  .background(Color(0xFF5B1A03))
+            )
+          }
+        }
+      } else {
+        Icon(
+          imageVector = icon,
+          contentDescription = null,
+          tint = if (selected) colors.terracotta else colors.textSecondary,
+          modifier = Modifier.size(20.dp),
+        )
+      }
       Column(modifier = Modifier.weight(1f)) {
         Text(
           text = title,
           style = MaterialTheme.typography.titleSmall,
           color = colors.textPrimary,
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis,
         )
         Text(
           text = subtitle,
           style = MaterialTheme.typography.bodySmall,
-          color = colors.textSecondary,
+          color =
+            if (colors.isDark && selected) colors.sage
+            else colors.textSecondary,
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis,
         )
       }
-      RadioButton(
-        selected = selected,
-        onClick = onClick,
-        colors = RadioButtonDefaults.colors(selectedColor = colors.terracotta),
-      )
+      if (colors.isDark) {
+        Icon(
+          imageVector = icon,
+          contentDescription = null,
+          tint = colors.textSecondary,
+          modifier = Modifier.size(20.dp),
+        )
+      } else {
+        RadioButton(
+          selected = selected,
+          onClick = onClick,
+          colors = RadioButtonDefaults.colors(selectedColor = colors.terracotta),
+        )
+      }
     }
   }
 }
@@ -832,14 +1315,19 @@ private fun VerificationStepRow(
         Icon(
           imageVector = Icons.Filled.Check,
           contentDescription = null,
-          tint = Color.White,
+          tint = if (colors.isDark) Color(0xFF263421) else Color.White,
           modifier = Modifier.size(16.dp),
         )
       } else {
         Icon(
           imageVector = Icons.Filled.Schedule,
           contentDescription = null,
-          tint = if (active) Color.White else colors.textSecondary,
+          tint =
+            if (active) {
+              if (colors.isDark) colors.onBrassContainer else Color.White
+            } else {
+              colors.textSecondary
+            },
           modifier = Modifier.size(15.dp),
         )
       }
