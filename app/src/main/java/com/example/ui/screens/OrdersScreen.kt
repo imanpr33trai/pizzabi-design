@@ -163,7 +163,12 @@ private fun MyOrdersHubScreen(
               val selected = selectedTabIndex == idx
               Surface(
                 shape = RoundedCornerShape(50),
-                color = if (selected) colors.brandOlive else Color.Transparent,
+                color =
+                  when {
+                    selected && colors.isDark -> colors.surfaceElevated
+                    selected -> colors.brandOlive
+                    else -> Color.Transparent
+                  },
                 modifier =
                   Modifier
                     .weight(1f)
@@ -178,7 +183,12 @@ private fun MyOrdersHubScreen(
                   Text(
                     text = label,
                     style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                    color = if (selected) Color.White else colors.textSecondary,
+                    color =
+                      when {
+                        selected && colors.isDark -> colors.textPrimary
+                        selected -> Color.White
+                        else -> colors.textSecondary
+                      },
                   )
                 }
               }
@@ -192,7 +202,8 @@ private fun MyOrdersHubScreen(
           item {
             Surface(
               shape = RoundedCornerShape(22.dp),
-              color = DeepOliveBrand,
+              color = if (colors.isDark) colors.surfaceContainer else DeepOliveBrand,
+              border = if (colors.isDark) BorderStroke(1.dp, colors.brass.copy(alpha = 0.25f)) else null,
               shadowElevation = 4.dp,
               modifier = Modifier.fillMaxWidth().testTag("active_order_card"),
             ) {
@@ -214,13 +225,13 @@ private fun MyOrdersHubScreen(
                       Icon(
                         imageVector = Icons.Filled.LocalFireDepartment,
                         contentDescription = null,
-                        tint = Color.White,
+                        tint = colors.onTerracotta,
                         modifier = Modifier.size(14.dp),
                       )
                       Text(
                         text = active.statusBadge.uppercase(),
                         style = MaterialTheme.typography.labelSmall,
-                        color = Color.White,
+                        color = colors.onTerracotta,
                       )
                     }
                   }
@@ -245,7 +256,9 @@ private fun MyOrdersHubScreen(
                           .height(6.dp)
                           .clip(RoundedCornerShape(50))
                           .background(
-                            if (filled) colors.terracotta else Color.White.copy(alpha = 0.2f)
+                            if (filled) colors.terracotta
+                            else if (colors.isDark) colors.surfaceLowest
+                            else Color.White.copy(alpha = 0.2f)
                           )
                     )
                   }
@@ -254,7 +267,7 @@ private fun MyOrdersHubScreen(
                 Text(
                   text = "Arriving ${active.etaWindow}",
                   style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
-                  color = Color.White,
+                  color = if (colors.isDark) colors.textPrimary else Color.White,
                 )
 
                 // Stacked item avatars + summary
@@ -264,11 +277,19 @@ private fun MyOrdersHubScreen(
                 ) {
                   Box(modifier = Modifier.width(68.dp).height(34.dp)) {
                     val thumbs =
-                      listOf(
-                        PizzabiCatalog.PEPPERONI_URL to R.drawable.img_pizza_pepperoni_1795872895235,
-                        PizzabiCatalog.MARGHERITA_URL to R.drawable.img_pizza_margherita_1795872894103,
-                        PizzabiCatalog.GARLIC_KNOTS_URL to R.drawable.img_garlic_knots_1795872894878,
-                      )
+                      if (colors.isDark) {
+                        listOf(
+                          PizzabiCatalog.DARK_OD_PEPPERONI_URL to R.drawable.img_pizza_pepperoni_1795872895235,
+                          PizzabiCatalog.DARK_OD_MARGHERITA_URL to R.drawable.img_pizza_margherita_1795872894103,
+                          PizzabiCatalog.DARK_OD_KNOTS_URL to R.drawable.img_garlic_knots_1795872894878,
+                        )
+                      } else {
+                        listOf(
+                          PizzabiCatalog.PEPPERONI_URL to R.drawable.img_pizza_pepperoni_1795872895235,
+                          PizzabiCatalog.MARGHERITA_URL to R.drawable.img_pizza_margherita_1795872894103,
+                          PizzabiCatalog.GARLIC_KNOTS_URL to R.drawable.img_garlic_knots_1795872894878,
+                        )
+                      }
                     thumbs.forEachIndexed { idx, (url, resId) ->
                       PizzabiNetworkImage(
                         imageUrl = url,
@@ -279,14 +300,18 @@ private fun MyOrdersHubScreen(
                             .offset(x = (idx * 17).dp)
                             .size(34.dp)
                             .clip(CircleShape)
-                            .border(1.5.dp, DeepOliveBrand, CircleShape),
+                            .border(
+                              1.5.dp,
+                              if (colors.isDark) colors.surfaceContainer else DeepOliveBrand,
+                              CircleShape,
+                            ),
                       )
                     }
                   }
                   Text(
                     text = active.items.joinToString(" • ") { "${it.quantity}x ${it.name}" },
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color(0xFFD8D4C8),
+                    color = if (colors.isDark) colors.textSecondary else Color(0xFFD8D4C8),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
@@ -305,7 +330,7 @@ private fun MyOrdersHubScreen(
                   ) {
                     Text(
                       text = "Track Oven & GPS",
-                      color = Color.White,
+                      color = colors.onTerracotta,
                       fontWeight = FontWeight.Bold,
                       fontSize = 13.sp,
                     )
@@ -313,12 +338,20 @@ private fun MyOrdersHubScreen(
                   OutlinedButton(
                     onClick = onOpenOrderDetails,
                     shape = RoundedCornerShape(50),
-                    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.45f)),
+                    colors =
+                      ButtonDefaults.outlinedButtonColors(
+                        containerColor = if (colors.isDark) colors.surfaceElevated else Color.Transparent
+                      ),
+                    border =
+                      BorderStroke(
+                        1.dp,
+                        if (colors.isDark) colors.borderSubtle else Color.White.copy(alpha = 0.45f),
+                      ),
                     modifier = Modifier.height(46.dp).testTag("orders_hub_details_btn"),
                   ) {
                     Text(
                       text = "Order Details",
-                      color = Color.White,
+                      color = if (colors.isDark) colors.textPrimary else Color.White,
                       fontWeight = FontWeight.SemiBold,
                       fontSize = 12.sp,
                     )
@@ -398,7 +431,7 @@ private fun MyOrdersHubScreen(
               ).forEach { (label, itemId) ->
                 Surface(
                   shape = RoundedCornerShape(50),
-                  color = colors.brassSoft,
+                  color = if (colors.isDark) colors.surfaceContainer else colors.brassSoft,
                   border = BorderStroke(1.dp, colors.brass.copy(alpha = 0.45f)),
                   modifier =
                     Modifier
@@ -417,17 +450,25 @@ private fun MyOrdersHubScreen(
             Button(
               onClick = onBrowseMenu,
               shape = RoundedCornerShape(50),
-              colors = ButtonDefaults.buttonColors(containerColor = colors.brandOlive),
+              colors =
+                ButtonDefaults.buttonColors(
+                  containerColor = if (colors.isDark) colors.surfaceElevated else colors.brandOlive
+                ),
+              border = if (colors.isDark) BorderStroke(1.dp, colors.borderSubtle) else null,
               modifier = Modifier.fillMaxWidth().height(48.dp).testTag("orders_hub_browse_menu"),
             ) {
               Icon(
                 imageVector = Icons.Filled.RestaurantMenu,
                 contentDescription = null,
-                tint = Color.White,
+                tint = if (colors.isDark) colors.textPrimary else Color.White,
                 modifier = Modifier.size(17.dp),
               )
               Spacer(modifier = Modifier.width(8.dp))
-              Text("Browse Wood-Fired Menu", color = Color.White, fontWeight = FontWeight.Bold)
+              Text(
+                text = "Browse Wood-Fired Menu",
+                color = if (colors.isDark) colors.textPrimary else Color.White,
+                fontWeight = FontWeight.Bold,
+              )
             }
           }
         }
@@ -446,10 +487,13 @@ private fun HubPastOrderCard(
   val cardUrl =
     when {
       order.items.any { it.name.contains("Diavola", ignoreCase = true) } ->
-        PizzabiCatalog.DIAVOLA_ORDER_URL
+        if (colors.isDark) PizzabiCatalog.DARK_ORDER_DIAVOLA_URL
+        else PizzabiCatalog.DIAVOLA_ORDER_URL
       order.items.any { it.name.contains("Margherita", ignoreCase = true) } ->
-        PizzabiCatalog.VERACE_ORDER_URL
-      else -> PizzabiCatalog.TRUFFLE_URL
+        if (colors.isDark) PizzabiCatalog.DARK_ORDER_VERACE_URL
+        else PizzabiCatalog.VERACE_ORDER_URL
+      else ->
+        if (colors.isDark) PizzabiCatalog.DARK_PROD_TRUFFLE_URL else PizzabiCatalog.TRUFFLE_URL
     }
 
   Surface(
@@ -542,7 +586,7 @@ private fun HubPastOrderCard(
               if (order.isCancelled) "Refunded: $${"%.2f".format(order.totalPaid)}"
               else "Total Paid: $${"%.2f".format(order.totalPaid)}",
             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-            color = colors.textPrimary,
+            color = if (colors.isDark && !order.isCancelled) colors.brass else colors.textPrimary,
           )
           Text(
             text = if (order.isCancelled) "Tap for Refund Dossier" else "Tap for Tax Invoice & Rating",
@@ -612,7 +656,8 @@ private fun ClassicOrdersListScreen(
         Surface(
           onClick = onOpenLiveTracking,
           shape = RoundedCornerShape(22.dp),
-          color = DeepOliveBrand,
+          color = if (colors.isDark) colors.surfaceContainer else DeepOliveBrand,
+          border = if (colors.isDark) BorderStroke(1.dp, colors.brass.copy(alpha = 0.25f)) else null,
           shadowElevation = 4.dp,
           modifier = Modifier.fillMaxWidth().testTag("active_order_card"),
         ) {
@@ -634,32 +679,32 @@ private fun ClassicOrdersListScreen(
                   Icon(
                     imageVector = Icons.Filled.LocalFireDepartment,
                     contentDescription = null,
-                    tint = Color.White,
+                    tint = colors.onTerracotta,
                     modifier = Modifier.size(14.dp),
                   )
                   Text(
                     text = active.statusBadge.uppercase(),
                     style = MaterialTheme.typography.labelSmall,
-                    color = Color.White,
+                    color = colors.onTerracotta,
                   )
                 }
               }
               Text(
                 text = active.orderNumber,
                 style = MaterialTheme.typography.labelMedium,
-                color = Color(0xFFD8D4C8),
+                color = if (colors.isDark) colors.textSecondary else Color(0xFFD8D4C8),
               )
             }
 
             Text(
               text = "Arriving ${active.etaWindow}",
               style = MaterialTheme.typography.headlineSmall,
-              color = Color.White,
+              color = if (colors.isDark) colors.textPrimary else Color.White,
             )
             Text(
               text = active.items.joinToString(" • ") { "${it.quantity}x ${it.name}" },
               style = MaterialTheme.typography.bodyMedium,
-              color = Color(0xFFD8D4C8),
+              color = if (colors.isDark) colors.textSecondary else Color(0xFFD8D4C8),
               maxLines = 2,
               overflow = TextOverflow.Ellipsis,
             )
@@ -682,12 +727,17 @@ private fun ClassicOrdersListScreen(
                 colors = ButtonDefaults.buttonColors(containerColor = colors.terracotta),
                 contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
               ) {
-                Text("Track Live", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                Text(
+                  text = "Track Live",
+                  color = colors.onTerracotta,
+                  fontWeight = FontWeight.Bold,
+                  fontSize = 13.sp,
+                )
                 Spacer(modifier = Modifier.width(4.dp))
                 Icon(
                   imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                   contentDescription = null,
-                  tint = Color.White,
+                  tint = colors.onTerracotta,
                   modifier = Modifier.size(15.dp),
                 )
               }

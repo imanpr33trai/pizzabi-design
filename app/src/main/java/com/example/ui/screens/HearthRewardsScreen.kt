@@ -47,6 +47,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -108,13 +109,13 @@ fun HearthRewardsScreen(
             Icon(
               imageVector = Icons.Filled.RestaurantMenu,
               contentDescription = null,
-              tint = Color.White,
+              tint = colors.onTerracotta,
               modifier = Modifier.size(18.dp),
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
               text = "Browse Wood-Fired Menu to Earn Points",
-              color = Color.White,
+              color = colors.onTerracotta,
               fontWeight = FontWeight.Bold,
             )
           }
@@ -135,95 +136,126 @@ fun HearthRewardsScreen(
         item {
           Surface(
             shape = RoundedCornerShape(24.dp),
-            color = DeepOliveBrand,
+            color = if (colors.isDark) colors.surfaceContainer else DeepOliveBrand,
             shadowElevation = 5.dp,
-            border = BorderStroke(1.dp, colors.brass.copy(alpha = 0.55f)),
+            border =
+              BorderStroke(
+                1.dp,
+                colors.brass.copy(alpha = if (colors.isDark) 0.35f else 0.55f),
+              ),
             modifier = Modifier.fillMaxWidth().testTag("rewards_pass_card"),
           ) {
-            Column(
-              modifier = Modifier.padding(20.dp),
-              verticalArrangement = Arrangement.spacedBy(12.dp),
+            Box(
+              modifier =
+                Modifier
+                  .fillMaxWidth()
+                  .then(
+                    if (colors.isDark) {
+                      Modifier.background(
+                        Brush.linearGradient(
+                          colors = listOf(colors.surfaceContainer, colors.surface, colors.surfaceLowest)
+                        )
+                      )
+                    } else Modifier
+                  )
             ) {
-              Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
+              Column(
+                modifier = Modifier.padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
               ) {
-                Surface(shape = RoundedCornerShape(50), color = colors.brass.copy(alpha = 0.22f)) {
-                  Row(
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                Row(
+                  modifier = Modifier.fillMaxWidth(),
+                  horizontalArrangement = Arrangement.SpaceBetween,
+                  verticalAlignment = Alignment.CenterVertically,
+                ) {
+                  Surface(
+                    shape = RoundedCornerShape(50),
+                    color = colors.brass.copy(alpha = if (colors.isDark) 0.16f else 0.22f),
+                  ) {
+                    Row(
+                      modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                      verticalAlignment = Alignment.CenterVertically,
+                      horizontalArrangement = Arrangement.spacedBy(5.dp),
+                    ) {
+                      Icon(
+                        imageVector = Icons.Filled.WorkspacePremium,
+                        contentDescription = null,
+                        tint = colors.brass,
+                        modifier = Modifier.size(14.dp),
+                      )
+                      Text(
+                        text = "${loyalty.tierName.uppercase()} • ${loyalty.levelLabel}",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = colors.brass,
+                      )
+                    }
+                  }
+                  OutlinedButton(
+                    onClick = { showQrPassDialog = true },
+                    shape = RoundedCornerShape(50),
+                    colors =
+                      ButtonDefaults.outlinedButtonColors(
+                        containerColor = if (colors.isDark) colors.surfaceElevated else Color.Transparent
+                      ),
+                    border = BorderStroke(1.dp, colors.brass.copy(alpha = 0.65f)),
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+                    modifier = Modifier.testTag("rewards_scan_oven_btn"),
                   ) {
                     Icon(
-                      imageVector = Icons.Filled.WorkspacePremium,
+                      imageVector = Icons.Filled.QrCode2,
                       contentDescription = null,
                       tint = colors.brass,
-                      modifier = Modifier.size(14.dp),
+                      modifier = Modifier.size(15.dp),
                     )
+                    Spacer(modifier = Modifier.width(5.dp))
                     Text(
-                      text = "${loyalty.tierName.uppercase()} • ${loyalty.levelLabel}",
-                      style = MaterialTheme.typography.labelSmall,
-                      color = colors.brass,
+                      "Scan at Oven",
+                      color = if (colors.isDark) colors.textPrimary else Color.White,
+                      style = MaterialTheme.typography.labelMedium,
                     )
                   }
                 }
-                OutlinedButton(
-                  onClick = { showQrPassDialog = true },
-                  shape = RoundedCornerShape(50),
-                  border = BorderStroke(1.dp, colors.brass.copy(alpha = 0.65f)),
-                  contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
-                  modifier = Modifier.testTag("rewards_scan_oven_btn"),
+
+                Row(
+                  verticalAlignment = Alignment.Bottom,
+                  horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                  Icon(
-                    imageVector = Icons.Filled.QrCode2,
-                    contentDescription = null,
-                    tint = colors.brass,
-                    modifier = Modifier.size(15.dp),
+                  Text(
+                    text = "${loyalty.points}",
+                    style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.ExtraBold),
+                    color = if (colors.isDark) colors.brass else Color.White,
                   )
-                  Spacer(modifier = Modifier.width(5.dp))
-                  Text("Scan at Oven", color = Color.White, style = MaterialTheme.typography.labelMedium)
+                  Text(
+                    text = "Hearth Embers",
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                    color = if (colors.isDark) colors.textPrimary else colors.brass,
+                    modifier = Modifier.padding(bottom = 5.dp),
+                  )
                 }
-              }
 
-              Row(
-                verticalAlignment = Alignment.Bottom,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-              ) {
-                Text(
-                  text = "${loyalty.points}",
-                  style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.ExtraBold),
-                  color = Color.White,
-                )
-                Text(
-                  text = "Hearth Embers",
-                  style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                LinearProgressIndicator(
+                  progress = { loyalty.tierProgress },
                   color = colors.brass,
-                  modifier = Modifier.padding(bottom = 5.dp),
+                  trackColor =
+                    if (colors.isDark) colors.surfaceLowest else Color.White.copy(alpha = 0.16f),
+                  modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(50)),
                 )
-              }
 
-              LinearProgressIndicator(
-                progress = { loyalty.tierProgress },
-                color = colors.brass,
-                trackColor = Color.White.copy(alpha = 0.16f),
-                modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(50)),
-              )
-
-              Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-              ) {
-                Text(
-                  text = "${loyalty.pointsToNextTier} Embers to ${loyalty.nextTierName}",
-                  style = MaterialTheme.typography.bodySmall,
-                  color = Color(0xFFD8D4C8),
-                )
-                Text(
-                  text = loyalty.memberQrId,
-                  style = MaterialTheme.typography.labelSmall,
-                  color = colors.brass,
-                )
+                Row(
+                  modifier = Modifier.fillMaxWidth(),
+                  horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                  Text(
+                    text = "${loyalty.pointsToNextTier} Embers to ${loyalty.nextTierName}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (colors.isDark) colors.textSecondary else Color(0xFFD8D4C8),
+                  )
+                  Text(
+                    text = loyalty.memberQrId,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = colors.brass,
+                  )
+                }
               }
             }
           }
@@ -316,14 +348,24 @@ fun HearthRewardsScreen(
                     shape = RoundedCornerShape(50),
                     colors =
                       ButtonDefaults.buttonColors(
-                        containerColor = if (perk.isClaimed) colors.sage else colors.terracotta
+                        containerColor =
+                          when {
+                            perk.isClaimed && colors.isDark -> colors.sageSoft
+                            perk.isClaimed -> colors.sage
+                            else -> colors.terracotta
+                          }
                       ),
                     contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
                     modifier = Modifier.testTag("claim_perk_${perk.id}"),
                   ) {
                     Text(
                       text = if (perk.isClaimed) "Active" else "Redeem",
-                      color = Color.White,
+                      color =
+                        when {
+                          perk.isClaimed && colors.isDark -> colors.sage
+                          perk.isClaimed -> Color.White
+                          else -> colors.onTerracotta
+                        },
                       fontWeight = FontWeight.Bold,
                       fontSize = 12.sp,
                     )
@@ -380,15 +422,27 @@ fun HearthRewardsScreen(
                             .height(104.dp)
                             .clip(RoundedCornerShape(12.dp))
                       ) {
+                        val resolvedRewardImage =
+                          if (!colors.isDark) reward.imageUrl
+                          else
+                            when (reward.id) {
+                              "reward_margherita" -> PizzabiCatalog.DARK_REWARD_MARGHERITA_URL
+                              "reward_knots" -> PizzabiCatalog.DARK_REWARD_KNOTS_URL
+                              "reward_tiramisu" -> PizzabiCatalog.DARK_REWARD_TIRAMISU_URL
+                              "reward_evoo" -> PizzabiCatalog.DARK_REWARD_EVOO_URL
+                              else -> reward.imageUrl
+                            }
                         PizzabiNetworkImage(
-                          imageUrl = reward.imageUrl,
+                          imageUrl = resolvedRewardImage,
                           fallbackResId = reward.fallbackResId,
                           contentDescription = reward.title,
                           modifier = Modifier.fillMaxSize(),
                         )
                         Surface(
                           shape = RoundedCornerShape(50),
-                          color = DeepOliveBrand.copy(alpha = 0.9f),
+                          color =
+                            if (colors.isDark) colors.surfaceLowest.copy(alpha = 0.9f)
+                            else DeepOliveBrand.copy(alpha = 0.9f),
                           modifier = Modifier.align(Alignment.TopEnd).padding(6.dp),
                         ) {
                           Text(
@@ -420,6 +474,7 @@ fun HearthRewardsScreen(
                           ButtonDefaults.buttonColors(
                             containerColor =
                               when {
+                                redeemed && colors.isDark -> colors.sageSoft
                                 redeemed -> colors.sage
                                 canAfford -> colors.terracotta
                                 else -> colors.surfaceContainer
@@ -438,7 +493,13 @@ fun HearthRewardsScreen(
                               canAfford -> "Claim Reward"
                               else -> "Need ${reward.pointsCost - loyalty.points}"
                             },
-                          color = if (redeemed || canAfford) Color.White else colors.textSecondary,
+                          color =
+                            when {
+                              redeemed && colors.isDark -> colors.sage
+                              redeemed -> Color.White
+                              canAfford -> colors.onTerracotta
+                              else -> colors.textSecondary
+                            },
                           fontWeight = FontWeight.Bold,
                           fontSize = 12.sp,
                         )
@@ -455,8 +516,8 @@ fun HearthRewardsScreen(
         item {
           Surface(
             shape = RoundedCornerShape(18.dp),
-            color = colors.brassSoft,
-            border = BorderStroke(1.dp, colors.brass.copy(alpha = 0.45f)),
+            color = if (colors.isDark) colors.surfaceContainer else colors.brassSoft,
+            border = BorderStroke(1.dp, colors.brass.copy(alpha = if (colors.isDark) 0.3f else 0.45f)),
             modifier = Modifier.fillMaxWidth(),
           ) {
             Row(
@@ -467,7 +528,7 @@ fun HearthRewardsScreen(
               Icon(
                 imageVector = Icons.Filled.AutoAwesome,
                 contentDescription = null,
-                tint = colors.terracotta,
+                tint = if (colors.isDark) colors.brass else colors.terracotta,
               )
               Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
@@ -549,7 +610,7 @@ fun HearthRewardsScreen(
         ) {
           Surface(
             shape = RoundedCornerShape(18.dp),
-            color = colors.surfaceContainer,
+            color = if (colors.isDark) colors.surfaceLowest else colors.surfaceContainer,
             border = BorderStroke(1.dp, colors.borderSubtle),
             modifier = Modifier.size(132.dp),
           ) {
@@ -557,7 +618,7 @@ fun HearthRewardsScreen(
               Icon(
                 imageVector = Icons.Filled.QrCode2,
                 contentDescription = "Member QR Pass",
-                tint = DeepOliveBrand,
+                tint = if (colors.isDark) colors.textPrimary else DeepOliveBrand,
                 modifier = Modifier.size(96.dp),
               )
             }

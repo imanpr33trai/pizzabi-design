@@ -53,6 +53,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
@@ -136,90 +137,125 @@ private fun ProfileAccountHubScreen(
       contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
       verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-      // Deep Olive Hero Profile Card
+      // Deep Olive / Nocturnal Hero Profile Card
       item {
         Surface(
           onClick = onOpenHearthRewards,
           shape = RoundedCornerShape(24.dp),
-          color = DeepOliveBrand,
+          color = if (colors.isDark) colors.surfaceContainer else DeepOliveBrand,
           shadowElevation = 5.dp,
-          border = BorderStroke(1.dp, colors.brass.copy(alpha = 0.45f)),
+          border =
+            BorderStroke(
+              1.dp,
+              colors.brass.copy(alpha = if (colors.isDark) 0.3f else 0.45f),
+            ),
           modifier = Modifier.fillMaxWidth().testTag("profile_hero_card"),
         ) {
-          Column(
-            modifier = Modifier.padding(18.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
+          Box(
+            modifier =
+              Modifier
+                .fillMaxWidth()
+                .then(
+                  if (colors.isDark) {
+                    Modifier.background(
+                      Brush.linearGradient(
+                        colors = listOf(colors.surfaceContainer, colors.surface, colors.surfaceLow)
+                      )
+                    )
+                  } else Modifier
+                )
           ) {
-            Row(
-              verticalAlignment = Alignment.CenterVertically,
-              horizontalArrangement = Arrangement.spacedBy(14.dp),
+            Column(
+              modifier = Modifier.padding(18.dp),
+              verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
-              PizzabiNetworkImage(
-                imageUrl = PizzabiCatalog.PROFILE_AVATAR_URL,
-                fallbackResId = R.drawable.pizzabi_launcher_fg_1795872892895,
-                contentDescription = account.fullName,
-                modifier =
-                  Modifier
-                    .size(64.dp)
-                    .clip(CircleShape)
-                    .border(2.dp, colors.brass, CircleShape),
-              )
-              Column(modifier = Modifier.weight(1f)) {
-                Text(
-                  text = account.fullName,
-                  style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
-                  color = Color.White,
+              Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+              ) {
+                PizzabiNetworkImage(
+                  imageUrl =
+                    if (colors.isDark) PizzabiCatalog.DARK_PROFILE_HUB_AVATAR_URL
+                    else PizzabiCatalog.PROFILE_AVATAR_URL,
+                  fallbackResId = R.drawable.pizzabi_launcher_fg_1795872892895,
+                  contentDescription = account.fullName,
+                  modifier =
+                    Modifier
+                      .size(64.dp)
+                      .clip(CircleShape)
+                      .border(2.dp, colors.brass, CircleShape),
                 )
-                Text(
-                  text = account.email,
-                  style = MaterialTheme.typography.bodySmall,
-                  color = Color(0xFFD8D4C8),
-                )
-                Spacer(modifier = Modifier.height(6.dp))
-                Surface(shape = RoundedCornerShape(50), color = colors.brass.copy(alpha = 0.22f)) {
-                  Row(
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                Column(modifier = Modifier.weight(1f)) {
+                  Text(
+                    text = account.fullName,
+                    style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+                    color = if (colors.isDark) colors.textPrimary else Color.White,
+                  )
+                  Text(
+                    text = account.email,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (colors.isDark) colors.textSecondary else Color(0xFFD8D4C8),
+                  )
+                  Spacer(modifier = Modifier.height(6.dp))
+                  Surface(
+                    shape = RoundedCornerShape(50),
+                    color = colors.brass.copy(alpha = if (colors.isDark) 0.16f else 0.22f),
                   ) {
-                    Icon(
-                      imageVector = Icons.Filled.WorkspacePremium,
-                      contentDescription = null,
-                      tint = colors.brass,
-                      modifier = Modifier.size(13.dp),
-                    )
-                    Text(
-                      text = "${loyalty.tierName.uppercase()} • ${loyalty.levelLabel}",
-                      style = MaterialTheme.typography.labelSmall,
-                      color = colors.brass,
-                    )
+                    Row(
+                      modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                      verticalAlignment = Alignment.CenterVertically,
+                      horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                      Icon(
+                        imageVector = Icons.Filled.WorkspacePremium,
+                        contentDescription = null,
+                        tint = colors.brass,
+                        modifier = Modifier.size(13.dp),
+                      )
+                      Text(
+                        text = "${loyalty.tierName.uppercase()} • ${loyalty.levelLabel}",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = colors.brass,
+                      )
+                    }
                   }
                 }
               }
-            }
 
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-              Row(
+              Surface(
+                shape = RoundedCornerShape(16.dp),
+                color = if (colors.isDark) colors.surfaceLowest.copy(alpha = 0.85f) else Color.Transparent,
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
               ) {
-                Text(
-                  text = "${loyalty.points} Hearth Points",
-                  style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                  color = Color.White,
-                )
-                Text(
-                  text = "${(loyalty.tierProgress * 100).toInt()}% to ${loyalty.nextTierName}",
-                  style = MaterialTheme.typography.labelSmall,
-                  color = colors.brass,
-                )
+                Column(
+                  modifier = Modifier.padding(if (colors.isDark) 12.dp else 0.dp),
+                  verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                  Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                  ) {
+                    Text(
+                      text = "${loyalty.points} Hearth Points",
+                      style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                      color = if (colors.isDark) colors.brass else Color.White,
+                    )
+                    Text(
+                      text = "${(loyalty.tierProgress * 100).toInt()}% to ${loyalty.nextTierName}",
+                      style = MaterialTheme.typography.labelSmall,
+                      color = if (colors.isDark) colors.terracottaAccent else colors.brass,
+                    )
+                  }
+                  LinearProgressIndicator(
+                    progress = { loyalty.tierProgress },
+                    color = colors.brass,
+                    trackColor =
+                      if (colors.isDark) colors.surfaceElevated
+                      else Color.White.copy(alpha = 0.16f),
+                    modifier = Modifier.fillMaxWidth().height(7.dp).clip(RoundedCornerShape(50)),
+                  )
+                }
               }
-              LinearProgressIndicator(
-                progress = { loyalty.tierProgress },
-                color = colors.brass,
-                trackColor = Color.White.copy(alpha = 0.16f),
-                modifier = Modifier.fillMaxWidth().height(7.dp).clip(RoundedCornerShape(50)),
-              )
             }
           }
         }
@@ -345,8 +381,8 @@ private fun ProfileAccountHubScreen(
       item {
         Surface(
           shape = RoundedCornerShape(18.dp),
-          color = colors.brassSoft,
-          border = BorderStroke(1.dp, colors.brass.copy(alpha = 0.45f)),
+          color = if (colors.isDark) colors.surfaceContainer else colors.brassSoft,
+          border = BorderStroke(1.dp, colors.brass.copy(alpha = if (colors.isDark) 0.3f else 0.45f)),
           modifier = Modifier.fillMaxWidth(),
         ) {
           Row(
@@ -357,7 +393,7 @@ private fun ProfileAccountHubScreen(
             Icon(
               imageVector = Icons.Filled.Lightbulb,
               contentDescription = null,
-              tint = colors.terracotta,
+              tint = if (colors.isDark) colors.brass else colors.terracotta,
               modifier = Modifier.size(20.dp),
             )
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -382,19 +418,23 @@ private fun ProfileAccountHubScreen(
         OutlinedButton(
           onClick = { showSignOutDialog = true },
           shape = RoundedCornerShape(50),
-          border = BorderStroke(1.dp, colors.terracotta.copy(alpha = 0.55f)),
+          colors =
+            androidx.compose.material3.ButtonDefaults.outlinedButtonColors(
+              containerColor = if (colors.isDark) colors.surfaceElevated else Color.Transparent
+            ),
+          border = BorderStroke(1.dp, colors.terracotta.copy(alpha = if (colors.isDark) 0.35f else 0.55f)),
           modifier = Modifier.fillMaxWidth().height(48.dp).testTag("hub_sign_out_btn"),
         ) {
           Icon(
             imageVector = Icons.AutoMirrored.Filled.Logout,
             contentDescription = null,
-            tint = colors.terracotta,
+            tint = if (colors.isDark) colors.terracottaAccent else colors.terracotta,
             modifier = Modifier.size(18.dp),
           )
           Spacer(modifier = Modifier.size(8.dp))
           Text(
             text = "Sign Out of Pizzabi",
-            color = colors.terracotta,
+            color = if (colors.isDark) colors.terracottaAccent else colors.terracotta,
             fontWeight = FontWeight.Bold,
           )
         }
@@ -589,7 +629,9 @@ private fun ClassicProfileScreen(
             horizontalArrangement = Arrangement.spacedBy(14.dp),
           ) {
             PizzabiNetworkImage(
-              imageUrl = PizzabiCatalog.PROFILE_AVATAR_URL,
+              imageUrl =
+                if (colors.isDark) PizzabiCatalog.DARK_PROFILE_HUB_AVATAR_URL
+                else PizzabiCatalog.PROFILE_AVATAR_URL,
               fallbackResId = R.drawable.pizzabi_launcher_fg_1795872892895,
               contentDescription = uiState.account.fullName,
               modifier =
@@ -793,7 +835,7 @@ private fun ClassicProfileScreen(
                   horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                   PizzabiNetworkImage(
-                    imageUrl = pizza.imageUrl,
+                    imageUrl = PizzabiCatalog.resolveMenuItemImage(pizza, colors.isDark),
                     fallbackResId = pizza.imageResId,
                     contentDescription = pizza.name,
                     modifier = Modifier.size(56.dp).clip(RoundedCornerShape(12.dp)),

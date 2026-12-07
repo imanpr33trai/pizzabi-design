@@ -136,7 +136,7 @@ fun CategoryProductsScreen(
             Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
               Surface(
                 shape = RoundedCornerShape(50),
-                color = colors.brassSoft,
+                color = if (colors.isDark) colors.surfaceContainer else colors.brassSoft,
               ) {
                 Row(
                   modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
@@ -146,13 +146,13 @@ fun CategoryProductsScreen(
                   Icon(
                     imageVector = Icons.Filled.LocalFireDepartment,
                     contentDescription = null,
-                    tint = Color(0xFF78350F),
+                    tint = if (colors.isDark) colors.brass else Color(0xFF78350F),
                     modifier = Modifier.size(13.dp),
                   )
                   Text(
                     text = collection.badgeLabel.uppercase(),
                     style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.5.sp),
-                    color = Color(0xFF78350F),
+                    color = if (colors.isDark) colors.brass else Color(0xFF78350F),
                   )
                 }
               }
@@ -200,14 +200,20 @@ fun CategoryProductsScreen(
           ) {
             items(CategoryQuickFilter.entries) { filter ->
               val selected = activeFilter == filter
+              val selectedBg = if (colors.isDark) colors.sageSoft else colors.brandOlive
+              val selectedFg = if (colors.isDark) colors.sage else Color.White
               Surface(
                 onClick = { activeFilter = filter },
                 shape = RoundedCornerShape(50),
-                color = if (selected) colors.brandOlive else colors.surfaceContainer,
+                color = if (selected) selectedBg else colors.surfaceContainer,
                 border =
                   BorderStroke(
                     1.dp,
-                    if (selected) colors.brandOlive else colors.borderSubtle,
+                    when {
+                      selected && colors.isDark -> colors.sage.copy(alpha = 0.45f)
+                      selected -> colors.brandOlive
+                      else -> colors.borderSubtle
+                    },
                   ),
                 modifier = Modifier.testTag("cat_prod_chip_${filter.name}"),
               ) {
@@ -222,28 +228,28 @@ fun CategoryProductsScreen(
                       Icon(
                         imageVector = Icons.Filled.Eco,
                         contentDescription = null,
-                        tint = if (selected) Color.White else colors.sage,
+                        tint = if (selected) selectedFg else colors.sage,
                         modifier = Modifier.size(16.dp),
                       )
                     CategoryQuickFilter.SPICY ->
                       Icon(
                         imageVector = Icons.Filled.Whatshot,
                         contentDescription = null,
-                        tint = if (selected) Color.White else colors.terracotta,
+                        tint = if (selected) selectedFg else colors.terracotta,
                         modifier = Modifier.size(16.dp),
                       )
                     CategoryQuickFilter.CHEF_PICK ->
                       Icon(
                         imageVector = Icons.Filled.WorkspacePremium,
                         contentDescription = null,
-                        tint = if (selected) Color.White else colors.brass,
+                        tint = if (selected) selectedFg else colors.brass,
                         modifier = Modifier.size(16.dp),
                       )
                   }
                   Text(
                     text = filter.label,
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                    color = if (selected) Color.White else colors.textPrimary,
+                    color = if (selected) selectedFg else colors.textPrimary,
                   )
                 }
               }
@@ -273,9 +279,15 @@ fun CategoryProductsScreen(
                 )
                 Button(
                   onClick = { activeFilter = CategoryQuickFilter.ALL },
-                  colors = ButtonDefaults.buttonColors(containerColor = colors.brandOlive),
+                  colors =
+                    ButtonDefaults.buttonColors(
+                      containerColor = if (colors.isDark) colors.terracotta else colors.brandOlive
+                    ),
                 ) {
-                  Text("Show All", color = Color.White)
+                  Text(
+                    "Show All",
+                    color = if (colors.isDark) colors.onTerracotta else Color.White,
+                  )
                 }
               }
             }
@@ -298,7 +310,7 @@ fun CategoryProductsScreen(
               Column {
                 Box(modifier = Modifier.fillMaxWidth().height(190.dp)) {
                   PizzabiNetworkImage(
-                    imageUrl = item.imageUrl,
+                    imageUrl = PizzabiCatalog.resolveMenuItemImage(item, colors.isDark),
                     fallbackResId = item.imageResId,
                     contentDescription = item.name,
                     contentScale = ContentScale.Crop,
@@ -322,13 +334,13 @@ fun CategoryProductsScreen(
                           Icon(
                             imageVector = Icons.Filled.Whatshot,
                             contentDescription = null,
-                            tint = Color.White,
+                            tint = colors.onTerracotta,
                             modifier = Modifier.size(13.dp),
                           )
                           Text(
                             text = "SPICY",
                             style = MaterialTheme.typography.labelSmall,
-                            color = Color.White,
+                            color = colors.onTerracotta,
                           )
                         }
                       }
@@ -360,7 +372,9 @@ fun CategoryProductsScreen(
                     if (item.isChefPick) {
                       Surface(
                         shape = RoundedCornerShape(50),
-                        color = colors.brassSoft.copy(alpha = 0.96f),
+                        color =
+                          if (colors.isDark) colors.surfaceLowest.copy(alpha = 0.9f)
+                          else colors.brassSoft.copy(alpha = 0.96f),
                       ) {
                         Row(
                           modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
@@ -370,13 +384,13 @@ fun CategoryProductsScreen(
                           Icon(
                             imageVector = Icons.Filled.WorkspacePremium,
                             contentDescription = null,
-                            tint = Color(0xFF78350F),
+                            tint = if (colors.isDark) colors.brass else Color(0xFF78350F),
                             modifier = Modifier.size(13.dp),
                           )
                           Text(
                             text = "CHEF'S PICK",
                             style = MaterialTheme.typography.labelSmall,
-                            color = Color(0xFF78350F),
+                            color = if (colors.isDark) colors.brass else Color(0xFF78350F),
                           )
                         }
                       }
@@ -433,7 +447,7 @@ fun CategoryProductsScreen(
                     Text(
                       text = "$${"%.2f".format(item.basePrice)}",
                       style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold),
-                      color = colors.textPrimary,
+                      color = if (colors.isDark) colors.brass else colors.textPrimary,
                     )
                     if (cartItem == null) {
                       Button(
@@ -446,11 +460,11 @@ fun CategoryProductsScreen(
                         Icon(
                           imageVector = Icons.Filled.Add,
                           contentDescription = null,
-                          tint = Color.White,
+                          tint = colors.onTerracotta,
                           modifier = Modifier.size(18.dp),
                         )
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("Add", color = Color.White, fontWeight = FontWeight.Bold)
+                        Text("Add", color = colors.onTerracotta, fontWeight = FontWeight.Bold)
                       }
                     } else {
                       Surface(
@@ -488,14 +502,14 @@ fun CategoryProductsScreen(
                               Modifier
                                 .size(30.dp)
                                 .clip(CircleShape)
-                                .background(colors.brandOlive)
+                                .background(if (colors.isDark) colors.terracotta else colors.brandOlive)
                                 .clickable { onUpdateCartQuantity(cartItem.id, 1) },
                             contentAlignment = Alignment.Center,
                           ) {
                             Icon(
                               imageVector = Icons.Filled.Add,
                               contentDescription = "Increase quantity",
-                              tint = Color.White,
+                              tint = colors.onTerracotta,
                               modifier = Modifier.size(16.dp),
                             )
                           }

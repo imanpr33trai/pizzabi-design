@@ -123,13 +123,13 @@ fun OrderDetailsScreen(
             Icon(
               imageVector = Icons.Filled.GpsFixed,
               contentDescription = null,
-              tint = Color.White,
+              tint = colors.onTerracotta,
               modifier = Modifier.size(18.dp),
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
               text = "Track Live Order",
-              color = Color.White,
+              color = colors.onTerracotta,
               fontWeight = FontWeight.Bold,
               fontSize = 15.sp,
             )
@@ -196,7 +196,8 @@ fun OrderDetailsScreen(
         item {
           Surface(
             shape = RoundedCornerShape(22.dp),
-            color = DeepOliveBrand,
+            color = if (colors.isDark) colors.surfaceContainer else DeepOliveBrand,
+            border = if (colors.isDark) BorderStroke(1.dp, colors.brass.copy(alpha = 0.25f)) else null,
             shadowElevation = 4.dp,
             modifier = Modifier.fillMaxWidth().testTag("order_details_hero_card"),
           ) {
@@ -218,32 +219,32 @@ fun OrderDetailsScreen(
                     Icon(
                       imageVector = Icons.Filled.LocalFireDepartment,
                       contentDescription = null,
-                      tint = Color.White,
+                      tint = colors.onTerracotta,
                       modifier = Modifier.size(14.dp),
                     )
                     Text(
                       text = order.statusBadge.uppercase(),
                       style = MaterialTheme.typography.labelSmall,
-                      color = Color.White,
+                      color = colors.onTerracotta,
                     )
                   }
                 }
                 Text(
                   text = "Placed ${order.placedAtLabel}",
                   style = MaterialTheme.typography.labelMedium,
-                  color = Color(0xFFD8D4C8),
+                  color = if (colors.isDark) colors.textSecondary else Color(0xFFD8D4C8),
                 )
               }
 
               Text(
                 text = "Arriving ${order.etaWindow}",
                 style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
-                color = Color.White,
+                color = if (colors.isDark) colors.textPrimary else Color.White,
               )
               Text(
                 text = order.heroHeadline,
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color(0xFFD8D4C8),
+                color = if (colors.isDark) colors.textSecondary else Color(0xFFD8D4C8),
               )
 
               Row(
@@ -253,7 +254,7 @@ fun OrderDetailsScreen(
               ) {
                 Surface(
                   shape = RoundedCornerShape(10.dp),
-                  color = Color.White.copy(alpha = 0.12f),
+                  color = if (colors.isDark) colors.surfaceLow else Color.White.copy(alpha = 0.12f),
                 ) {
                   Text(
                     text = "Oven #02 • 850°F Oak Deck",
@@ -264,12 +265,12 @@ fun OrderDetailsScreen(
                 }
                 Surface(
                   shape = RoundedCornerShape(10.dp),
-                  color = Color.White.copy(alpha = 0.12f),
+                  color = if (colors.isDark) colors.surfaceLow else Color.White.copy(alpha = 0.12f),
                 ) {
                   Text(
                     text = order.etaDetail,
                     style = MaterialTheme.typography.labelSmall,
-                    color = Color.White,
+                    color = if (colors.isDark) colors.textPrimary else Color.White,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
@@ -297,7 +298,9 @@ fun OrderDetailsScreen(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
               ) {
                 PizzabiNetworkImage(
-                  imageUrl = PizzabiCatalog.COURIER_MARCO_DOSSIER_URL,
+                  imageUrl =
+                    if (colors.isDark) PizzabiCatalog.DARK_OD_COURIER_MARCO_URL
+                    else PizzabiCatalog.COURIER_MARCO_DOSSIER_URL,
                   fallbackResId = R.drawable.pizzabi_launcher_fg_1795872892895,
                   contentDescription = order.courierName,
                   modifier =
@@ -445,13 +448,29 @@ fun OrderDetailsScreen(
                       item.name.contains("Knots", ignoreCase = true) &&
                         it.id == "garlic_herb_knots"
                   }
+                val itemImageUrl =
+                  if (colors.isDark) {
+                    when {
+                      item.name.contains("Pepperoni", ignoreCase = true) ->
+                        PizzabiCatalog.DARK_OD_PEPPERONI_URL
+                      item.name.contains("Margherita", ignoreCase = true) ->
+                        PizzabiCatalog.DARK_OD_MARGHERITA_URL
+                      item.name.contains("Knots", ignoreCase = true) ->
+                        PizzabiCatalog.DARK_OD_KNOTS_URL
+                      matchedImage != null ->
+                        PizzabiCatalog.resolveMenuItemImage(matchedImage, true)
+                      else -> PizzabiCatalog.DARK_OD_PEPPERONI_URL
+                    }
+                  } else {
+                    matchedImage?.imageUrl ?: PizzabiCatalog.PEPPERONI_URL
+                  }
                 Row(
                   modifier = Modifier.fillMaxWidth(),
                   verticalAlignment = Alignment.CenterVertically,
                   horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                   PizzabiNetworkImage(
-                    imageUrl = matchedImage?.imageUrl ?: PizzabiCatalog.PEPPERONI_URL,
+                    imageUrl = itemImageUrl,
                     fallbackResId =
                       matchedImage?.imageResId ?: R.drawable.img_pizza_pepperoni_1795872895235,
                     contentDescription = item.name,
@@ -480,7 +499,7 @@ fun OrderDetailsScreen(
               // Chef's Hearth Instructions
               Surface(
                 shape = RoundedCornerShape(14.dp),
-                color = colors.brassSoft,
+                color = if (colors.isDark) colors.surfaceContainer else colors.brassSoft,
                 border = BorderStroke(1.dp, colors.brass.copy(alpha = 0.4f)),
                 modifier = Modifier.fillMaxWidth(),
               ) {
@@ -492,7 +511,7 @@ fun OrderDetailsScreen(
                   Icon(
                     imageVector = Icons.Filled.Restaurant,
                     contentDescription = null,
-                    tint = colors.terracotta,
+                    tint = if (colors.isDark) colors.brass else colors.terracotta,
                     modifier = Modifier.size(18.dp),
                   )
                   Column {
@@ -591,7 +610,7 @@ fun OrderDetailsScreen(
                 Text(
                   text = "$${"%.2f".format(order.totalPaid)}",
                   style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold),
-                  color = colors.brandOliveText,
+                  color = if (colors.isDark) colors.brass else colors.brandOliveText,
                 )
               }
 

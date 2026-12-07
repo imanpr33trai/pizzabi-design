@@ -102,7 +102,8 @@ fun AppSettingsScreen(
         item {
           Surface(
             shape = RoundedCornerShape(20.dp),
-            color = DeepOliveBrand,
+            color = if (colors.isDark) colors.surface else DeepOliveBrand,
+            border = if (colors.isDark) BorderStroke(1.dp, colors.borderSubtle) else null,
             shadowElevation = 3.dp,
             modifier = Modifier.fillMaxWidth(),
           ) {
@@ -120,15 +121,18 @@ fun AppSettingsScreen(
                 Text(
                   text = "Pizzabi Studio Engine V2.4",
                   style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                  color = Color.White,
+                  color = if (colors.isDark) colors.textPrimary else Color.White,
                 )
                 Text(
                   text = "Preferences synced across devices & live oven tracker",
                   style = MaterialTheme.typography.bodySmall,
-                  color = Color(0xFFD8D4C8),
+                  color = if (colors.isDark) colors.textSecondary else Color(0xFFD8D4C8),
                 )
               }
-              Surface(shape = RoundedCornerShape(50), color = colors.sage) {
+              Surface(
+                shape = RoundedCornerShape(50),
+                color = if (colors.isDark) colors.sageSoft else colors.sage,
+              ) {
                 Row(
                   modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
                   verticalAlignment = Alignment.CenterVertically,
@@ -137,13 +141,13 @@ fun AppSettingsScreen(
                   Icon(
                     imageVector = Icons.Filled.CheckCircle,
                     contentDescription = null,
-                    tint = Color.White,
+                    tint = if (colors.isDark) colors.sage else Color.White,
                     modifier = Modifier.size(13.dp),
                   )
                   Text(
                     text = "SYNCED",
                     style = MaterialTheme.typography.labelSmall,
-                    color = Color.White,
+                    color = if (colors.isDark) colors.sage else Color.White,
                   )
                 }
               }
@@ -175,8 +179,8 @@ fun AppSettingsScreen(
               AppearanceModeCard(
                 mode = ThemeAppearanceMode.NOCTURNAL,
                 icon = Icons.Filled.DarkMode,
-                previewBg = Color(0xFF141B17),
-                previewAccent = Color(0xFFD47656),
+                previewBg = Color(0xFF09100C),
+                previewAccent = Color(0xFFD57757),
                 selected = settings.themeAppearance == ThemeAppearanceMode.NOCTURNAL,
                 onClick = { onSelectAppearance(ThemeAppearanceMode.NOCTURNAL) },
                 modifier = Modifier.weight(1f),
@@ -267,14 +271,18 @@ fun AppSettingsScreen(
             Column {
               Box(modifier = Modifier.fillMaxWidth().height(145.dp)) {
                 PizzabiNetworkImage(
-                  imageUrl = PizzabiCatalog.HEARTH_CAM_PREVIEW_URL,
+                  imageUrl =
+                    if (colors.isDark) PizzabiCatalog.DARK_HEARTH_CAM_URL
+                    else PizzabiCatalog.HEARTH_CAM_PREVIEW_URL,
                   fallbackResId = R.drawable.img_pizza_margherita_1795872894103,
                   contentDescription = "Hearth Cam Live Preview",
                   modifier = Modifier.fillMaxSize(),
                 )
                 Surface(
                   shape = RoundedCornerShape(50),
-                  color = colors.terracotta,
+                  color =
+                    if (colors.isDark) colors.surfaceLowest.copy(alpha = 0.85f)
+                    else colors.terracotta,
                   modifier = Modifier.align(Alignment.TopStart).padding(12.dp),
                 ) {
                   Row(
@@ -285,13 +293,13 @@ fun AppSettingsScreen(
                     Icon(
                       imageVector = Icons.Filled.Videocam,
                       contentDescription = null,
-                      tint = Color.White,
+                      tint = if (colors.isDark) colors.terracottaAccent else Color.White,
                       modifier = Modifier.size(14.dp),
                     )
                     Text(
                       text = "HEARTH CAM PREVIEW • 850°F",
                       style = MaterialTheme.typography.labelSmall,
-                      color = Color.White,
+                      color = if (colors.isDark) colors.textPrimary else Color.White,
                     )
                   }
                 }
@@ -626,8 +634,8 @@ private fun SettingsSwitchRow(
       onCheckedChange = onCheckedChange,
       colors =
         SwitchDefaults.colors(
-          checkedThumbColor = Color.White,
-          checkedTrackColor = colors.brandOlive,
+          checkedThumbColor = if (colors.isDark) colors.onTerracotta else Color.White,
+          checkedTrackColor = if (colors.isDark) colors.terracotta else colors.brandOlive,
         ),
     )
   }

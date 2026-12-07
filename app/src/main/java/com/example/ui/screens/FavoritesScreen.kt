@@ -229,12 +229,15 @@ fun FavoritesScreen(
                 Button(
                   onClick = onRestoreDefaults,
                   shape = RoundedCornerShape(14.dp),
-                  colors = ButtonDefaults.buttonColors(containerColor = colors.brandOlive),
+                  colors =
+                    ButtonDefaults.buttonColors(
+                      containerColor = if (colors.isDark) colors.terracotta else colors.brandOlive
+                    ),
                   modifier = Modifier.height(48.dp).testTag("restore_favorites_button"),
                 ) {
                   Text(
                     text = "Restore Saved Items",
-                    color = Color.White,
+                    color = if (colors.isDark) colors.onTerracotta else Color.White,
                     fontWeight = FontWeight.Bold,
                   )
                 }
@@ -282,7 +285,7 @@ fun FavoritesScreen(
         if (removed != null) {
           Surface(
             shape = RoundedCornerShape(50),
-            color = colors.brandOlive,
+            color = if (colors.isDark) colors.surfaceElevated else colors.brandOlive,
             shadowElevation = 6.dp,
             modifier = Modifier.testTag("favorites_undo_banner"),
           ) {
@@ -294,7 +297,7 @@ fun FavoritesScreen(
               Text(
                 text = "Removed ${removed.name}",
                 style = MaterialTheme.typography.bodySmall,
-                color = Color.White,
+                color = if (colors.isDark) colors.textPrimary else Color.White,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f, fill = false),
@@ -365,8 +368,20 @@ private fun FavoriteHeroCard(
   ) {
     Column {
       Box(modifier = Modifier.fillMaxWidth().height(176.dp)) {
+        val resolvedFavImage =
+          if (!colors.isDark) item.imageUrl
+          else
+            when (item.id) {
+              "hot_honey_pepperoni" -> PizzabiCatalog.DARK_FAV_PEPPERONI_URL
+              "margherita" -> PizzabiCatalog.DARK_FAV_MARGHERITA_URL
+              "garlic_herb_knots" -> PizzabiCatalog.DARK_FAV_KNOTS_URL
+              "diavola_calabrese" -> PizzabiCatalog.DARK_FAV_DIAVOLA_URL
+              "tiramisu_al_forno" -> PizzabiCatalog.DARK_FAV_TIRAMISU_URL
+              "blood_orange_aranciata" -> PizzabiCatalog.DARK_FAV_SODA_URL
+              else -> PizzabiCatalog.resolveMenuItemImage(item, true)
+            }
         PizzabiNetworkImage(
-          imageUrl = item.imageUrl,
+          imageUrl = resolvedFavImage,
           fallbackResId = item.imageResId,
           contentDescription = item.name,
           contentScale = ContentScale.Crop,
@@ -397,8 +412,12 @@ private fun FavoriteHeroCard(
           shape = RoundedCornerShape(50),
           color =
             when (pillLabel) {
-              "Wood-Fired" -> colors.brandOlive.copy(alpha = 0.92f)
-              "Dolci" -> colors.brassSoft.copy(alpha = 0.95f)
+              "Wood-Fired" ->
+                if (colors.isDark) colors.surfaceLowest.copy(alpha = 0.9f)
+                else colors.brandOlive.copy(alpha = 0.92f)
+              "Dolci" ->
+                if (colors.isDark) colors.surfaceLowest.copy(alpha = 0.9f)
+                else colors.brassSoft.copy(alpha = 0.95f)
               else -> colors.surfaceContainer.copy(alpha = 0.95f)
             },
           modifier = Modifier.align(Alignment.BottomStart).padding(12.dp),
@@ -408,8 +427,8 @@ private fun FavoriteHeroCard(
             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
             color =
               when (pillLabel) {
-                "Wood-Fired" -> Color.White
-                "Dolci" -> Color(0xFF6B4E1B)
+                "Wood-Fired" -> if (colors.isDark) colors.terracottaAccent else Color.White
+                "Dolci" -> if (colors.isDark) colors.brass else Color(0xFF6B4E1B)
                 else -> colors.brandOliveText
               },
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
@@ -435,7 +454,7 @@ private fun FavoriteHeroCard(
           Text(
             text = "$${"%.2f".format(item.basePrice)}",
             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold),
-            color = colors.textPrimary,
+            color = if (colors.isDark) colors.brass else colors.textPrimary,
           )
         }
 
@@ -469,26 +488,39 @@ private fun FavoriteHeroCard(
             )
           }
 
+          val btnContainer =
+            when {
+              isRecentlyAdded && colors.isDark -> colors.sageSoft
+              useOliveButton && colors.isDark -> colors.surfaceElevated
+              useOliveButton -> colors.brandOlive
+              else -> colors.terracotta
+            }
+          val btnContent =
+            when {
+              isRecentlyAdded && colors.isDark -> colors.sage
+              useOliveButton && colors.isDark -> colors.textPrimary
+              useOliveButton -> Color.White
+              else -> colors.onTerracotta
+            }
           Button(
             onClick = onAddToCart,
             shape = RoundedCornerShape(14.dp),
-            colors =
-              ButtonDefaults.buttonColors(
-                containerColor = if (useOliveButton) colors.brandOlive else colors.terracotta,
-              ),
+            colors = ButtonDefaults.buttonColors(containerColor = btnContainer),
             modifier = Modifier.height(44.dp).testTag("fav_add_to_cart_${item.id}"),
             contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
           ) {
             Icon(
               imageVector = if (isRecentlyAdded) Icons.Filled.Check else Icons.Filled.AddShoppingCart,
               contentDescription = null,
-              tint = Color.White,
+              tint =
+                if (!isRecentlyAdded && useOliveButton && colors.isDark) colors.terracottaAccent
+                else btnContent,
               modifier = Modifier.size(17.dp),
             )
             Spacer(modifier = Modifier.width(6.dp))
             Text(
               text = if (isRecentlyAdded) "Added" else "Add to Cart",
-              color = Color.White,
+              color = btnContent,
               fontSize = 13.sp,
               fontWeight = FontWeight.Bold,
             )

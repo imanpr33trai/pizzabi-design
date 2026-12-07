@@ -193,4 +193,56 @@ class ExampleUnitTest {
     assertTrue(PizzabiCatalog.DARK_EXPIRED_MARGHERITA_URL.startsWith("https://"))
     assertTrue(PizzabiCatalog.DARK_EXPIRED_KNOTS_URL.startsWith("https://"))
   }
+
+  @Test
+  fun nocturnal_dark_mode_discovery_account_orders_assets_and_resolvers_work() {
+    assertTrue(PizzabiCatalog.DARK_PROFILE_HUB_AVATAR_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_PERSONAL_INFO_AVATAR_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_REWARD_MARGHERITA_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_REWARD_KNOTS_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_REWARD_TIRAMISU_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_REWARD_EVOO_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_HEARTH_CAM_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_CATEGORIES_SPOTLIGHT_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_CAT_BANNER_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_SEARCH_SUGGESTION_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_SR_PEPPERONI_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_SR_DIAVOLA_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_SR_KNOTS_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_SR_CALZONE_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_FAV_PEPPERONI_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_FAV_MARGHERITA_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_FAV_KNOTS_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_FAV_DIAVOLA_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_FAV_TIRAMISU_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_FAV_SODA_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_ORDER_ACTIVE_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_ORDER_DIAVOLA_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_ORDER_VERACE_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_OD_COURIER_MARCO_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_OD_PEPPERONI_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_OD_MARGHERITA_URL.startsWith("https://"))
+    assertTrue(PizzabiCatalog.DARK_OD_KNOTS_URL.startsWith("https://"))
+
+    val woodFiredCollection =
+      PizzabiCatalog.curatedCollections.first { it.id == "wood_fired_neapolitan" }
+    assertEquals(
+      woodFiredCollection.imageUrl,
+      PizzabiCatalog.resolveCollectionImage(woodFiredCollection, isDark = false),
+    )
+    assertEquals(
+      PizzabiCatalog.DARK_CAT_WOOD_FIRED_URL,
+      PizzabiCatalog.resolveCollectionImage(woodFiredCollection, isDark = true),
+    )
+
+    val pepperoniItem = PizzabiCatalog.menuItems.first { it.id == "hot_honey_pepperoni" }
+    assertEquals(
+      pepperoniItem.imageUrl,
+      PizzabiCatalog.resolveMenuItemImage(pepperoniItem, isDark = false),
+    )
+    assertEquals(
+      PizzabiCatalog.DARK_PROD_PEPPERONI_URL,
+      PizzabiCatalog.resolveMenuItemImage(pepperoniItem, isDark = true),
+    )
+  }
 }

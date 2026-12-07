@@ -219,7 +219,7 @@ fun SearchScreen(
             Surface(
               onClick = onOpenFilterResults,
               shape = RoundedCornerShape(16.dp),
-              color = colors.brandOlive,
+              color = if (colors.isDark) colors.terracotta else colors.brandOlive,
               shadowElevation = 2.dp,
               modifier = Modifier.size(52.dp).testTag("search_open_results_filter_btn"),
             ) {
@@ -227,7 +227,7 @@ fun SearchScreen(
                 Icon(
                   imageVector = Icons.Filled.Tune,
                   contentDescription = "Open search results and filters",
-                  tint = Color.White,
+                  tint = colors.onTerracotta,
                   modifier = Modifier.size(22.dp),
                 )
               }
@@ -350,14 +350,21 @@ fun SearchScreen(
               verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
               popularTags.forEach { tag ->
+                val highlightBg =
+                  if (colors.isDark) colors.terracotta.copy(alpha = 0.2f) else colors.brandOlive
+                val highlightFg = if (colors.isDark) colors.terracottaAccent else Color.White
                 Surface(
                   onClick = { onSubmitSearch(tag.label) },
                   shape = RoundedCornerShape(50),
-                  color = if (tag.highlighted) colors.brandOlive else colors.surface,
+                  color = if (tag.highlighted) highlightBg else colors.surface,
                   border =
                     BorderStroke(
                       1.dp,
-                      if (tag.highlighted) colors.brandOlive else colors.borderSubtle,
+                      when {
+                        tag.highlighted && colors.isDark -> colors.terracotta.copy(alpha = 0.45f)
+                        tag.highlighted -> colors.brandOlive
+                        else -> colors.borderSubtle
+                      },
                     ),
                   shadowElevation = 1.dp,
                 ) {
@@ -371,7 +378,7 @@ fun SearchScreen(
                       contentDescription = null,
                       tint =
                         when {
-                          tag.highlighted -> Color.White
+                          tag.highlighted -> highlightFg
                           tag.label == "Burrata" -> colors.brandOliveText
                           else -> colors.terracotta
                         },
@@ -380,7 +387,7 @@ fun SearchScreen(
                     Text(
                       text = tag.label,
                       style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-                      color = if (tag.highlighted) Color.White else colors.textPrimary,
+                      color = if (tag.highlighted) highlightFg else colors.textPrimary,
                     )
                   }
                 }
@@ -432,7 +439,7 @@ fun SearchScreen(
               horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
               PizzabiNetworkImage(
-                imageUrl = item.imageUrl,
+                imageUrl = PizzabiCatalog.resolveMenuItemImage(item, colors.isDark),
                 fallbackResId = item.imageResId,
                 contentDescription = item.name,
                 contentScale = ContentScale.Crop,
@@ -476,7 +483,7 @@ fun SearchScreen(
                 Text(
                   text = "$${"%.0f".format(item.basePrice)}",
                   style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.ExtraBold),
-                  color = colors.textPrimary,
+                  color = if (colors.isDark) colors.brass else colors.textPrimary,
                 )
                 Button(
                   onClick = {
@@ -486,7 +493,12 @@ fun SearchScreen(
                   shape = RoundedCornerShape(12.dp),
                   colors =
                     ButtonDefaults.buttonColors(
-                      containerColor = if (isAdded) colors.brandOlive else colors.terracotta,
+                      containerColor =
+                        when {
+                          isAdded && colors.isDark -> colors.sageSoft
+                          isAdded -> colors.brandOlive
+                          else -> colors.terracotta
+                        },
                     ),
                   contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                   modifier = Modifier.height(38.dp),
@@ -495,13 +507,18 @@ fun SearchScreen(
                     Icon(
                       imageVector = Icons.Filled.Check,
                       contentDescription = null,
-                      tint = Color.White,
+                      tint = if (colors.isDark) colors.sage else Color.White,
                       modifier = Modifier.size(15.dp),
                     )
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("Added", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    Text(
+                      "Added",
+                      color = if (colors.isDark) colors.sage else Color.White,
+                      fontSize = 12.sp,
+                      fontWeight = FontWeight.Bold,
+                    )
                   } else {
-                    Text("+ Add", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    Text("+ Add", color = colors.onTerracotta, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                   }
                 }
               }

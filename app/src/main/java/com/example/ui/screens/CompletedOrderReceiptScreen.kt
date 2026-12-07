@@ -121,13 +121,13 @@ fun CompletedOrderReceiptScreen(
             Icon(
               imageVector = Icons.Filled.Replay,
               contentDescription = null,
-              tint = Color.White,
+              tint = colors.onTerracotta,
               modifier = Modifier.size(18.dp),
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
               text = "Reorder This Exact Feast ($${"%.2f".format(order.totalPaid)})",
-              color = Color.White,
+              color = colors.onTerracotta,
               fontWeight = FontWeight.Bold,
               fontSize = 14.sp,
             )
@@ -191,7 +191,8 @@ fun CompletedOrderReceiptScreen(
         item {
           Surface(
             shape = RoundedCornerShape(22.dp),
-            color = DeepOliveBrand,
+            color = if (colors.isDark) colors.surfaceContainer else DeepOliveBrand,
+            border = if (colors.isDark) BorderStroke(1.dp, colors.brass.copy(alpha = 0.28f)) else null,
             shadowElevation = 4.dp,
             modifier = Modifier.fillMaxWidth(),
           ) {
@@ -204,7 +205,10 @@ fun CompletedOrderReceiptScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
               ) {
-                Surface(shape = RoundedCornerShape(50), color = colors.sage) {
+                Surface(
+                  shape = RoundedCornerShape(50),
+                  color = if (colors.isDark) colors.sageSoft else colors.sage,
+                ) {
                   Row(
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -213,13 +217,13 @@ fun CompletedOrderReceiptScreen(
                     Icon(
                       imageVector = Icons.Filled.LocalFireDepartment,
                       contentDescription = null,
-                      tint = Color.White,
+                      tint = if (colors.isDark) colors.sage else Color.White,
                       modifier = Modifier.size(14.dp),
                     )
                     Text(
                       text = "DELIVERED HOT & CRISPY",
                       style = MaterialTheme.typography.labelSmall,
-                      color = Color.White,
+                      color = if (colors.isDark) colors.sage else Color.White,
                     )
                   }
                 }
@@ -233,18 +237,18 @@ fun CompletedOrderReceiptScreen(
               Text(
                 text = "Arrived at ${order.deliveryWindowLabel} in 27 mins",
                 style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
-                color = Color.White,
+                color = if (colors.isDark) colors.textPrimary else Color.White,
               )
               Text(
                 text = order.heroHeadline,
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color(0xFFD8D4C8),
+                color = if (colors.isDark) colors.textSecondary else Color(0xFFD8D4C8),
               )
 
               // Marco V. 148°F Thermal Vault Telemetry Bar
               Surface(
                 shape = RoundedCornerShape(14.dp),
-                color = Color.White.copy(alpha = 0.12f),
+                color = if (colors.isDark) colors.surfaceLow else Color.White.copy(alpha = 0.12f),
                 modifier = Modifier.fillMaxWidth(),
               ) {
                 Row(
@@ -266,12 +270,12 @@ fun CompletedOrderReceiptScreen(
                       Text(
                         text = "${order.courierName} • Thermal Vault",
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                        color = Color.White,
+                        color = if (colors.isDark) colors.textPrimary else Color.White,
                       )
                       Text(
                         text = "Box temp at handoff: 148°F",
                         style = MaterialTheme.typography.labelSmall,
-                        color = Color(0xFFD8D4C8),
+                        color = if (colors.isDark) colors.textSecondary else Color(0xFFD8D4C8),
                       )
                     }
                   }
@@ -410,12 +414,15 @@ fun CompletedOrderReceiptScreen(
               Button(
                 onClick = onSubmitFeedback,
                 shape = RoundedCornerShape(50),
-                colors = ButtonDefaults.buttonColors(containerColor = colors.brandOlive),
+                colors =
+                  ButtonDefaults.buttonColors(
+                    containerColor = if (colors.isDark) colors.terracotta else colors.brandOlive
+                  ),
                 modifier = Modifier.fillMaxWidth().height(48.dp).testTag("receipt_submit_feedback"),
               ) {
                 Text(
                   text = if (feedback.isSubmitted) "Update Feedback" else "Send Compliments (+25 Embers)",
-                  color = Color.White,
+                  color = if (colors.isDark) colors.onTerracotta else Color.White,
                   fontWeight = FontWeight.Bold,
                 )
               }
@@ -518,7 +525,7 @@ fun CompletedOrderReceiptScreen(
                 Text(
                   text = "$${"%.2f".format(order.totalPaid)}",
                   style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold),
-                  color = colors.brandOliveText,
+                  color = if (colors.isDark) colors.brass else colors.brandOliveText,
                 )
               }
 

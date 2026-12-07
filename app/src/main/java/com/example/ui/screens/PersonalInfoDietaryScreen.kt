@@ -135,7 +135,7 @@ fun PersonalInfoDietaryScreen(
           ) {
             Text(
               text = "Save Profile Changes",
-              color = Color.White,
+              color = colors.onTerracotta,
               fontWeight = FontWeight.Bold,
             )
           }
@@ -166,7 +166,9 @@ fun PersonalInfoDietaryScreen(
               horizontalArrangement = Arrangement.spacedBy(14.dp),
             ) {
               PizzabiNetworkImage(
-                imageUrl = PizzabiCatalog.PROFILE_AVATAR_URL,
+                imageUrl =
+                  if (colors.isDark) PizzabiCatalog.DARK_PERSONAL_INFO_AVATAR_URL
+                  else PizzabiCatalog.PROFILE_AVATAR_URL,
                 fallbackResId = R.drawable.pizzabi_launcher_fg_1795872892895,
                 contentDescription = fullName,
                 modifier =
@@ -297,8 +299,8 @@ fun PersonalInfoDietaryScreen(
               // Birthday Treat Banner
               Surface(
                 shape = RoundedCornerShape(14.dp),
-                color = colors.brassSoft,
-                border = BorderStroke(1.dp, colors.brass.copy(alpha = 0.45f)),
+                color = if (colors.isDark) colors.surfaceContainer else colors.brassSoft,
+                border = BorderStroke(1.dp, colors.brass.copy(alpha = if (colors.isDark) 0.3f else 0.45f)),
                 modifier = Modifier.fillMaxWidth(),
               ) {
                 Row(
@@ -309,7 +311,7 @@ fun PersonalInfoDietaryScreen(
                   Icon(
                     imageVector = Icons.Filled.Cake,
                     contentDescription = null,
-                    tint = colors.terracotta,
+                    tint = if (colors.isDark) colors.brass else colors.terracotta,
                     modifier = Modifier.size(20.dp),
                   )
                   Column {
@@ -358,14 +360,37 @@ fun PersonalInfoDietaryScreen(
               ) {
                 allDietaryPills.forEach { tag ->
                   val selected = tag in dietaryTags
+                  val pillBg =
+                    when {
+                      !selected && colors.isDark -> colors.surfaceLow
+                      !selected -> colors.surfaceContainer
+                      colors.isDark && (tag.contains("Allergy", ignoreCase = true) || tag.contains("No ", ignoreCase = true)) ->
+                        colors.terracotta
+                      colors.isDark && (tag.contains("Gluten", ignoreCase = true) || tag.contains("Dairy", ignoreCase = true)) ->
+                        colors.surfaceElevated
+                      colors.isDark -> colors.sageSoft
+                      else -> colors.brandOlive
+                    }
+                  val pillFg =
+                    when {
+                      !selected -> if (colors.isDark) colors.textSecondary else colors.textPrimary
+                      colors.isDark && (tag.contains("Allergy", ignoreCase = true) || tag.contains("No ", ignoreCase = true)) ->
+                        colors.onTerracotta
+                      colors.isDark && (tag.contains("Gluten", ignoreCase = true) || tag.contains("Dairy", ignoreCase = true)) ->
+                        colors.brass
+                      colors.isDark -> colors.sage
+                      else -> Color.White
+                    }
+                  val pillBorder =
+                    when {
+                      !selected -> colors.borderSubtle
+                      colors.isDark -> pillFg.copy(alpha = 0.4f)
+                      else -> colors.brandOlive
+                    }
                   Surface(
                     shape = RoundedCornerShape(50),
-                    color = if (selected) colors.brandOlive else colors.surfaceContainer,
-                    border =
-                      BorderStroke(
-                        1.dp,
-                        if (selected) colors.brandOlive else colors.borderSubtle,
-                      ),
+                    color = pillBg,
+                    border = BorderStroke(1.dp, pillBorder),
                     modifier =
                       Modifier
                         .clickable {
@@ -382,14 +407,14 @@ fun PersonalInfoDietaryScreen(
                         Icon(
                           imageVector = Icons.Filled.Check,
                           contentDescription = null,
-                          tint = Color.White,
+                          tint = pillFg,
                           modifier = Modifier.size(14.dp),
                         )
                       }
                       Text(
                         text = tag,
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                        color = if (selected) Color.White else colors.textPrimary,
+                        color = pillFg,
                       )
                     }
                   }
@@ -514,7 +539,7 @@ fun PersonalInfoDietaryScreen(
                     onCheckedChange = { ecoCutlery = it },
                     colors =
                       SwitchDefaults.colors(
-                        checkedThumbColor = Color.White,
+                        checkedThumbColor = if (colors.isDark) Color(0xFF263421) else Color.White,
                         checkedTrackColor = colors.sage,
                       ),
                   )

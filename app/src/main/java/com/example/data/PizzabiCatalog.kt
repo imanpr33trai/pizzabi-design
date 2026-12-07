@@ -105,6 +105,150 @@ object PizzabiCatalog {
   const val DARK_EXPIRED_KNOTS_URL =
     "https://lh3.googleusercontent.com/aida-public/AB6AXuCFDHevYB76yh0pf0igFyc2SsGWnLE63cYMj6Yi-UYJQwtfWBeiN_tt4UnpOJsQ7cHcwy9NzdjMDaYyhmCkQohsVQpwjVIqi53vdCNobokYof-TWaBn82Z8EsIF0Wn3rwYlXifd8HrAv4AiS7w_Bneikdxq-SLejgmdqQJftP_AbKb2qIxoamZIgiPwq7eucCRAB-TokwMZ2ZnDALgnqsDj4mje6-jm8xqz8SfcNbY"
 
+  // Nocturnal Dark Mode photography from Stitch Dark Mode HTML specs
+  const val DARK_PROFILE_HUB_AVATAR_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrAEjng4cjUSnaiSwt3kKY-Y61FJ9xeMJ9LkC4q0zda4PNHYD3LA2nj97OXfVzeWwFZiPKg3-Emzr-DUcrOVYad9vp05S_3eNEouzjOg5wV1QuU6haPhd6CXa-fr27CanwYlWjQXeZXW6kwF52-Q3H0ANyL7I2uO6obCAtaaX7sj8_ubZRUSzYifH7qxsomKY59wd2UlfrV4WTgYbXfI4-esiqegJGKo6GPXm3SEJZz99M_z"
+
+  const val DARK_PERSONAL_INFO_AVATAR_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrDnsIivOU67GizYKQ7HjMLr0IN3jQVgYVzb21q2u9gip-ELxPJn7BX7QU97A0BpO3J4mtsE5xSzhKPgWBy_Dljy1DvOTAbupSmDG66wuYWneR4mFVsO-eRgeSC0K-ApMmvYOH6yixphvdAxDn83rvhSv3sgzvf2WsOzP1wHI7V9I6iSq1cfHXRH52upStQ2UU5IQ22WUXne5B9uWDI6myNUhCYiW8RmqgWatE-2KZKicb349w"
+
+  const val DARK_CATEGORIES_SPOTLIGHT_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrAWDswI77VH4_VE6iuYwvo9YT5iBdgP_wHDLSeeqz-Yz4wIcjeLC5EgOiNK9OFTvrhD2EPZkpi77f20xC2z-NfpMn-WspdEVf1ybFT9rqTVBT65rO8FuGnqLejC9ovJNjGW0XT60Kq-2N3RnaIBmEf73rMn8mkgbFmkwm61YOKKxIRnVjtxVvdRpOAy3PROu8BtdXlhrI8nCJ0V4u7uv4dp4e6LBbzLWMW2PM_5ZcMLn_SXmA"
+
+  const val DARK_CAT_WOOD_FIRED_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrBYEnlSHTZIZ8ma_hgkyX4GNI1NqeM-ICB7gnsrJYoFnbFdq3-_JoQqGWzAdJ-cWEkGhAfrZ9lMDiug71u9T5jKoaoQBbwivbWnC-85zGqabVK65WLyJPpW8O1ojAAduO4sPS-t4k1OhILlVZZ-UMzRgMMOvu8fusbw7EZ953MhjsUUi7zNLzyea0_nWja7QSLf7cbwqc-LCRGT1emLfhijnXl1P7uCw2fe56eFSHvs-E8kJQ"
+
+  const val DARK_CAT_CALZONES_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrB6pobGhsJjgTXRuD6La1-UmSjnslZpWwSFNo0UVihIsYrEfN3QV4ry8KcX7oC-JJ1ySH4Zx8TOVgmzUEI8b_RGu6g76IWFK2D8kW_IPXBiiox7y8L2MUxbWTK2Jwj-bsbY2ia9AYvAtdL2gwR5znHhU_OKHNiuBir-h9Jk_2y0o01bkAADHW1oOG9thPqQXPfzSKsCmXFEvEhsySbUtWM6Hgl58D4NDbrT_Uz-tJHpRaW3AQ"
+
+  const val DARK_CAT_STARTERS_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrCRp2nxZDR7l-gU_clu_NaiFOxGjov4-ZDKPzlM4YB2N46J_ZRDWXOZy22_z9RsfkeLjj-qpExE2e3WGIwT5iSLjLZ6dyQkBABYnRYmFh4wkAhLbGT82o_nZsqjZuX-SLG_PelISPcId9eYwMckXe9_9BpMfa8UPPxsrIghLnwLRBUFwIXxEnWGUvnnoCG6Zbd5fgnLRTgW9moByM070UWfK3OOSsT0xsxeyHVx9UvSqco8gQ"
+
+  const val DARK_CAT_SALADS_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrDhtMCDHcvEBdQ5c_mquxaow7SRnWvMGalrgw_s8PbgMyuDhf5blvFVujjVRrjqalhYpdyiXgI8ERVJgtlhSMxJqPTicGyAprS4FwdA39-PVkyJN6dT4NU7vNgEbg2aWJCiyI0V2iuH50F5wlHpjdhVDRE6Vp7Tz04zzu6Yo-ENj1tVJZA6xMYC5OswWntMfdv5cfIdqKHxfdLWrCOv2vgT4j4UT8B53sfnG8bNl91An9QC6g"
+
+  const val DARK_CAT_DOLCI_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrAwg17bKsGdMNG63t3SiCRAPV16HYY8v2Pbdd9zRFbvw5AvMu4k2T3zC9vimFd7Mvms53hAWFESouveYpsX8RowF9MvkLw3YJQLw8JKc4rEgr68-YiQnlPHQDop5G6inVBpx6vBlRO5YP4p94yar5iUy4_x7-FNjgpKr0-6Ua10dKRWEND1tFqDXFcmDCrJFlzQG1j8LuOckdQfpmc94Q8ZaLsGZkFG_-GnWohtX72wV7GZEg"
+
+  const val DARK_CAT_DRINKS_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrC4CzvutWg7UZqqYjv0_TZzZcU_lwltvn29yM1B3P2xp-lNig-qFobKvAOp-Lg8PjtcbHkRREZqdxvo3jjQsMWOSUAgieyFcMZWTHH86RTH5Wg5PysO3a_NckIpeOPkGD28WxT5qd_Rf1_chF9nHXRMp8nBX-8mUTZRXUIJP8Co4DDJFDiNjK0LDMrkRJ2QkrHleKW9rXqvNCD4-ROKM7BYfzCm0SFWh8gDmwliaynIOVXCmg"
+
+  const val DARK_CAT_BANNER_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrBXF_mWB_ZcewI0EAChYeC5fpYqWeOupoydcGlRUHVsyFZZV6DtnSMJsGXzqAdEDZ_B21V0tCZMETJbwrC6xZtlaoP1toI2Jn702hL_znACYroFqTyiTY_U6sNgGlYj06eDP-H81LPAgGrcZbMleNfE8VWOAMPl0mQCGJaeHFvUKWtAdgnVRNmzakjC5MB86hgZxBrIHKzeIvG2RwEfEtmm2GxM74WfJOJWbilh_bbu2Gi-vw"
+
+  const val DARK_PROD_PEPPERONI_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrDw4sh45I8X7oBZTTUQtaCHvUEKMiUrQlo9db1LbkVhqcSfjZ5_iNq_2l9Tn_yHzHeQzhOOEXiG3Fav6f6qrBfBLypxY88xMtnfubTDkNF2A0bdLHSULBu5IQE3WLiswVHIhwD60_uf4OwxmgmO0m-g3kGr5UJM63FRemuLmfoy0ni6plzj0FXnRRCv3TyRr8UCMi4Wdce_VYgK3PlbgxIxaUq59LzqKPfj2C5LI7UyIKcSkA"
+
+  const val DARK_PROD_MARGHERITA_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrCBNNtRTKbZoD4zRxW4o5E2uipDAnLBVFt6EEiuzNrVo7sGbVVtYc6LU_ZlvCsEf7gacGJAZhfLepKyMzgp1Esp6mygBD3EuGVJc0l_UaqP6IP7x6rJO09Nu0emswXjVZ34ezgo633MZsPEgBqYFepaLLNTMdVARX_TrrViilURAckp2jL03-OP-BdJ4t5IDEh2WdsVfzIhsG8tUyvcqgH-A4zsi5emR70uOSNJik_4XWpDTQ"
+
+  const val DARK_PROD_TRUFFLE_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrAVKVvpMh66RgBKhNgEzyTRCko9Ks0DfbH_VaHnB1_FOoAaPH3o68aj0TfE-1Dq-5yNORPasgf_k82NOh5sHEnelWRlUCzGXMLh-8L_CF_Nh3_jKQKU_tDtxr2WE_MszGs3VyiFOXSYCOBbxPcbgP0JgbEAEr3oF8IbmIBGkb28MrC4oHXkwk3yIyIq4szU7oT1KcNj77vebFIbqEyXr5JyLyV62qSRgqS6oUG-wAGKygxVJQ"
+
+  const val DARK_PROD_DIAVOLA_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrDWYgSHV8XfCYqupGL6HnJO3f-vEpH_LHt-Vtrt3hFMx3lVLUdX-FAO6_Sj4xNekXjhA032Rg6V5chqqV5-OtSZcYSJNzHdFBSEWN7_bavYbpGvmCFiDZ0i8zwVkNAAdpNLbF5S8vgFDmHVKK9ymN-8IipND4cKidFZduoqq82lJQ8fR1MJ-h9Kjg1lihE9MRdUUY1ZItf4lSwMKUr9VZuZ4LPYI9wD4O2xrGzTo7hgX81s"
+
+  const val DARK_REWARD_MARGHERITA_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrAQ_hXbCP_Buf8l-IEN6f7ApXDseOv4s79GL2Axfq4a_nJJJtlmoTNfKaoTkMMqe7pI2p0puH9O_iQFmcN--4hRbXW0dyHfBfP5BhOsi2ArSt52HLqQ7jmqsukQM3IY_2PZgQuqy7tS23UOKUsI04p-Piii0mE9RJbt2ddHfDkoRaMMgkLLkiF-8lQSOtKgzIVo54-JukaYH70yHbd-l98X6T1vtEyImVeyokvG2rmYd_VfyA"
+
+  const val DARK_REWARD_KNOTS_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrC0Tk-IF7PY3pgjYpjVwnqhvN_un-7ewk0uyIc5PiFGA6Z8GSDo8dlhkd8Ri1en9Qv58cB02yEqEs1nHAq4GKOP0jL0tsMku5pWV2NPtON0Bitd1HsEif1bXslfmPpgYegVcPnmYQh6h8WPmUvm9CK526NL0DUey_RWPGbr5eqiqwBHhTd6Ki-n9rRddmvOUmDVjTytdVsnzs-PiHv5XS3FHg2YLcyeLhptS1LiAUUmJ9gQ-A"
+
+  const val DARK_REWARD_TIRAMISU_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrAqLokYfbeajNKcHkxTHfSJRc5g05RlLZM9ilGxIlK7GPt_FfDJKGprD8UG6TSJvKoBr5VT2waogXCFHZaf42XxpG_FsDI-P2fLWmWPa6fASpzmA2r-sxzg2WyiP5Uynl05HjzRh-eAjP33BunqMqH-ifzoqpDuwen_BJoi4y8IzFczgocS7LbYMixIh-fHOuXWQ95rnLK8u0FQ1vr_2sXr191_rWrJUIGBkhq2iQsYZRNang"
+
+  const val DARK_REWARD_EVOO_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrC0knZObnu-P4cnXDkxnf-ndysX4TTx_7HMADrq5r5Gp1SAiVkqaNi0-L3L45-tIY9bh25kSzvmSFHZf3Epd5q42w-5igjqjfqiA-dF94Vl0SLQ1K1dGWq4b9BrR_uRrebSRAsXrIGaLMbsPy1IIUmrrVLD43FV4LBmx32mshCaEUAiLPC7bRwHPQSiTj20DVLlii7g8x6SxL8hBvjtA5sQLp763thLElnQQ6psO6CnT6WAmg"
+
+  const val DARK_HEARTH_CAM_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrAjaU58Io4ri8EoP5xBvqTrsM5KKQkyiWwm8Od9dVUpO73KMYsa4D6XnYQlF5zfKdBwFtFTbZiBeFNyLvldBuPJGnCjVv03kx2zSQD-HryI16zM1_u3x7BvNnfwBKd8pc_k3ThvQGwP1OvLW1jL9r90AbzWcXqSOjHNHya9EhIHEHw1lr81VIIPyiGBzIpSuQQuDRvm5rSSZ4c3Y76re0ynuej_PZNllpkO_7LrIG9I1IFNPQ"
+
+  const val DARK_SEARCH_SUGGESTION_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrDZNBOOAr3dfvzkXu8UHfJgBke5ruGKmESqO8rnwHthNtTIfloh3NpU0qlgcr1-LVpT8RO20RO6IRu6XD9MGYMBpk-5fGUrdKio1Hcc8WKKcyOkb95d4kdSyOaJgNNMLHn63QbEmQiPlsJTPxu1NdAxBZ5-xUj1q8P8oz8AIkddvwsr8i348H9qDwwpwTn3G91USjBtECujpLkHmz3ufZnar9kn93YnllVRkpnBRMkqSp4Geg"
+
+  const val DARK_SR_PEPPERONI_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrBYVrao498BeYnS4CDHRP9G8OkJBCpARKq0Ah59zdSp8a__YKVUpnDXS284U26xf53_rU0ySYQd8pIKESQRJv1nRo7ghDB9_6T5qe8Qqe3225u5L25aNIHzDMFZx1ErF9dVKcXfEbUKvivfPwDg1JxkXYFM6nrIypmV2YbSuxHe4L97wnZuI9dr9iyHnqqduk7_cTWtGHmh4hZQx0dGJIvoqRqpcPL1DV7FrJ0vRqabDHMtqQ"
+
+  const val DARK_SR_DIAVOLA_URL =
+    "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=600&q=80"
+
+  const val DARK_SR_KNOTS_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrCDVMnA_FkWpoiGktjA4vPYcwNl2drBKtf47yYNkynVR-97sQD1ipQfRzQIFw4O7SM16t8YRCtENUzjyfnXQOMLnGYorYmcSQyyf7_26rLPlhkz6WzCTMKAqHHD5K42I9k7BnBk8S0Xsc4xafUSK_b0SGcZA9QSXNnDMv2K8gN5zrv7uFoUeCPAcVNIWNnS2n0MHmLUN0UKpcxxl4zseKD5hMEGdDkTxb5Q-1ph7f8vfWaH"
+
+  const val DARK_SR_CALZONE_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrB9dvQ8Cy-980wLatNTzApngfYio824iW60J_H-21IScBeBEji7qaaGsyu4yyKml3GPEQTKBsjPEhZBc3J5WNwW7gjvKfD3wNV9azSoJsvuapTi7RwqGd-XpQsnWjU9PmVdA7BEMkfxbd_cqYyWtY3Fbj7ivAptYm5_TkCTJ-q4dnlt43WUQ4ePn1v6cQ1rESYSjfCS0GBR2qTg02710j35LaKIEtB_pNzjTXrZEu_vfH13"
+
+  const val DARK_FAV_PEPPERONI_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrCOWmcPaCMiS8ml-ZCBi9UXS1dNtq4HOfYl9u3KcnDGTERVVstwXiTpK3NaBPmh-t8jUKFCY4q35w70RZrwOdbwPCF1F8ZUll6S49F-Ucj4auw9zB41dzmifdJj4hA-B5f9-cbO2OOQtav9gjbz0iKKQMVIhMdSYua-ru2ZHeEj5w1yKTL7TgxPj1q9EwriFsTyWb3Q3ImVHeDf3JsMSwahb3VdqsPS9WXPDsja6menW9-cUA"
+
+  const val DARK_FAV_MARGHERITA_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrAtOJbnC_zj2sm_ZibbwpKVQsKTAe3vKxXrM5xbEIlz3Bu_J27MxXqHTCN1yocH-zQgtjHLdVuEK3lIH4RuTeKps2wooVEloCwYeyy-OeZzdDDfDEhttz-TBVtve9Xxt04PbXJ2ijPN1NLv3H5XP9CSq9zKsXAbo1-rVRzcb3k7qglofv5v8kaZcmXIqI3TwA8KV7hBgOQfbStTtL30ggIr_bJAi1KJZJmH9ySaT58y0ZbpLw"
+
+  const val DARK_FAV_KNOTS_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrCgNEu6l750oV1XITDW0IzE9IMUS_feom4SuRZy_emHks2jvvR7cPC6hVz82IE6aaj_VuRgdECZNmQSeOP0UkoXCIc66ADcOwMVgRUxjzJd9H5GuDw4N1u78obIgHDkZHR73dA-ZBN7S7VJ32kE1o1bUQ-9mb60K8I3VA6x34uEZl4DXURApruvQmuLpCKI7bz1f7tI7IkdC5bcBakjiCNZtIF8r5wz3amN2GUycmPwJeZsAQ"
+
+  const val DARK_FAV_DIAVOLA_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrDhinTqTNfng5Hgh8Z1fvhVpmB5juLah9HKmv_MvrVRMN-0AqF-sxhpx98G8oTSyPs-XlHKlDHby3PFDTRmpdjNcj_awL-pA7a7crUvPIJfjQTi8ncwIKd2qxg8UdCcV3NDd_TukwWLTVVV5Yxs84e-V_K-bSFslVjGBPM90fu2Ey1siHGCUeswpikosEJJ2E4jZhT7NP6WfSysIuSJRaJ_W2mThTT496DeDD3dXQzPViTClg"
+
+  const val DARK_FAV_GARLIC_DIP_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrB9stCERsLa96flQEWBHBb-ZjrgwTIeBeH4o8hRE7nSMQLOuty2U78MP9rCl7qqzYjdWZdj8_0V9rx7CWXjvgznhkGQj9P_jsgUARFX9qnV70E5q8JdUDqpQJTK-8MkbD2jS5DT-AR3yrTektSmh3CIcgI6CFeiUsyzKUQPLA9NiRqg42GcExrfAysg_0170PA6kdGNbhkrY9q7Fm9lNLGD4GQ79_bkuashadYY3JPb-SPHQQ"
+
+  const val DARK_FAV_SODA_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrDh5w-WmEgrc_qgy3ZmIMZfhXfKQKQEDlTN2U8qAQeLs7hTUMp7gFd49dq01OfbAQuHhvqrFgyffAd-xR32zilS-W1TiiOxK1FlLpqb6Ot9ithj-E4qw8C9-T7K4SLn3DF-92Th-2s1GplLFXm7M93fvsqYrUuVjC5ZUxcNeG1g7j9MSCNPXI_-6FbC_RxKh670CXDkI7_SjE9mvzhcot8R4HflEzyZkbTydvjLTIj1MCL3Nw"
+
+  const val DARK_FAV_TIRAMISU_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrAC8oCBv-TzUpzGT-j_8tGpGe41hVywP2wO6E2Ien1s0WJBnWwYbnGZiti5xJGJaw7kHQKm2Z1j1JkytJx9pD6kqt9u2l0YVd5P87u6xbks9cvoidYLyEoRFx_4rMSY0tHzTbFbxlHWn3hKBlb-PNF-M9TGGB3Tv_93V2WVWDFjn6PWvz1VM9qRz5mMmuidOMkdCFkpue58DhZlzjgKECiPssGUhfIJJ0A2zU9cNBIWzCRXBw"
+
+  const val DARK_ORDER_ACTIVE_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrBLQDlPy3zbH8ZhQkqbUPSFS5CC69pGIodJrhdKC_F8zEbaDgKNk79z_YGS2nr1CXehNBu_QQpF2WkzRYVa4DlMjNW72zXS2YlUPAQ1Ul4iBflTu0sYF1FwQhjbdJ884I6n4_goZBpYFJVQaclDslYcblxe9NvDw8kaAJ2mKou4eDBYQKNMgfFtCVFW5eCu6lJSLf1haJbc1MqOSS9pBUuTMVF02NRdReJDwcy-JfyQ_1-X"
+
+  const val DARK_ORDER_DIAVOLA_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrCswKwIBKsvX4WfjYBozizrpqzVNOxI0Qoh_timYpkj1VgQoTDkd_KOHfFeNFSCer2dlm0HSgbccPDZARnNU65ulciXiFuVP3ski8xNZXr8S1mx38_MU6xR1gDJTO9ZqWLN_irFlcsZ_lMktO3WnObHO9OlrVbN73F-y_fJxv8fKsibQkmWW3yS0pd9RnhkYynQ_lLlJXcLREeXvYvULmKMmH-OFBecZSCxRWdO5QrNWh0NlA"
+
+  const val DARK_ORDER_VERACE_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrAfw9mkk8Pn4fi9gVxEUbKXZ77Bzp0CfEuWZVXWh2duHu4JgaN-5AyS-24qVeL0c_juJXY9aU6yQBSDfVh_TcFXNHs3c8JRnXDjmCzdzgmqtM6NIv-QaNlRaMPqvztOoQAT60i6gM5O0GHiV7Wwrc2Bj8BtJCpae5o0J1_vyBi09zv-nmoY-PqYaal0RxAewjVdy12L-wsOIDQ1XklKTOOwJ-GSQFlv5dHbSHUqTNXrIi57dw"
+
+  const val DARK_OD_COURIER_MARCO_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrDnP_04GUj2ALArSyxPC9e1yfkz-0Hv9sdxKp8MnFbJZr5ZBAusX-O_QRaZU3DNMo4wcZzIWKjlH8W8d3kDJfl-a39hV2m9LzB2JcbGAgqISqRPH6kZZRs3_kSb7Z8w66lSSjHWsHnWCUV7PjTmzfw6xTyv73McEhWlyUBro-BupM1h-af4_VIWteX1p1VrM9KyBGnkpVyYiZXvVFiY0za-y7vgRTD9muaDJ28lmM-TYEKaxg"
+
+  const val DARK_OD_PEPPERONI_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrB-0FGncrJALqY_P_xDpeO4nQ1m8Q7DBslSBvmNtDodYXaksAB3SKlFx9tpCBIAyo127shiT06Al07XemlbTGaRGkYy04rMgwDOyUsCPdtTp3Lo4t0nuWDn1NKqtAlNWlIHstNvuM3fA91JZkLDtkWsparCsejZ8aIzTbYW_cN0KdnO7ZlAVD_kY5rX3_7Hj2gCSgrReCjZ5HjQP0d_uU5kwZU1a1Uc4OCZwv887sCKHE2c"
+
+  const val DARK_OD_MARGHERITA_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrAfz5lS5eT7SIFPJ6YiEPU9fLfm4CrqTAbquhlnZY9lKjt5yb2x_lRk0sd4BpASw-wNtx5j9Kvu9D2HTPZubLsixEh7tJ9m-K0KUNHcC74sYp0Cs4GoL_UNqnVrDUpcIhEkEqWcL5reCeBn4gdhXodS8DGkXbhlUeg_IMzDFwggQjptLJSFmBUGNdoqYs4cRy2lbOz81vMocctDars9bn-O6b8eQ-MdFQhPF5hvFHA1idlLFQ"
+
+  const val DARK_OD_KNOTS_URL =
+    "https://lh3.googleusercontent.com/aida/ALJJyrBXMehApqV4wZZtH7hAqbMB0RMCA5QimNwElJn3y08adL9yv_TsHWchRjbbDXJwjTLkN0XESKMBp_mqVb8v7bFNX8oMXa6360kpgu6GUQWTjJ2JdqookocZoXEPn5tmGUKXzJQhfat5Td7wU5A91iNrkZB9M-aVqs_N_ZqIK1LBKqQQXrYR5kajKmZTCiZHm0R1ByqTJdMAaEOF6YEOpsyy_PYe5DFefIo8Qe3W5VcJyMEZ"
+
+  fun resolveCollectionImage(collection: CuratedCollection, isDark: Boolean): String =
+    if (!isDark) collection.imageUrl
+    else
+      when (collection.id) {
+        "wood_fired_neapolitan" -> DARK_CAT_WOOD_FIRED_URL
+        "artisanal_calzones" -> DARK_CAT_CALZONES_URL
+        "signature_sides" -> DARK_CAT_STARTERS_URL
+        "fresh_salads" -> DARK_CAT_SALADS_URL
+        "dolci_drinks" -> DARK_CAT_DOLCI_URL
+        "romana_crispy" -> DARK_PROD_TRUFFLE_URL
+        else -> collection.imageUrl
+      }
+
+  fun resolveMenuItemImage(item: MenuItem, isDark: Boolean): String =
+    if (!isDark) item.imageUrl
+    else
+      when (item.id) {
+        "margherita", "burrata_marinara_gf" -> DARK_PROD_MARGHERITA_URL
+        "hot_honey_pepperoni" -> DARK_PROD_PEPPERONI_URL
+        "wild_truffle_shiitake", "cacio_pepe_bianca" -> DARK_PROD_TRUFFLE_URL
+        "diavola_calabrese" -> DARK_PROD_DIAVOLA_URL
+        "artisanal_ricotta_calzone" -> DARK_SR_CALZONE_URL
+        "garlic_herb_knots", "truffle_burrata_knots" -> DARK_SR_KNOTS_URL
+        "radicchio_arugula_salad" -> DARK_CAT_SALADS_URL
+        "tiramisu_al_forno" -> DARK_FAV_TIRAMISU_URL
+        "blood_orange_aranciata", "chinotto_espresso_soda" -> DARK_CAT_DRINKS_URL
+        else -> item.imageUrl
+      }
+
   val curatedCollections: List<CuratedCollection> =
     listOf(
       CuratedCollection(

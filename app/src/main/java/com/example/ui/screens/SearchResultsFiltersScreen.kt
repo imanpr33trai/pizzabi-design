@@ -67,6 +67,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.data.PizzabiCatalog
 import com.example.model.MenuItem
 import com.example.model.SortOption
 import com.example.ui.components.PizzabiNetworkImage
@@ -195,7 +196,7 @@ fun SearchResultsFiltersScreen(
             Surface(
               onClick = { showFilterSheet = true },
               shape = RoundedCornerShape(14.dp),
-              color = colors.brandOlive,
+              color = if (colors.isDark) colors.terracotta else colors.brandOlive,
               shadowElevation = 2.dp,
               modifier = Modifier.size(48.dp).testTag("open_filter_menu_sheet_btn"),
             ) {
@@ -203,7 +204,7 @@ fun SearchResultsFiltersScreen(
                 Icon(
                   imageVector = Icons.Filled.Tune,
                   contentDescription = "Open filter menu",
-                  tint = Color.White,
+                  tint = colors.onTerracotta,
                   modifier = Modifier.size(20.dp),
                 )
               }
@@ -300,8 +301,18 @@ fun SearchResultsFiltersScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
               ) {
+                val resolvedResultUrl =
+                  if (!colors.isDark) item.imageUrl
+                  else
+                    when (item.id) {
+                      "hot_honey_pepperoni" -> PizzabiCatalog.DARK_SR_PEPPERONI_URL
+                      "diavola_calabrese" -> PizzabiCatalog.DARK_SR_DIAVOLA_URL
+                      "garlic_herb_knots", "truffle_burrata_knots" -> PizzabiCatalog.DARK_SR_KNOTS_URL
+                      "artisanal_ricotta_calzone" -> PizzabiCatalog.DARK_SR_CALZONE_URL
+                      else -> PizzabiCatalog.resolveMenuItemImage(item, true)
+                    }
                 PizzabiNetworkImage(
-                  imageUrl = item.imageUrl,
+                  imageUrl = resolvedResultUrl,
                   fallbackResId = item.imageResId,
                   contentDescription = item.name,
                   contentScale = ContentScale.Crop,
@@ -333,13 +344,13 @@ fun SearchResultsFiltersScreen(
                       Icon(
                         imageVector = Icons.Filled.Star,
                         contentDescription = null,
-                        tint = colors.terracotta,
+                        tint = if (colors.isDark) colors.brass else colors.terracotta,
                         modifier = Modifier.size(13.dp),
                       )
                       Text(
                         text = "${"%.1f".format(item.rating)}",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = colors.terracotta,
+                        color = if (colors.isDark) colors.brass else colors.terracotta,
                       )
                     }
                   }
@@ -368,7 +379,7 @@ fun SearchResultsFiltersScreen(
                     Text(
                       text = "$${"%.2f".format(item.basePrice)}",
                       style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.ExtraBold),
-                      color = colors.textPrimary,
+                      color = if (colors.isDark) colors.brass else colors.textPrimary,
                     )
                     if (cartItem == null) {
                       Surface(
@@ -379,7 +390,7 @@ fun SearchResultsFiltersScreen(
                         Text(
                           text = "Add",
                           style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                          color = Color.White,
+                          color = colors.onTerracotta,
                           modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp),
                         )
                       }
@@ -419,14 +430,14 @@ fun SearchResultsFiltersScreen(
                               Modifier
                                 .size(26.dp)
                                 .clip(CircleShape)
-                                .background(colors.brandOlive)
+                                .background(if (colors.isDark) colors.terracotta else colors.brandOlive)
                                 .clickable { onUpdateCartQuantity(cartItem.id, 1) },
                             contentAlignment = Alignment.Center,
                           ) {
                             Icon(
                               imageVector = Icons.Filled.Add,
                               contentDescription = "Increase quantity",
-                              tint = Color.White,
+                              tint = colors.onTerracotta,
                               modifier = Modifier.size(14.dp),
                             )
                           }
@@ -539,8 +550,8 @@ fun SearchResultsFiltersScreen(
                 valueRange = 10f..30f,
                 colors =
                   SliderDefaults.colors(
-                    thumbColor = colors.brandOlive,
-                    activeTrackColor = colors.brandOlive,
+                    thumbColor = if (colors.isDark) colors.terracotta else colors.brandOlive,
+                    activeTrackColor = if (colors.isDark) colors.terracotta else colors.brandOlive,
                     inactiveTrackColor = colors.surface,
                   ),
                 modifier = Modifier.testTag("filter_price_slider"),
@@ -628,8 +639,8 @@ fun SearchResultsFiltersScreen(
                 onCheckedChange = { onToggleInStockSlot() },
                 colors =
                   SwitchDefaults.colors(
-                    checkedThumbColor = Color.White,
-                    checkedTrackColor = colors.brandOlive,
+                    checkedThumbColor = if (colors.isDark) colors.onTerracotta else Color.White,
+                    checkedTrackColor = if (colors.isDark) colors.terracotta else colors.brandOlive,
                   ),
               )
             }
@@ -644,7 +655,7 @@ fun SearchResultsFiltersScreen(
         ) {
           Text(
             text = "Apply Filters (${results.size} Items)",
-            color = Color.White,
+            color = colors.onTerracotta,
             fontWeight = FontWeight.Bold,
           )
         }
@@ -661,16 +672,18 @@ private fun FilterPillChip(
   testTag: String,
 ) {
   val colors = MaterialTheme.pizzabiColors
+  val selectedBg = if (colors.isDark) colors.sageSoft else colors.brandOlive
+  val selectedFg = if (colors.isDark) colors.sage else Color.White
   Surface(
     onClick = onClick,
     shape = RoundedCornerShape(50),
-    color = if (selected) colors.brandOlive else colors.surfaceContainer,
+    color = if (selected) selectedBg else colors.surfaceContainer,
     modifier = Modifier.testTag(testTag),
   ) {
     Text(
       text = label,
       style = MaterialTheme.typography.bodyMedium,
-      color = if (selected) Color.White else colors.textPrimary,
+      color = if (selected) selectedFg else colors.textPrimary,
       modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
     )
   }
@@ -684,10 +697,12 @@ private fun RatingFilterChip(
   testTag: String,
 ) {
   val colors = MaterialTheme.pizzabiColors
+  val selectedBg = if (colors.isDark) colors.sageSoft else colors.brandOlive
+  val selectedFg = if (colors.isDark) colors.sage else Color.White
   Surface(
     onClick = onClick,
     shape = RoundedCornerShape(50),
-    color = if (selected) colors.brandOlive else colors.surfaceContainer,
+    color = if (selected) selectedBg else colors.surfaceContainer,
     modifier = Modifier.testTag(testTag),
   ) {
     Row(
@@ -698,7 +713,7 @@ private fun RatingFilterChip(
       Text(
         text = label,
         style = MaterialTheme.typography.bodyMedium,
-        color = if (selected) Color.White else colors.textPrimary,
+        color = if (selected) selectedFg else colors.textPrimary,
       )
       Icon(
         imageVector = Icons.Filled.Star,

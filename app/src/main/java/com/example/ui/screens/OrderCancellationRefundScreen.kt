@@ -113,11 +113,11 @@ fun OrderCancellationRefundScreen(
             Icon(
               imageVector = Icons.Filled.RestaurantMenu,
               contentDescription = null,
-              tint = Color.White,
+              tint = colors.onTerracotta,
               modifier = Modifier.size(18.dp),
             )
             Spacer(modifier = Modifier.width(8.dp))
-            Text("Browse Wood-Fired Menu", color = Color.White, fontWeight = FontWeight.Bold)
+            Text("Browse Wood-Fired Menu", color = colors.onTerracotta, fontWeight = FontWeight.Bold)
           }
           Row(
             modifier = Modifier.fillMaxWidth(),
@@ -174,7 +174,8 @@ fun OrderCancellationRefundScreen(
         item {
           Surface(
             shape = RoundedCornerShape(22.dp),
-            color = DeepOliveBrand,
+            color = if (colors.isDark) colors.surfaceContainer else DeepOliveBrand,
+            border = if (colors.isDark) BorderStroke(1.dp, colors.sage.copy(alpha = 0.3f)) else null,
             shadowElevation = 4.dp,
             modifier = Modifier.fillMaxWidth(),
           ) {
@@ -187,18 +188,21 @@ fun OrderCancellationRefundScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
               ) {
-                Surface(shape = RoundedCornerShape(50), color = colors.sage) {
+                Surface(
+                  shape = RoundedCornerShape(50),
+                  color = if (colors.isDark) colors.sageSoft else colors.sage,
+                ) {
                   Text(
                     text = "CANCELLATION CONFIRMED",
                     style = MaterialTheme.typography.labelSmall,
-                    color = Color.White,
+                    color = if (colors.isDark) colors.sage else Color.White,
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                   )
                 }
                 Text(
                   text = cancelledOrder.orderNumber,
                   style = MaterialTheme.typography.labelMedium,
-                  color = Color(0xFFD8D4C8),
+                  color = if (colors.isDark) colors.textSecondary else Color(0xFFD8D4C8),
                 )
               }
 
@@ -209,17 +213,17 @@ fun OrderCancellationRefundScreen(
                 Text(
                   text = "$${"%.2f".format(cancelledOrder.totalPaid)}",
                   style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.ExtraBold),
-                  color = Color.White,
+                  color = if (colors.isDark) colors.textPrimary else Color.White,
                 )
                 Surface(
                   shape = RoundedCornerShape(8.dp),
-                  color = colors.brass.copy(alpha = 0.22f),
+                  color = if (colors.isDark) colors.sageSoft else colors.brass.copy(alpha = 0.22f),
                   modifier = Modifier.padding(bottom = 4.dp),
                 ) {
                   Text(
                     text = "100% REIMBURSED",
                     style = MaterialTheme.typography.labelSmall,
-                    color = colors.brass,
+                    color = if (colors.isDark) colors.sage else colors.brass,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
                   )
                 }
@@ -229,7 +233,7 @@ fun OrderCancellationRefundScreen(
                 text =
                   "Full refund issued to ${cancelledOrder.paymentMethod}. Zero cancellation penalty under the Pizzabi Fair Hearth Guarantee.",
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color(0xFFD8D4C8),
+                color = if (colors.isDark) colors.textSecondary else Color(0xFFD8D4C8),
               )
             }
           }
@@ -379,7 +383,7 @@ fun OrderCancellationRefundScreen(
         item {
           Surface(
             shape = RoundedCornerShape(18.dp),
-            color = colors.brassSoft,
+            color = if (colors.isDark) colors.surfaceContainer else colors.brassSoft,
             border = BorderStroke(1.dp, colors.brass.copy(alpha = 0.45f)),
             modifier = Modifier.fillMaxWidth(),
           ) {
@@ -391,7 +395,7 @@ fun OrderCancellationRefundScreen(
               Icon(
                 imageVector = Icons.Filled.VerifiedUser,
                 contentDescription = null,
-                tint = colors.terracotta,
+                tint = if (colors.isDark) colors.brass else colors.terracotta,
                 modifier = Modifier.size(22.dp),
               )
               Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {

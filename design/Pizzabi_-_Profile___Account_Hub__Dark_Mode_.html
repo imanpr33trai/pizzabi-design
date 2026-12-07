@@ -1,0 +1,275 @@
+<!-- Pizzabi - Profile & Account Hub (Dark Mode) -->
+<!DOCTYPE html><html class="dark" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#0e1511;color:#dde4dd;-webkit-tap-highlight-color:transparent;}body{overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "inverse-on-surface": "#2b322e", "on-surface": "#dde4dd", "outline-variant": "#55433d", "on-primary-fixed-variant": "#793016", "on-secondary": "#263421", "primary": "#ffb59d", "on-error": "#690005", "tertiary": "#e2c37f", "on-background": "#dde4dd", "on-primary-fixed": "#390c00", "secondary-container": "#3e4d38", "on-tertiary-fixed": "#251a00", "on-tertiary": "#3f2e00", "surface-container-lowest": "#09100c", "surface-container-high": "#242c27", "surface": "#0e1511", "on-primary": "#5b1a03", "secondary-fixed-dim": "#baccb0", "surface-tint": "#ffb59d", "tertiary-fixed-dim": "#e2c37f", "tertiary-container": "#a98d4f", "surface-container": "#1a211d", "primary-fixed": "#ffdbd0", "on-error-container": "#ffdad6", "secondary-fixed": "#d6e8cb", "surface-dim": "#0e1511", "background": "#0e1511", "error-container": "#93000a", "on-secondary-fixed": "#111f0d", "error": "#ffb4ab", "surface-variant": "#2f3632", "primary-fixed-dim": "#ffb59d", "tertiary-fixed": "#ffdf99", "outline": "#a38c85", "on-primary-container": "#511400", "inverse-surface": "#dde4dd", "secondary": "#baccb0", "surface-container-low": "#161d19", "on-secondary-container": "#acbea2", "primary-container": "#d57757", "inverse-primary": "#97472b", "on-secondary-fixed-variant": "#3c4b36", "on-surface-variant": "#dbc1b9", "on-tertiary-container": "#362700", "on-tertiary-fixed-variant": "#59440b", "surface-bright": "#343b36", "surface-container-highest": "#2f3632" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-lg": "1.5rem", "margin-tablet": "2rem", "gutter-desktop": "1.5rem", "space-xs": "0.25rem", "margin-desktop": "3rem", "gutter": "1rem", "space-xl": "2.5rem", "space-sm": "0.5rem", "margin": "1rem", "space-md": "1rem" }, "fontFamily": { "display-mobile": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "display": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"] }, "fontSize": { "display-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }], "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }], "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "700" }], "headline-md": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "display": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.03em", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }] } } } }</script><style data-stitch-css-vh="08cd4b111bbde276===
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ">
+    body {
+      min-height: max(884px, 884px);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl pt-safe shadow-[0_12px_24px_-8px_rgba(5,8,6,0.65)]"><div class="h-16 px-gutter flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container"><span class="material-symbols-outlined text-[20px]">local_fire_department</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface leading-tight">PIZZABI</span><span class="font-label-sm text-label-sm uppercase tracking-widest text-tertiary">Artisanal Hearth</span></div></div><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-28 bg-surface px-margin min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen"><div class="flex flex-col w-full gap-space-lg pb-6">
+<!-- USER HERO CARD (HEARTH GLOW LEVEL 2) -->
+<section class="relative overflow-hidden rounded-xl bg-gradient-to-br from-surface-container-high via-surface-container to-surface-container-low p-5 shadow-xl">
+<!-- Ambient Embers Decorative Radial Layer -->
+<div class="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-primary-container/15 blur-3xl"></div>
+<div class="pointer-events-none absolute -left-10 -bottom-10 h-32 w-32 rounded-full bg-tertiary/10 blur-2xl"></div>
+<div class="relative flex flex-col gap-space-md">
+<!-- Profile Identification Core -->
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-center gap-3.5">
+<!-- Avatar with Verified Golden Flame Emblem -->
+<div class="relative">
+<div class="h-16 w-16 overflow-hidden rounded-full shadow-md bg-surface-container-highest">
+<img class="h-full w-full object-cover" data-alt="Portrait photo of Alex Rivera, an artisanal pizza enthusiast with warm friendly expression, subtle cinematic lighting, nocturnal rustic pizzeria restaurant ambience, deep dark charcoal tones and warm terracotta ember highlights" src="https://lh3.googleusercontent.com/aida/ALJJyrAEjng4cjUSnaiSwt3kKY-Y61FJ9xeMJ9LkC4q0zda4PNHYD3LA2nj97OXfVzeWwFZiPKg3-Emzr-DUcrOVYad9vp05S_3eNEouzjOg5wV1QuU6haPhd6CXa-fr27CanwYlWjQXeZXW6kwF52-Q3H0ANyL7I2uO6obCAtaaX7sj8_ubZRUSzYifH7qxsomKY59wd2UlfrV4WTgYbXfI4-esiqegJGKo6GPXm3SEJZz99M_z">
+</div>
+<div class="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-tertiary text-on-tertiary shadow-sm" title="Verified Hearth Connoisseur">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+</div>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface truncate">Alex Rivera</h2>
+</div>
+<p class="font-body-sm text-body-sm text-outline truncate">+1 (555) 019-2834</p>
+<p class="font-body-sm text-body-sm text-outline-variant truncate">alex.rivera@artisanalmail.com</p>
+</div>
+</div>
+<!-- Edit Profile Subtle Trigger -->
+<button aria-label="Edit Profile Details" class="flex h-9 w-9 items-center justify-center rounded-full bg-surface-variant text-on-surface-variant hover:text-on-surface active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+</button>
+</div>
+<!-- Hearth Club Gold Privilege Module -->
+<div class="flex flex-col gap-2.5 rounded-lg bg-surface-container-lowest/80 p-3.5 backdrop-blur-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tertiary text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">workspace_premium</span>
+<span class="font-label-sm text-label-sm text-tertiary tracking-wider uppercase font-bold">Hearth Club Gold</span>
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim">• 1,420 pts</span>
+</div>
+<button class="flex items-center gap-0.5 font-label-md text-label-md font-semibold text-primary hover:text-primary-fixed transition-colors" type="button">
+<span>Perks</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</button>
+</div>
+<!-- Progress Gauge -->
+<div class="flex flex-col gap-1.5">
+<div class="relative h-2 w-full overflow-hidden rounded-full bg-surface-variant">
+<div class="h-full rounded-full bg-gradient-to-r from-primary-container via-tertiary-container to-tertiary transition-all duration-700 ease-out" style="width: 94%;"></div>
+</div>
+<div class="flex items-center justify-between text-outline font-body-sm text-body-sm">
+<span class="text-on-surface-variant font-medium">80 pts to unlock Neapolitan Margherita</span>
+<span class="font-label-sm text-label-sm text-tertiary font-bold">1,420 / 1,500</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- QUICK STATS TILES -->
+<section class="grid grid-cols-3 gap-2.5">
+<!-- Stat 1: Fired Pies -->
+<div class="flex flex-col items-center justify-center rounded-xl bg-surface-container p-3 text-center shadow-md">
+<div class="mb-1 flex h-8 w-8 items-center justify-center rounded-full bg-primary-container/20 text-primary">
+<span class="material-symbols-outlined text-[19px]">outdoor_grill</span>
+</div>
+<span class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight">28</span>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider mt-0.5">Pies Fired</span>
+</div>
+<!-- Stat 2: Curated Favorites -->
+<div class="flex flex-col items-center justify-center rounded-xl bg-surface-container p-3 text-center shadow-md">
+<div class="mb-1 flex h-8 w-8 items-center justify-center rounded-full bg-error/15 text-error">
+<span class="material-symbols-outlined text-[19px]" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+</div>
+<span class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight">14</span>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider mt-0.5">Favorites</span>
+</div>
+<!-- Stat 3: Palate Rating -->
+<div class="flex flex-col items-center justify-center rounded-xl bg-surface-container p-3 text-center shadow-md">
+<div class="mb-1 flex h-8 w-8 items-center justify-center rounded-full bg-tertiary/20 text-tertiary">
+<span class="material-symbols-outlined text-[19px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+</div>
+<span class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight">4.9</span>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider mt-0.5">Avg Review</span>
+</div>
+</section>
+<!-- SECTION 1: PERSONAL & DINING -->
+<section class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between px-1">
+<span class="font-label-sm text-label-sm tracking-widest text-outline uppercase font-bold">Personal &amp; Dining</span>
+<div class="flex items-center gap-1 rounded-full bg-secondary-container px-2.5 py-0.5 text-on-secondary-container">
+<span class="material-symbols-outlined text-[12px]">check_circle</span>
+<span class="font-label-sm text-label-sm font-semibold uppercase">Dietary Configured</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Item 1: Dietary -->
+<a class="group flex items-center justify-between rounded-xl bg-surface-container p-4 active:bg-surface-container-high transition-colors shadow-sm" href="#">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-variant text-tertiary">
+<span class="material-symbols-outlined text-[20px]">nutrition</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Personal Info &amp; Dietary</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Nut allergy flagged • Sourdough preferred</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px] group-hover:text-on-surface transition-colors">chevron_right</span>
+</a>
+<!-- Item 2: Saved Delivery Spots -->
+<a class="group flex items-center justify-between rounded-xl bg-surface-container p-4 active:bg-surface-container-high transition-colors shadow-sm" href="#">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-variant text-secondary">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Saved Delivery Spots</span>
+<span class="flex h-4 w-4 items-center justify-center rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold">3</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline truncate">Home (SoHo Lofts), Studio, Parents</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px] group-hover:text-on-surface transition-colors">chevron_right</span>
+</a>
+<!-- Item 3: Rewards & Milestones -->
+<a class="group flex items-center justify-between rounded-xl bg-surface-container p-4 active:bg-surface-container-high transition-colors shadow-sm" href="#">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-variant text-primary">
+<span class="material-symbols-outlined text-[20px]">military_tech</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Hearth Rewards &amp; Milestones</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Unlock 1 Free Wood-Fired Pie at 1,500 pts</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px] group-hover:text-on-surface transition-colors">chevron_right</span>
+</a>
+</div>
+</section>
+<!-- SECTION 2: PAYMENT & BILLING -->
+<section class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between px-1">
+<span class="font-label-sm text-label-sm tracking-widest text-outline uppercase font-bold">Payment &amp; Billing</span>
+<div class="flex items-center gap-1 rounded-full bg-surface-container-high px-2.5 py-0.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[12px]">lock</span>
+<span class="font-label-sm text-label-sm font-medium tracking-wide">Vault Encrypted</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Item 1: Payment Vault -->
+<a class="group flex items-center justify-between rounded-xl bg-surface-container p-4 active:bg-surface-container-high transition-colors shadow-sm" href="#">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-variant text-tertiary">
+<span class="material-symbols-outlined text-[20px]">credit_card</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Payment Methods &amp; Razorpay Vault</span>
+<span class="rounded bg-secondary-container px-1.5 py-0.2 font-label-sm text-label-sm text-on-secondary-container font-semibold">Primary Set</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline truncate">HDFC Visa ••4829 &amp; UPI alex@okaxis</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px] group-hover:text-on-surface transition-colors">chevron_right</span>
+</a>
+<!-- Item 2: Order History -->
+<a class="group flex items-center justify-between rounded-xl bg-surface-container p-4 active:bg-surface-container-high transition-colors shadow-sm" href="#">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-variant text-secondary">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Order History &amp; Invoices</span>
+<span class="font-body-sm text-body-sm text-outline truncate">7 completed hearth orders • GST tax slips</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px] group-hover:text-on-surface transition-colors">chevron_right</span>
+</a>
+</div>
+</section>
+<!-- SECTION 3: APP & HEARTH HOSPITALITY -->
+<section class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between px-1">
+<span class="font-label-sm text-label-sm tracking-widest text-outline uppercase font-bold">App &amp; Hearth Hospitality</span>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Item 1: Settings -->
+<a class="group flex items-center justify-between rounded-xl bg-surface-container p-4 active:bg-surface-container-high transition-colors shadow-sm" href="#">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-variant text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Settings &amp; Preferences</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Live oven camera stream, sound &amp; haptics</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px] group-hover:text-on-surface transition-colors">chevron_right</span>
+</a>
+<!-- Item 2: 850F Thermal Integrity Pledge -->
+<a class="group flex items-center justify-between rounded-xl bg-surface-container p-4 active:bg-surface-container-high transition-colors shadow-sm" href="#">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-container/20 text-primary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">local_fire_department</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">850°F Thermal Integrity Pledge</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline truncate">Piping hot crust guarantee or instant redelivery</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px] group-hover:text-on-surface transition-colors">chevron_right</span>
+</a>
+<!-- Item 3: Kitchen Concierge -->
+<a class="group flex items-center justify-between rounded-xl bg-surface-container p-4 active:bg-surface-container-high transition-colors shadow-sm" href="#">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-variant text-tertiary">
+<span class="material-symbols-outlined text-[20px]">support_agent</span>
+<span class="absolute right-0 top-0 h-2.5 w-2.5 rounded-full bg-secondary shadow-sm ring-2 ring-surface-container"></span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Kitchen Hearth Concierge</span>
+<span class="font-label-sm text-label-sm text-secondary font-bold">• Online</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline truncate">Direct line to pizzaiolo master &amp; kitchen lead</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px] group-hover:text-on-surface transition-colors">chevron_right</span>
+</a>
+</div>
+</section>
+<!-- BAKER'S PRO TIP CARD (MOMENT OF DELIGHT) -->
+<aside class="relative overflow-hidden rounded-xl bg-surface-container-high p-4 shadow-md">
+<div class="flex items-start gap-3.5">
+<div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-tertiary/20 text-tertiary mt-0.5">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">lightbulb</span>
+</div>
+<div class="flex flex-col gap-1 min-w-0">
+<span class="font-label-md text-label-md font-bold uppercase tracking-wider text-tertiary">Pizzaiolo&#39;s Hearth Tip</span>
+<p class="font-body-sm text-body-sm text-on-surface leading-relaxed">
+          Reheat artisanal sourdough slices on a pre-heated, bone-dry cast-iron skillet for 2 minutes to restore the authentic blistered char.
+        </p>
+</div>
+</div>
+</aside>
+<!-- ACTION & APP ENGINE STATUS FOOTER -->
+<div class="flex flex-col items-center gap-4 pt-2">
+<!-- Sign Out Button -->
+<button class="w-full h-12 rounded-full bg-surface-container-highest hover:bg-error-container text-on-surface hover:text-on-error-container font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 transition-colors active:scale-[0.99]" type="button">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+<span>Sign Out of Pizzabi</span>
+</button>
+<!-- Operational Node Status & Engine Version -->
+<div class="flex flex-col items-center gap-1 text-center">
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="inline-block h-2 w-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-sm text-label-sm tracking-wider uppercase font-semibold">Wood Oven Nodes Operational</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline-variant tracking-widest uppercase">PIZZABI v2.4.0 • ARTISANAL HEARTH ENGINE</span>
+</div>
+</div>
+</div></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface-container-low/90 backdrop-blur-xl shadow-[0_-8px_24px_-4px_rgba(10,14,12,0.60)]" data-active-classes="text-primary font-bold"><div class="flex items-center justify-around h-16 px-gutter"><a class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant hover:text-on-surface transition-colors" data-path="menu" href="#"><span class="material-symbols-outlined text-[22px]">restaurant_menu</span><span class="font-label-sm text-label-sm mt-1">Menu</span></a><a class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant hover:text-on-surface transition-colors" data-path="orders" href="#"><span class="material-symbols-outlined text-[22px]">receipt_long</span><span class="font-label-sm text-label-sm mt-1">Orders</span></a><a class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant hover:text-on-surface transition-colors" data-path="saved" href="#"><span class="material-symbols-outlined text-[22px]">favorite</span><span class="font-label-sm text-label-sm mt-1">Saved</span></a><a aria-current="page" class="flex flex-col items-center justify-center w-14 h-14 transition-colors text-primary font-bold" data-path="pizzabi---profile-&amp;-account-hub-(dark-mode)" href="#"><span class="material-symbols-outlined text-[22px]">person</span><span class="font-label-sm text-label-sm mt-1">Profile</span></a></div></nav></body></html>

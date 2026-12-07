@@ -125,7 +125,7 @@ fun SavedPaymentMethodsScreen(
           ) {
             Text(
               text = "Save Payment Preferences",
-              color = Color.White,
+              color = colors.onTerracotta,
               fontWeight = FontWeight.Bold,
             )
           }
@@ -146,7 +146,8 @@ fun SavedPaymentMethodsScreen(
         item {
           Surface(
             shape = RoundedCornerShape(20.dp),
-            color = DeepOliveBrand,
+            color = if (colors.isDark) colors.surfaceContainer else DeepOliveBrand,
+            border = if (colors.isDark) BorderStroke(1.dp, colors.brass.copy(alpha = 0.28f)) else null,
             shadowElevation = 3.dp,
             modifier = Modifier.fillMaxWidth(),
           ) {
@@ -170,12 +171,12 @@ fun SavedPaymentMethodsScreen(
                 Text(
                   text = "PCI-DSS Level 1 Encrypted Vault",
                   style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                  color = Color.White,
+                  color = if (colors.isDark) colors.textPrimary else Color.White,
                 )
                 Text(
                   text = "256-bit tokenized storage • Card CVV never stored on device",
                   style = MaterialTheme.typography.bodySmall,
-                  color = Color(0xFFD8D4C8),
+                  color = if (colors.isDark) colors.textSecondary else Color(0xFFD8D4C8),
                 )
               }
               Icon(
@@ -268,11 +269,14 @@ fun SavedPaymentMethodsScreen(
                           modifier = Modifier.size(14.dp),
                         )
                         if (upi.isDefault) {
-                          Surface(shape = RoundedCornerShape(50), color = colors.brandOlive) {
+                          Surface(
+                            shape = RoundedCornerShape(50),
+                            color = if (colors.isDark) colors.terracotta else colors.brandOlive,
+                          ) {
                             Text(
                               text = "DEFAULT",
                               style = MaterialTheme.typography.labelSmall,
-                              color = Color.White,
+                              color = if (colors.isDark) colors.onTerracotta else Color.White,
                               modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
                             )
                           }
@@ -389,11 +393,14 @@ fun SavedPaymentMethodsScreen(
                           color = colors.textPrimary,
                         )
                         if (card.isDefault) {
-                          Surface(shape = RoundedCornerShape(50), color = colors.brandOlive) {
+                          Surface(
+                            shape = RoundedCornerShape(50),
+                            color = if (colors.isDark) colors.terracotta else colors.brandOlive,
+                          ) {
                             Text(
                               text = "DEFAULT",
                               style = MaterialTheme.typography.labelSmall,
-                              color = Color.White,
+                              color = if (colors.isDark) colors.onTerracotta else Color.White,
                               modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
                             )
                           }
@@ -470,7 +477,11 @@ fun SavedPaymentMethodsScreen(
                 Switch(
                   checked = vault.doorstepUpiQrEnabled,
                   onCheckedChange = onToggleDoorstepQr,
-                  colors = SwitchDefaults.colors(checkedThumbColor = Color.White, checkedTrackColor = colors.brandOlive),
+                  colors =
+                    SwitchDefaults.colors(
+                      checkedThumbColor = if (colors.isDark) Color(0xFF263421) else Color.White,
+                      checkedTrackColor = if (colors.isDark) colors.sage else colors.brandOlive,
+                    ),
                 )
               }
               HorizontalDivider(color = colors.borderSubtle)
@@ -502,7 +513,11 @@ fun SavedPaymentMethodsScreen(
                 Switch(
                   checked = vault.doorstepCodEnabled,
                   onCheckedChange = onToggleDoorstepCod,
-                  colors = SwitchDefaults.colors(checkedThumbColor = Color.White, checkedTrackColor = colors.terracotta),
+                  colors =
+                    SwitchDefaults.colors(
+                      checkedThumbColor = colors.onTerracotta,
+                      checkedTrackColor = colors.terracotta,
+                    ),
                 )
               }
             }

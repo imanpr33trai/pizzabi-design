@@ -732,7 +732,7 @@ fun ArtisanalPizzaCard(
             .background(colors.surfaceContainer)
       ) {
         PizzabiNetworkImage(
-          imageUrl = item.imageUrl,
+          imageUrl = PizzabiCatalog.resolveMenuItemImage(item, colors.isDark),
           fallbackResId = item.imageResId,
           contentDescription = item.name,
           modifier = Modifier.fillMaxSize(),
@@ -887,7 +887,7 @@ fun SignatureSideHorizontalCard(
       verticalAlignment = Alignment.CenterVertically,
     ) {
       PizzabiNetworkImage(
-        imageUrl = item.imageUrl,
+        imageUrl = PizzabiCatalog.resolveMenuItemImage(item, colors.isDark),
         fallbackResId = item.imageResId,
         contentDescription = item.name,
         contentScale = ContentScale.Crop,
@@ -986,13 +986,13 @@ fun AddOrStepperPill(
         Icon(
           imageVector = Icons.Filled.Add,
           contentDescription = null,
-          tint = Color.White,
+          tint = colors.onTerracotta,
           modifier = Modifier.size(16.dp),
         )
         Text(
           text = "ADD",
           style = MaterialTheme.typography.labelLarge,
-          color = Color.White,
+          color = colors.onTerracotta,
         )
       }
     }

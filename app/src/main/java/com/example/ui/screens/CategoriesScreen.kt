@@ -227,18 +227,32 @@ private fun CategoriesEditorialGridView(
               Surface(
                 onClick = { activeFilter = filter },
                 shape = RoundedCornerShape(50),
-                color = if (selected) colors.brandOlive else colors.surfaceContainer,
+                color =
+                  when {
+                    selected && colors.isDark -> colors.sageSoft
+                    selected -> colors.brandOlive
+                    else -> colors.surfaceContainer
+                  },
                 border =
                   BorderStroke(
                     1.dp,
-                    if (selected) colors.brandOlive else colors.borderSubtle,
+                    when {
+                      selected && colors.isDark -> colors.sage.copy(alpha = 0.45f)
+                      selected -> colors.brandOlive
+                      else -> colors.borderSubtle
+                    },
                   ),
                 modifier = Modifier.testTag("categories_grid_chip_${filter.name}"),
               ) {
                 Text(
                   text = filter.label,
                   style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                  color = if (selected) Color.White else colors.textPrimary,
+                  color =
+                    when {
+                      selected && colors.isDark -> colors.sage
+                      selected -> Color.White
+                      else -> colors.textPrimary
+                    },
                   modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
                 )
               }
@@ -290,9 +304,16 @@ private fun CategoriesEditorialGridView(
                   activeFilter = CategoryCollectionFilter.ALL
                 },
                 shape = RoundedCornerShape(12.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = colors.brandOlive),
+                colors =
+                  ButtonDefaults.buttonColors(
+                    containerColor = if (colors.isDark) colors.terracotta else colors.brandOlive
+                  ),
               ) {
-                Text("Show all categories", color = Color.White, fontWeight = FontWeight.Bold)
+                Text(
+                  "Show all categories",
+                  color = if (colors.isDark) colors.onTerracotta else Color.White,
+                  fontWeight = FontWeight.Bold,
+                )
               }
             }
           }
@@ -346,7 +367,7 @@ private fun CategoryGridCard(
             .background(colors.surfaceContainer),
       ) {
         PizzabiNetworkImage(
-          imageUrl = collection.imageUrl,
+          imageUrl = PizzabiCatalog.resolveCollectionImage(collection, colors.isDark),
           fallbackResId = collection.fallbackResId,
           contentDescription = collection.title,
           contentScale = ContentScale.Crop,
@@ -355,13 +376,15 @@ private fun CategoryGridCard(
         if (collection.isPopular) {
           Surface(
             shape = RoundedCornerShape(50),
-            color = colors.surface.copy(alpha = 0.92f),
+            color =
+              if (colors.isDark) colors.surfaceLowest.copy(alpha = 0.88f)
+              else colors.surface.copy(alpha = 0.92f),
             modifier = Modifier.align(Alignment.TopStart).padding(10.dp),
           ) {
             Text(
               text = "Popular",
               style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-              color = colors.terracotta,
+              color = if (colors.isDark) colors.terracottaAccent else colors.terracotta,
               modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
             )
           }
@@ -456,12 +479,20 @@ private fun CategoriesCuratedListView(
               onClick = { onSelectCategory(category) },
               shape = RoundedCornerShape(18.dp),
               color =
-                if (selected) colors.brandOlive
-                else colors.surface,
+                when {
+                  selected && colors.isDark -> colors.surfaceContainer
+                  selected -> colors.brandOlive
+                  else -> colors.surface
+                },
               border =
                 BorderStroke(
                   width = if (selected) 1.5.dp else 1.dp,
-                  color = if (selected) colors.brandOlive else colors.borderSubtle,
+                  color =
+                    when {
+                      selected && colors.isDark -> colors.brass.copy(alpha = 0.45f)
+                      selected -> colors.brandOlive
+                      else -> colors.borderSubtle
+                    },
                 ),
               shadowElevation = if (selected) 3.dp else 0.dp,
               modifier = Modifier.testTag("categories_tab_${category.name}"),
@@ -481,12 +512,22 @@ private fun CategoriesCuratedListView(
                   Text(
                     text = category.label,
                     style = MaterialTheme.typography.labelLarge.copy(fontSize = 13.sp),
-                    color = if (selected) Color.White else colors.textPrimary,
+                    color =
+                      when {
+                        selected && colors.isDark -> colors.textPrimary
+                        selected -> Color.White
+                        else -> colors.textPrimary
+                      },
                   )
                   Text(
                     text = "$count items",
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
-                    color = if (selected) Color.White.copy(alpha = 0.75f) else colors.textSecondary,
+                    color =
+                      when {
+                        selected && colors.isDark -> colors.brass
+                        selected -> Color.White.copy(alpha = 0.75f)
+                        else -> colors.textSecondary
+                      },
                   )
                 }
               }

@@ -1,0 +1,265 @@
+<!-- Pizzabi - Order Details (Dark Mode) -->
+<!DOCTYPE html><html class="dark" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_stack" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#0e1511;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-error-container":"#ffdad6","on-tertiary-fixed":"#251a00","tertiary-fixed":"#ffdf99","error":"#ffb4ab","outline":"#a38c85","on-primary":"#5b1a03","surface-container-low":"#161d19","on-secondary":"#263421","primary":"#ffb59d","surface-container":"#1a211d","inverse-surface":"#dde4dd","on-primary-container":"#511400","background":"#0e1511","inverse-primary":"#97472b","primary-fixed":"#ffdbd0","on-tertiary":"#3f2e00","surface-container-lowest":"#09100c","on-tertiary-container":"#362700","surface-tint":"#ffb59d","secondary-container":"#3e4d38","on-secondary-fixed":"#111f0d","tertiary-container":"#a98d4f","on-tertiary-fixed-variant":"#59440b","on-secondary-fixed-variant":"#3c4b36","secondary-fixed":"#d6e8cb","secondary-fixed-dim":"#baccb0","surface-container-high":"#242c27","on-surface":"#dde4dd","inverse-on-surface":"#2b322e","primary-container":"#d57757","surface-variant":"#2f3632","surface-container-highest":"#2f3632","tertiary":"#e2c37f","on-background":"#dde4dd","outline-variant":"#55433d","on-secondary-container":"#acbea2","on-surface-variant":"#dbc1b9","on-primary-fixed":"#390c00","on-primary-fixed-variant":"#793016","secondary":"#baccb0","primary-fixed-dim":"#ffb59d","on-error":"#690005","error-container":"#93000a","surface-dim":"#0e1511","surface-bright":"#343b36","tertiary-fixed-dim":"#e2c37f","surface":"#0e1511"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-md":"1rem","gutter-desktop":"1.5rem","space-xs":"0.25rem",gutter:"1rem","margin-desktop":"3rem","space-lg":"1.5rem",margin:"1rem","space-xl":"2.5rem","margin-tablet":"2rem","space-sm":"0.5rem"},fontFamily:{"body-sm":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"display-mobile":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],display:["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"]},fontSize:{"body-sm":["12px",{lineHeight:"18px",fontWeight:"400"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}],"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"700"}],"headline-lg-mobile":["26px",{lineHeight:"34px",letterSpacing:"-0.01em",fontWeight:"700"}],"display-mobile":["36px",{lineHeight:"44px",letterSpacing:"-0.02em",fontWeight:"700"}],"headline-sm":["18px",{lineHeight:"26px",fontWeight:"600"}],"body-lg":["16px",{lineHeight:"26px",fontWeight:"400"}],"body-md":["14px",{lineHeight:"22px",fontWeight:"400"}],"label-sm":["10px",{lineHeight:"14px",letterSpacing:"0.05em",fontWeight:"700"}],display:["48px",{lineHeight:"56px",letterSpacing:"-0.03em",fontWeight:"700"}],"headline-md":["22px",{lineHeight:"30px",letterSpacing:"-0.01em",fontWeight:"600"}],"label-lg":["14px",{lineHeight:"20px",letterSpacing:"0.01em",fontWeight:"600"}]}}}};</script><style data-stitch-css-vh="08cd4b111bbde276===
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ">
+    body {
+      min-height: max(884px, 884px);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_4px_20px_rgba(5,8,6,0.35)]"><div class="h-16 px-gutter flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Go back" class="w-11 h-11 -ml-1.5 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container-high transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[22px]">arrow_back</span></button><h1 class="font-headline-sm text-headline-sm font-semibold tracking-tight text-on-surface truncate max-w-[200px]">Order Details</h1></div><div class="flex items-center gap-space-xs"><button aria-label="Toggle theme" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">dark_mode</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-1"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe bg-surface"><div class="flex flex-col w-full px-gutter pb-space-xl space-y-space-md">
+<!-- 1. HERO: LIVE BAKING HEARTH TRACKER -->
+<section class="bg-surface-container rounded-xl p-space-md shadow-lg relative overflow-hidden">
+<!-- Ambient Embers Glow Micro-Gradient -->
+<div class="absolute -right-12 -top-12 w-48 h-48 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+<!-- Top Identifier & Location Meta -->
+<div class="flex items-center justify-between gap-space-xs mb-space-sm">
+<div class="flex items-center gap-space-xs truncate">
+<span class="font-label-md text-label-md text-primary tracking-wider uppercase">#PZB-89241</span>
+<span class="text-on-surface-variant font-body-sm text-body-sm">•</span>
+<span class="text-on-surface-variant font-body-sm text-body-sm truncate">Today, 7:15 PM</span>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-high px-2.5 py-1 rounded-full text-secondary font-label-sm text-label-sm shrink-0">
+<span class="material-symbols-outlined text-[13px] text-secondary">storefront</span>
+<span class="tracking-wide">Elmwood Market</span>
+</div>
+</div>
+<!-- Dynamic Status Banner -->
+<div class="space-y-1 mb-space-md">
+<div class="flex items-center gap-2">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-container opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary-container"></span>
+</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface tracking-tight">
+          In Oven <span class="font-body-sm text-body-sm text-tertiary font-semibold">(850°F Synchronous Bake)</span>
+</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5 pl-4.5">
+<span class="material-symbols-outlined text-[15px] text-tertiary">local_fire_department</span>
+<span>Kitchen Station: Hearth Deck #02 • Live wood-fired caramelization</span>
+</p>
+</div>
+<!-- Ember Progress Gauge -->
+<div class="space-y-1.5 mb-space-md">
+<div class="w-full h-2 rounded-full bg-surface-container-lowest overflow-hidden p-0.5">
+<div class="h-full bg-gradient-to-r from-tertiary via-primary-container to-primary rounded-full relative" style="width: 68%;">
+<div class="absolute right-0 top-0 bottom-0 w-2 bg-on-surface rounded-full shadow-[0_0_8px_#ffb59d]"></div>
+</div>
+</div>
+<div class="flex justify-between items-center font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider px-0.5">
+<span class="text-secondary">Dough Stretched</span>
+<span class="text-primary font-bold">Hearth Bake</span>
+<span>Thermal Dispatch</span>
+<span>Arrived</span>
+</div>
+</div>
+<!-- ETA Counter Box -->
+<div class="bg-surface-container-low rounded-lg p-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<div class="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Est. Arrival Time</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">7:45 PM</span>
+</div>
+</div>
+<div class="bg-secondary-container/60 px-3 py-1.5 rounded-full text-secondary font-label-md text-label-md">
+        20–30 mins
+      </div>
+</div>
+</section>
+<!-- 2. COURIER DISPATCH & DESTINATION CARD -->
+<section class="bg-surface-container rounded-xl p-space-md shadow-lg space-y-space-md">
+<!-- Courier Info Row -->
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A warm cinematic portrait of a smiling delivery courier wearing a dark green canvas cap and apron, ambient nocturnal kitchen lighting, soft focus hearth background" src="https://lh3.googleusercontent.com/aida/ALJJyrDnP_04GUj2ALArSyxPC9e1yfkz-0Hv9sdxKp8MnFbJZr5ZBAusX-O_QRaZU3DNMo4wcZzIWKjlH8W8d3kDJfl-a39hV2m9LzB2JcbGAgqISqRPH6kZZRs3_kSb7Z8w66lSSjHWsHnWCUV7PjTmzfw6xTyv73McEhWlyUBro-BupM1h-af4_VIWteX1p1VrM9KyBGnkpVyYiZXvVFiY0za-y7vgRTD9muaDJ28lmM-TYEKaxg">
+<span class="absolute -bottom-1 -right-1 w-4 h-4 bg-surface-container rounded-full flex items-center justify-center">
+<span class="w-2.5 h-2.5 bg-secondary rounded-full"></span>
+</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate">Marco V.</h3>
+<span class="bg-surface-container-high px-2 py-0.5 rounded text-tertiary font-label-sm text-label-sm flex items-center gap-0.5 shrink-0">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span> 4.9
+            </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Artisanal Thermal Courier • Thermal Vault e-Bike</p>
+</div>
+</div>
+<!-- Quick Communication Buttons -->
+<div class="flex items-center gap-space-xs shrink-0">
+<button aria-label="Call Marco" class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface hover:text-primary flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">call</span>
+</button>
+<button aria-label="Message Marco" class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface hover:text-primary flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+</button>
+</div>
+</div>
+<!-- Delivery Address Sub-card -->
+<div class="bg-surface-container-lowest rounded-lg p-space-sm space-y-space-xs">
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">Alex Rivera</span>
+<span class="bg-secondary-container px-2 py-0.5 rounded text-secondary font-label-sm text-label-sm uppercase tracking-wider">Home</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 leading-snug">
+            742 Evergreen Terr, Apt 4B, Springfield Heights
+          </p>
+</div>
+</div>
+<!-- Access Note Strip -->
+<div class="bg-surface-container-high/60 rounded-md p-2 flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-tertiary shrink-0">key</span>
+<p class="font-body-sm text-body-sm truncate text-on-surface-variant">
+<strong class="text-on-surface font-medium">Gate Note:</strong> Leave at front door. Intercom code: #4902
+        </p>
+</div>
+</div>
+</section>
+<!-- 3. ARTISAN SELECTION BREAKDOWN -->
+<section class="bg-surface-container rounded-xl p-space-md shadow-lg space-y-space-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Artisan Selection</h3>
+<span class="font-label-sm text-label-sm bg-surface-container-high px-2.5 py-1 rounded-full text-on-surface-variant">3 Items</span>
+</div>
+<!-- Items List -->
+<div class="space-y-space-md">
+<!-- Item 1: Pepperoni Hot Honey -->
+<div class="flex gap-space-sm items-start">
+<img class="w-16 h-16 rounded-lg object-cover shrink-0" data-alt="Wood-fired artisanal pizza with charred blistered sourdough crust, crispy curled cup pepperonis pooling with spicy wildflower chili honey, and dollops of melted fior di latte mozzarella on dark stone" src="https://lh3.googleusercontent.com/aida/ALJJyrB-0FGncrJALqY_P_xDpeO4nQ1m8Q7DBslSBvmNtDodYXaksAB3SKlFx9tpCBIAyo127shiT06Al07XemlbTGaRGkYy04rMgwDOyUsCPdtTp3Lo4t0nuWDn1NKqtAlNWlIHstNvuM3fA91JZkLDtkWsparCsejZ8aIzTbYW_cN0KdnO7ZlAVD_kY5rX3_7Hj2gCSgrReCjZ5HjQP0d_uU5kwZU1a1Uc4OCZwv887sCKHE2c">
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-1.5 truncate">
+<span class="font-label-md text-label-md text-primary font-bold">1x</span>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">Hot Honey Cupped Pepp...</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-tertiary ml-2 shrink-0">$20.50</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 line-clamp-2">
+            12&#34; Medium • Charred Sourdough Crust • Wildflower Chili Honey • Fior di Latte
+          </p>
+</div>
+</div>
+<!-- Item 2: San Marzano Margherita -->
+<div class="flex gap-space-sm items-start">
+<img class="w-16 h-16 rounded-lg object-cover shrink-0" data-alt="Traditional Neapolitan Margherita pizza with vibrant San Marzano tomato sauce, glossy rounds of melted D.O.P Buffalo mozzarella, extra virgin olive oil drizzle, and fresh genovese basil leaves on blistered crust" src="https://lh3.googleusercontent.com/aida/ALJJyrAfz5lS5eT7SIFPJ6YiEPU9fLfm4CrqTAbquhlnZY9lKjt5yb2x_lRk0sd4BpASw-wNtx5j9Kvu9D2HTPZubLsixEh7tJ9m-K0KUNHcC74sYp0Cs4GoL_UNqnVrDUpcIhEkEqWcL5reCeBn4gdhXodS8DGkXbhlUeg_IMzDFwggQjptLJSFmBUGNdoqYs4cRy2lbOz81vMocctDars9bn-O6b8eQ-MdFQhPF5hvFHA1idlLFQ">
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-1.5 truncate">
+<span class="font-label-md text-label-md text-primary font-bold">1x</span>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">San Marzano Margherita</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-tertiary ml-2 shrink-0">$16.50</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 line-clamp-2">
+            12&#34; Medium • D.O.P. Buffalo Mozzarella • Torn Fresh Genovese Basil
+          </p>
+</div>
+</div>
+<!-- Item 3: Garlic Knots -->
+<div class="flex gap-space-sm items-start">
+<img class="w-16 h-16 rounded-lg object-cover shrink-0" data-alt="Golden brown garlic herb dough knots dusted with pecorino cheese and chopped rosemary, served alongside a warm cast-iron ramekin of rich red heritage marinara dip" src="https://lh3.googleusercontent.com/aida/ALJJyrBXMehApqV4wZZtH7hAqbMB0RMCA5QimNwElJn3y08adL9yv_TsHWchRjbbDXJwjTLkN0XESKMBp_mqVb8v7bFNX8oMXa6360kpgu6GUQWTjJ2JdqookocZoXEPn5tmGUKXzJQhfat5Td7wU5A91iNrkZB9M-aVqs_N_ZqIK1LBKqQQXrYR5kajKmZTCiZHm0R1ByqTJdMAaEOF6YEOpsyy_PYe5DFefIo8Qe3W5VcJyMEZ">
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-1.5 truncate">
+<span class="font-label-md text-label-md text-primary font-bold">1x</span>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">Garlic Herb Dough Knots</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-tertiary ml-2 shrink-0">$8.50</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 line-clamp-2">
+            6 pcs • Warm Heritage Marinara Dip • Rosemary Infused Olive Oil
+          </p>
+</div>
+</div>
+</div>
+<!-- Hearth Instructions Callout Card -->
+<div class="bg-surface-container-low rounded-lg p-space-sm flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5">outdoor_grill</span>
+<div class="min-w-0">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold block">Chef&#39;s Hearth Instructions</span>
+<p class="font-body-sm text-body-sm text-on-surface italic mt-0.5">
+          &#34;Well done crust on pepperoni, eco cutlery requested.&#34;
+        </p>
+</div>
+</div>
+</section>
+<!-- 4. PAYMENT SUMMARY CARD -->
+<section class="bg-surface-container rounded-xl p-space-md shadow-lg space-y-space-sm">
+<div class="flex items-center justify-between pb-space-xs">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Payment Summary</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+          Txn ID: pay_Nz82K194Lp • <span class="text-secondary font-medium">Verified &amp; Paid</span>
+</p>
+</div>
+<div class="bg-secondary-container text-secondary font-label-sm text-label-sm px-2.5 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+<span>Razorpay UPI</span>
+</div>
+</div>
+<!-- Line Item Breakdown -->
+<div class="space-y-space-xs pt-space-xs">
+<div class="flex justify-between items-center font-body-md text-body-md">
+<span class="text-on-surface-variant">Item Subtotal</span>
+<span class="text-on-surface">$45.50</span>
+</div>
+<div class="flex justify-between items-center font-body-md text-body-md">
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="material-symbols-outlined text-[16px]">sell</span>
+<span>Promo Code (PIZZABI20)</span>
+</div>
+<span class="text-secondary font-semibold">-$9.10</span>
+</div>
+<div class="flex justify-between items-center font-body-md text-body-md">
+<span class="text-on-surface-variant">Wood-Fired Thermal Delivery</span>
+<span class="text-secondary uppercase font-label-md text-label-md">FREE</span>
+</div>
+<div class="flex justify-between items-center font-body-md text-body-md">
+<span class="text-on-surface-variant">Taxes &amp; Hearth Prep Fee</span>
+<span class="text-on-surface">$3.64</span>
+</div>
+</div>
+<!-- Total Paid Tier -->
+<div class="bg-surface-container-high rounded-lg p-space-sm mt-space-sm flex justify-between items-center">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block">Total Paid</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Inclusive of all local taxes</span>
+</div>
+<div class="text-right">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-tertiary tracking-tight">$40.04</span>
+</div>
+</div>
+</section>
+<!-- 5. INTERACTIVE ACTIONS & CTAs -->
+<section class="space-y-space-sm pt-space-xs">
+<!-- Primary CTA: Track Live Order -->
+<button class="w-full h-12 bg-primary-container text-on-primary-container rounded-full font-label-lg text-label-lg font-bold flex items-center justify-center gap-2 shadow-[0_8px_20px_-4px_rgba(213,119,87,0.35)] hover:opacity-95 active:scale-[0.99] transition-all" type="button">
+<span>Track Live Order</span>
+<span class="material-symbols-outlined text-[18px]">north_east</span>
+</button>
+<!-- Auxiliary Links -->
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs">
+<button class="h-11 px-3 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-tertiary">receipt_long</span>
+<span class="truncate">Tax Invoice (PDF)</span>
+</button>
+<button class="h-11 px-3 rounded-full bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">support_agent</span>
+<span class="truncate">Need Help / Cancel</span>
+</button>
+</div>
+</section>
+</div></main></body></html>
