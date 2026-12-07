@@ -113,7 +113,7 @@ fun HomeScreen(
     contentAlignment = Alignment.TopCenter,
   ) {
     LazyColumn(
-      modifier = Modifier.fillMaxSize().widthIn(max = 640.dp),
+      modifier = Modifier.fillMaxSize().widthIn(max = 640.dp).testTag("home_feed_list"),
       contentPadding = PaddingValues(bottom = 28.dp),
     ) {
       // 1. Delivery Context Bar & Timing

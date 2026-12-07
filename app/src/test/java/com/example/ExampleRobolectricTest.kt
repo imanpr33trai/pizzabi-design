@@ -2,10 +2,14 @@ package com.example
 
 import android.content.Context
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.PizzabiCatalog
 import com.example.model.MenuCategory
@@ -24,7 +28,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [36])
+@Config(sdk = [36], qualifiers = "w412dp-h915dp")
 class ExampleRobolectricTest {
 
   @get:Rule val composeTestRule = createComposeRule()
@@ -58,8 +62,11 @@ class ExampleRobolectricTest {
     }
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithText("20% OFF").assertIsDisplayed()
-    composeTestRule.onNodeWithText("San Marzano Margherita").assertIsDisplayed()
     composeTestRule.onNodeWithTag("category_chip_${MenuCategory.ALL.name}").assertIsDisplayed()
+    composeTestRule
+      .onNodeWithTag("home_feed_list")
+      .performScrollToNode(hasText("San Marzano Margherita"))
+    composeTestRule.onNodeWithText("San Marzano Margherita").assertIsDisplayed()
   }
 
   @Test
@@ -81,7 +88,7 @@ class ExampleRobolectricTest {
     }
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithText("$20.50").assertIsDisplayed()
-    composeTestRule.onNodeWithTag("size_card_LARGE_14").performClick()
+    composeTestRule.onNodeWithTag("size_card_LARGE_14").performScrollTo().performClick()
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithText("$25.00").assertIsDisplayed()
   }
@@ -137,8 +144,11 @@ class ExampleRobolectricTest {
     }
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithText("Alex's Artisan Feast").assertIsDisplayed()
-    composeTestRule.onNodeWithTag("cart_total_text").assertIsDisplayed()
     composeTestRule.onNodeWithTag("proceed_to_checkout_button").assertIsDisplayed()
+    composeTestRule
+      .onNodeWithTag("shopping_cart_list")
+      .performScrollToNode(hasTestTag("cart_total_text"))
+    composeTestRule.onNodeWithTag("cart_total_text").assertIsDisplayed()
   }
 
   @Test
@@ -159,6 +169,6 @@ class ExampleRobolectricTest {
     }
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithText("#PZB-89241").assertIsDisplayed()
-    composeTestRule.onNodeWithText("Marco Valenti").assertIsDisplayed()
+    composeTestRule.onNodeWithText("Marco Valenti").performScrollTo().assertIsDisplayed()
   }
 }

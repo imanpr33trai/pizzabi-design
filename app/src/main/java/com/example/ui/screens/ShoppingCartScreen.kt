@@ -126,7 +126,7 @@ fun ShoppingCartScreen(
 
       Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
         LazyColumn(
-          modifier = Modifier.fillMaxSize(),
+          modifier = Modifier.fillMaxSize().testTag("shopping_cart_list"),
           contentPadding =
             PaddingValues(bottom = if (uiState.cartItems.isNotEmpty()) 96.dp else 24.dp),
         ) {
